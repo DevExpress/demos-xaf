@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?><Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <CheckEolTargetFramework>false</CheckEolTargetFramework>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <Configurations>Debug;Release;EasyTest</Configurations>
+    <AssemblyName>MainDemo.Module</AssemblyName>
+    <RootNamespace>MainDemo.Module</RootNamespace>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+	<NoWarn>NETSDK1206;$(NoWarn)</NoWarn>
+    <WarningsNotAsErrors>$(WarningsNotAsErrors)</WarningsNotAsErrors>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DefineConstants>$(DefineConstants);TRACE;DEBUG</DefineConstants>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DefineConstants>$(DefineConstants);TRACE</DefineConstants>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'EasyTest|AnyCPU' ">
+    <DefineConstants>$(DefineConstants);TRACE;DEBUG;EASYTEST</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="BusinessObjects\**\*.cs" />
+    <Compile Include="CodeRules\**\*.cs" />
+    <Compile Include="Controllers\**\*.cs" />
+    <Compile Include="DatabaseUpdate\**\*.cs" />
+    <Compile Include="Properties\**\*.cs" />
+    <Compile Include="Reports\**\*.cs" />
+    <Compile Include="DemoDbEngineDetectorHelper.cs" />
+    <Compile Include="ExternalAuthentication\CustomAuthenticationProvider.cs" />
+    <Compile Include="MainDemoModule.cs" />
+    <Compile Include="MainModuleExtensions.cs" />
+    <Compile Include="UseSQLAlternativeInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="BusinessObjects\ReadMe.txt" />
+    <Content Include="Controllers\ReadMe.txt" />
+    <EmbeddedResource Include="Dashboards\PaycheckDashboard.xml" />
+    <Content Include="DatabaseUpdate\ReadMe.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Controllers\**\*.resx" />
+    <EmbeddedResource Include="DatabaseUpdate\**\*.xml" />
+    <EmbeddedResource Include="DatabaseUpdate\**\*.pdf" />
+    <EmbeddedResource Include="Reports\**\*.resx" />
+    <EmbeddedResource Include="Model.DesignedDiffs.Localization.de.xafml">
+      <DependentUpon>Model.DesignedDiffs.xafml</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Model.DesignedDiffs.xafml" />
+  </ItemGroup>
+  
+  <ItemGroup>
+    <PackageReference Include="DevExpress.Win.Design" VersionOverride="26.1.2-beta-26148" />
+    <PackageReference Include="DevExpress.ExpressApp.CodeAnalysis" VersionOverride="26.1.2-beta-26148" />
+    <PackageReference Include="DevExpress.ExpressApp.CloneObject" VersionOverride="26.1.2-beta-26148" />
+    <PackageReference Include="DevExpress.ExpressApp.ConditionalAppearance" VersionOverride="26.1.2-beta-26148" />
+    <PackageReference Include="DevExpress.ExpressApp.Dashboards" VersionOverride="26.1.2-beta-26148" />
+    <PackageReference Include="DevExpress.ExpressApp.TreeListEditors" VersionOverride="26.1.2-beta-26148" />
+    <PackageReference Include="DevExpress.ExpressApp.Office" VersionOverride="26.1.2-beta-26148" />
+    <PackageReference Include="DevExpress.ExpressApp.ReportsV2" VersionOverride="26.1.2-beta-26148" />
+    <PackageReference Include="DevExpress.ExpressApp.Security" VersionOverride="26.1.2-beta-26148" />
+    <PackageReference Include="DevExpress.ExpressApp.Validation" VersionOverride="26.1.2-beta-26148" />
+    <PackageReference Include="DevExpress.ExpressApp.ViewVariantsModule" VersionOverride="26.1.2-beta-26148" />
+    <PackageReference Include="DevExpress.Persistent.BaseImpl.Xpo" VersionOverride="26.1.2-beta-26148" />
+    
+    
+    
+    
+    
+    
+    
+    
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" />
+    <PackageReference Include="System.Configuration.ConfigurationManager" />
+    <PackageReference Include="Microsoft.Data.SqlClient" />
+	<PackageReference Include="Microsoft.IdentityModel.Protocols.OpenIdConnect" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+    <PackageReference Include="Microsoft.Extensions.Options" />
+    <PackageReference Include="Azure.Identity" />
+    <PackageReference Include="System.IdentityModel.Tokens.Jwt" />
+    <PackageReference Include="System.Security.Cryptography.Xml" />
+	<PackageReference Include="Microsoft.Identity.Client" />
+	<PackageReference Include="Microsoft.NETCore.Platforms" />
+  </ItemGroup>
+</Project>

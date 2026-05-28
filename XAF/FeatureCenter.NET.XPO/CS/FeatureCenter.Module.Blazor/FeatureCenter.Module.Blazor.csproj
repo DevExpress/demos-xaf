@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?><Project Sdk="Microsoft.NET.Sdk.Razor">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+<CheckEolTargetFramework>false</CheckEolTargetFramework>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <Configurations>Debug;Release</Configurations>
+    <NoWarn>$(NoWarn)</NoWarn>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DefineConstants>TRACE;DEBUG</DefineConstants>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DefineConstants>TRACE</DefineConstants>
+  </PropertyGroup>
+  
+  <ItemGroup>
+    <Compile Include="ConcurrentModifications\BlazorConcurrentModificationsController.cs" />
+    <Compile Include="FeatureCenterBlazorModule.Designer.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="FeatureCenterBlazorModule.cs" />
+    <Compile Include="ListEditors\BlazorCustomListEditor.cs" />
+    <Compile Include="ListEditors\PictureItemListViewModel.cs" />
+    <Compile Include="Navigation\NavigationPropertyEditor.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Charts\OrderSalesByEmplyee.razor" />
+    <Content Include="Charts\OrderSalesByCountryChart.razor" />
+    <Content Include="Charts\OrderSalesByYear.razor" />
+    <Content Include="ListEditors\PictureItemListView.razor" />
+    <Content Include="ListEditors\PictureItemListViewRenderer.razor" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Model.DesignedDiffs.xafml" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Components.Web" />
+    <PackageReference Include="Microsoft.Identity.Client" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\FeatureCenter.Module\FeatureCenter.Module.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="DevExpress.ExpressApp.Blazor.All" VersionOverride="26.1.2-beta-26148" />
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+  </ItemGroup>
+</Project>

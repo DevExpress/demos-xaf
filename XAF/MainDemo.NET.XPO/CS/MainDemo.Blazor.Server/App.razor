@@ -1,0 +1,26 @@
+﻿@DxResourceManager.RegisterScripts(c => { c.Register(CommonResources.JQueryJS); })
+<Router AppAssembly="@typeof(Program).Assembly" AdditionalAssemblies="new[] { typeof(DevExpress.ExpressApp.Blazor.BlazorApplication).Assembly }">
+    <Found Context="routeData">
+        <RouteView RouteData="@routeData" />
+    </Found>
+    <NotFound>
+        <LayoutView>
+            <p>Sorry, there's nothing at this address.</p>
+        </LayoutView>
+    </NotFound>
+</Router>
+
+@code {
+    [Inject]
+    MainDemo.Blazor.Server.Services.InitialApplicationStateInitializer InitialApplicationStateInitializer { get; set; } = default!;
+    [Parameter]
+    [EditorRequired]
+    public MainDemo.Blazor.Server.Services.InitialApplicationState InitialApplicationState { get; set; }
+    protected override void OnInitialized() {
+        if (InitialApplicationState is null) {
+            throw new ArgumentNullException(nameof(InitialApplicationState));
+        }
+        InitialApplicationStateInitializer.Initialize(InitialApplicationState);
+        base.OnInitialized();
+    }
+}

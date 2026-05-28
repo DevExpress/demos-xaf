@@ -1,0 +1,20 @@
+﻿@using DevExpress.ExpressApp.Demos
+@implements IDisposable
+
+@if(!string.IsNullOrEmpty(FrameTemplate.Hint)) {
+    <div class="hint-layout">
+        @FrameTemplate.Hint
+    </div>
+}
+
+@code {
+    [Parameter, EditorRequired] public CustomDetailRibbonFormTemplate FrameTemplate { get; set; }
+    protected override void OnParametersSet() {
+        base.OnParametersSet();
+        FrameTemplate.HintChanged += OnHintChanged;
+    }
+    private void OnHintChanged(object sender, EventArgs e) => InvokeAsync(StateHasChanged);
+    public void Dispose() {
+        FrameTemplate.HintChanged -= OnHintChanged;
+    }
+}

@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Application>
+  <ActionDesign>
+    <Actions>
+      <Action Id="FilterEditor" Caption="Filter bearbeiten" ToolTip="Filter bearbeiten" />
+    </Actions>
+  </ActionDesign>
+  <BOModel>
+    <Class Name="DevExpress.ExpressApp.Editors.CriteriaProvider" Caption="Kriteriumanbieter">
+      <OwnMembers>
+        <Member Name="FilterString" Caption="Filtertext" />
+      </OwnMembers>
+    </Class>
+  </BOModel>
+  <Localization>
+    <LocalizationGroup Name="Paycheck">
+      <LocalizationItem Name="ChartLabel" Value="Monatlicher Gehaltszeitplan" />
+    </LocalizationGroup>
+  </Localization>
+  <Views>
+    <DetailView Id="Employee_DetailView">
+      <Items>
+        <DashboardViewItem Id="PaycheckChart" Caption="Gehaltsabrechnungsdiagramm" />
+      </Items>
+      <Layout>
+        <LayoutGroup Id="Main">
+          <TabbedGroup Id="Tabs">
+            <LayoutGroup Id="Paychecks" Caption="Lohnabrechnung" />
+          </TabbedGroup>
+        </LayoutGroup>
+      </Layout>
+    </DetailView>
+    <ListView Id="Paycheck_ListView_Varied">
+      <Variants>
+        <Variant Id="Default" Caption="Tabellenansicht" />
+        <Variant Id="Chart" Caption="Diagrammansicht" />
+        <Variant Id="PivotView" Caption="Pivot-Ansicht" />
+      </Variants>
+    </ListView>
+    <ListView Id="Paycheck_ListView_Chart" Caption="Lohnabrechnungsdiagramm" />
+    <ListView Id="Paycheck_ListView_Chart_PerEmployee" Caption="Lohnabrechnungsdiagramm pro Mitarbeiter" />
+    <ListView Id="Paycheck_ListView_Pivot" Caption="Lohnabrechnungs-Pivot-Ansicht" />
+  </Views>
+</Application>

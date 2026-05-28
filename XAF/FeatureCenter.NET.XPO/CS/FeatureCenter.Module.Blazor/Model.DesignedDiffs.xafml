@@ -1,0 +1,81 @@
+﻿<?xml version="1.0"?>
+<Application>
+  <NavigationItems>
+    <Items>
+      <Item Id="ListEditors">
+        <Items>
+          <Item Id="Scheduler">
+            <Items>
+              <Item Id="Filtering">
+                <Items>
+                  <Item Id="FilterByText" Removed="True" />
+                </Items>
+              </Item>
+            </Items>
+          </Item>
+        </Items>
+      </Item>
+      <Item Id="Localization" Removed="True" />
+      <Item Id="Property Editors">
+        <Items>
+          <Item Id="CustomPropertyEditorsObject_ListView" Removed="True" />
+        </Items>
+      </Item>
+    </Items>
+  </NavigationItems>
+  <Views>
+    <DetailView Id="Messages_DetailView">
+      <Items>
+        <PropertyEditor Id="HowToDoIt" RowCount="20" />
+      </Items>
+    </DetailView>
+    <ListView Id="Order_ListView_Chart_Countries" Criteria="[Customer.Country] In ('USA', 'Germany', 'UK', 'France', 'Brazil', 'Canada')" EditorTypeName="DevExpress.ExpressApp.Blazor.Editors.DxChartListEditor" ChartType="DxPieChart" SettingTypeName="FeatureCenter.Module.Blazor.Charts.OrderSalesByCountryChart">
+      <Sorting>
+        <SortProperty Id="Country" PropertyName="Customer.Country" IsNewNode="True" />
+      </Sorting>
+    </ListView>
+    <ListView Id="CriteriaProperties_ListView">
+      <Columns>
+        <ColumnInfo Id="Criteria" PropertyEditorType="DevExpress.ExpressApp.Blazor.Editors.PopupCriteriaPropertyEditor" />
+        <ColumnInfo Id="CriteriaWithNestedProperties" PropertyEditorType="DevExpress.ExpressApp.Blazor.Editors.PopupCriteriaPropertyEditor" />
+      </Columns>
+    </ListView>
+    <ListView Id="Order_ListView_Chart_Employees" EditorTypeName="DevExpress.ExpressApp.Blazor.Editors.DxChartListEditor" SettingTypeName="FeatureCenter.Module.Blazor.Charts.OrderSalesByEmplyee" />
+    <ListView Id="Order_ListView_Chart_SalesByYears" EditorTypeName="DevExpress.ExpressApp.Blazor.Editors.DxChartListEditor" SettingTypeName="FeatureCenter.Module.Blazor.Charts.OrderSalesByYear" />
+    <DetailView Id="NavigationObject_DetailView">
+      <Items>
+        <PropertyEditor Id="DefaultChildItemsDisplayStyle" Removed="True" />
+      </Items>
+    </DetailView>
+    <DetailView Id="NavigationItem_DetailView">
+      <Items>
+        <PropertyEditor Id="ChildItemsDisplayStyle" Removed="True" />
+      </Items>
+    </DetailView>
+    <DetailView Id="ConcurrentModifications.Person_DetailView">
+      <Items>
+        <ActionContainerViewItem Id="SaveActions" ActionContainer="Save" IsNewNode="True" />
+      </Items>
+      <Layout>
+        <LayoutGroup Id="Main" >
+          <LayoutGroup Id="SimpleEditors" >
+            <LayoutGroup Id="Person" ShowCaption="False" Index="0" >
+              <LayoutItem Id="SaveActions" ViewItem="SaveActions" Index="0"  IsNewNode="True" />
+              <LayoutItem Id="ContactName" Index="1"  />
+              <LayoutItem Id="ContactTitle" Index="2"  />
+              <LayoutItem Id="CompanyName" Index="3"  />
+              <LayoutItem Id="Country" Index="4"  />
+              <LayoutItem Id="City" Index="5"  />
+              <LayoutItem Id="Phone" Index="6"  />
+            </LayoutGroup>
+          </LayoutGroup>
+        </LayoutGroup>
+      </Layout>
+    </DetailView>
+    <ListView Id="NavigationObject_NavigationItems_ListView">
+      <Columns>
+        <ColumnInfo Id="ChildItemsDisplayStyle" Removed="True" />
+      </Columns>
+    </ListView>
+  </Views>
+</Application>

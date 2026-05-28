@@ -1,0 +1,294 @@
+<?xml version="1.0" encoding="utf-8"?><Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+<CheckEolTargetFramework>false</CheckEolTargetFramework>
+    <EmbeddedResourceUseDependentUponConvention>false</EmbeddedResourceUseDependentUponConvention>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <RootNamespace>FeatureCenter.Module</RootNamespace>
+    <AssemblyName>FeatureCenter.Module</AssemblyName>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <Configurations>Debug;Release</Configurations>
+    <NoWarn>$(NoWarn)</NoWarn>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\CustomImages\CustomImages.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" />
+    <PackageReference Include="Microsoft.Identity.Client" />
+    <PackageReference Include="System.Configuration.ConfigurationManager" />
+    <PackageReference Include="System.Drawing.Common" />
+	<PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" />
+    <PackageReference Include="System.Security.Cryptography.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="DevExpress.ExpressApp.Blazor.All" VersionOverride="26.1.2-beta-26148" />
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+	
+	
+    
+    
+    
+    
+	  
+	  
+	  
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="**\*.png" />
+    <EmbeddedResource Include="**\*.txt" />
+    <EmbeddedResource Include="**\*.docx" />
+    <EmbeddedResource Include="**\*.xlsx" />
+    <EmbeddedResource Include="**\*.xml" />
+  </ItemGroup>
+	
+  <ItemGroup>
+    <Compile Include="Actions\ActionBaseController.cs" />
+    <Compile Include="Actions\ActionBaseRootObject.cs" />
+    <Compile Include="Actions\ActionsDemoStrings.cs" />
+    <Compile Include="Actions\ChoosePaintStyleViewController.cs" />
+    <Compile Include="Actions\CustomizeActionObjects.cs" />
+    <Compile Include="Actions\SimpleActionEnabledController.cs" />
+    <Compile Include="Actions\CustomDetailViewLayoutGenarator.cs" />
+    <Compile Include="Actions\CustomLayoutGenarator.cs">
+    </Compile>
+    <Compile Include="Actions\DetailViewActionsObject.cs">
+    </Compile>
+    <Compile Include="Actions\DetailViewActionsObjectViewCotroller.cs" />
+    <Compile Include="Actions\DisableControllersForNonPersistentObjects.cs" />
+    <Compile Include="Actions\ParametrizedActionConfirmationMessageProperty.cs" />
+    <Compile Include="Actions\ParametrizedActionController.cs" />
+    <Compile Include="Actions\ParametrizedActionRootObject.cs" />
+    <Compile Include="Actions\ParametrizedActionSelectionDependencyProperty.cs" />
+    <Compile Include="Actions\ParametrizedActionValueTypeProperty.cs" />
+    <Compile Include="Actions\PlaceActionController.cs" />
+    <Compile Include="Actions\PopupWindowShowActionConfirmationMessageProperty.cs" />
+    <Compile Include="Actions\PopupWindowShowActionController.cs" />
+    <Compile Include="Actions\PopupWindowShowActionRootObject.cs" />
+    <Compile Include="Actions\PopupWindowShowActionSelectionDependencyProperty.cs" />
+    <Compile Include="Actions\SimpleActionConfirmationMessageProperty.cs" />
+    <Compile Include="Actions\SimpleActionActiveController.cs" />
+    <Compile Include="Actions\SimpleActionRootObject.cs" />
+    <Compile Include="Actions\SimpleActionSelectionDependencyProperty.cs" />
+    <Compile Include="Actions\SingleChoiceActionConfirmationMessageProperty.cs" />
+    <Compile Include="Actions\SingleChoiceActionController.cs" />
+    <Compile Include="Actions\SingleChoiceActionItemHierarchyTypeProperty.cs">
+    </Compile>
+    <Compile Include="Actions\SingleChoiceActionItemTypeProperty.cs" />
+    <Compile Include="Actions\SingleChoiceActionRootObject.cs" />
+    <Compile Include="Actions\SingleChoiceActionSelectionDependencyProperty.cs" />
+    <Compile Include="Audit\ObjectAuditingModesObject.cs" />
+    <Compile Include="Audit\AuditSettingsObject.cs" />
+    <Compile Include="Audit\BaseAuditedObject.cs" />
+    <Compile Include="Audit\CollectionPropertiesAuditedObject.cs" />
+    <Compile Include="Audit\SimplePropertiesAuditedObject.cs" />
+    <Compile Include="AutoCreatableObjectAttribute.cs" />
+    <Compile Include="BaseObjects\CommonClasses.cs" />
+    <Compile Include="BaseObjects\DevExpress.Persistent.BaseImpl.cs" />
+    <Compile Include="BaseObjects\EventBaseObject.cs" />
+    <Compile Include="BaseObjects\IDGenerator.cs" />
+    <Compile Include="ConcurrentModifications\ConcurrentModificationsController.cs" />
+    <Compile Include="ConcurrentModifications\Person.cs" />
+    <Compile Include="ConditionalAppearance\ActionControlObject.cs" />
+    <Compile Include="ConditionalAppearance\DisableEnableEditorsObject.cs" />
+    <Compile Include="ConditionalAppearance\FormatAppearanceObject.cs" />
+    <Compile Include="ConditionalAppearance\LayoutItemAppearanceObject.cs" />
+    <Compile Include="ConditionalAppearance\TreeListFormattedObject.cs" />
+    <Compile Include="ConditionalAppearance\HideShowEditorsObject.cs" />
+    <Compile Include="ConditionalAppearance\SelectAllPropertiesObject.cs" />
+    <Compile Include="ConditionalAppearance\SuperpositionOfRulesObject.cs" />
+    <Compile Include="Notifications\FeatureCenterNotificationsController.cs" />
+    <Compile Include="HintsRepository.cs" />
+    <Compile Include="ListEditors\Bands\BusinessObjects.cs" />
+    <Compile Include="ListEditors\CustomListEditorDemoObject.cs" />
+    <Compile Include="ListEditors\DataAccessModeDemoController.cs" />
+    <Compile Include="ListEditors\DataAccessModeDemoObject.cs" />
+    <Compile Include="ListEditors\MapsListEditorDemoObject.cs" />
+    <Compile Include="ListEditors\MasterDetailDemoObject.cs" />
+    <Compile Include="ListEditors\VectorMapsListEditorDemoObject.cs" />
+    <Compile Include="LongOperation.cs" />
+    <Compile Include="Messages\Messages.cs" />
+    <Compile Include="Messages\ShowMessagesController.cs" />
+    <Compile Include="NonPersistentObjects\Controllers.cs" />
+    <Compile Include="NonPersistentObjects\NonPersistentObjects.cs" />
+    <Compile Include="Northwind\NorthwindClasses.cs" />
+    <Compile Include="CustomFields\CustomFieldsObject.cs" />
+    <Compile Include="Notifications\SchedulerNotifications.cs" />
+    <Compile Include="Performance\CustomEmployee.cs" />
+    <Compile Include="Performance\DelayedDetailViewDataLoadingController.cs" />
+    <Compile Include="PropertyEditors\ColorPropertiesObject.cs" />
+    <Compile Include="PropertyEditors\ComboBoxListPropertiesObjects.cs" />
+    <Compile Include="PropertyEditors\CustomFormattedPropertiesObject.cs" />
+    <Compile Include="PropertyEditors\CustomPropertyEditorsObject.cs" />
+    <Compile Include="PropertyEditors\FeatureCenterEditorAliases.cs" />
+    <Compile Include="Filtering\FilterByTextOptionsObject.cs" />
+    <Compile Include="Filtering\FilterByTextObject.cs" />
+    <Compile Include="BaseObjects\GridBaseObject.cs" />
+    <Compile Include="KeyProperty\GuidKeyPropertyObject.cs" />
+    <Compile Include="KeyProperty\IntegerKeyPropertyObject.cs" />
+    <Compile Include="KeyProperty\NoKeyPropertyNamedBaseObject.cs" />
+    <Compile Include="KeyProperty\StringKeyPropertyObject.cs" />
+    <Compile Include="Layout\DefaultFocusItem.cs" />
+    <Compile Include="ListEditors\GridListEditorDemoObject.cs" />
+    <Compile Include="ListEditors\SchedulerListEditorDemoObject.cs" />
+    <Compile Include="ListEditors\TreeListEditorDemoObject.cs" />
+    <Compile Include="Localization\LocalizationObject.cs" />
+    <Compile Include="LongOperationController.cs" />
+    <Compile Include="Navigation\NavigationDemoController.cs" />
+    <Compile Include="Navigation\NavigationDemoStrings.cs" />
+    <Compile Include="Navigation\NavigationObject.cs" />
+    <Compile Include="PropertyEditors\CriteriaPropertiesObject.cs" />
+    <Compile Include="PropertyEditors\MapsPropertyEditorDemoObject.cs" />
+    <Compile Include="PropertyEditors\PdfViewerProperties.cs" />
+    <Compile Include="PropertyEditors\ProgressBarProperties.cs" />
+    <Compile Include="PropertyEditors\RichEditPropertiesObject.cs" />
+    <Compile Include="PropertyEditors\SpreadsheetPropertiesObject.cs" />
+    <Compile Include="PropertyEditors\StringInSpecialFormatPropertiesObject.cs" />
+    <Compile Include="PropertyEditors\TagBoxListPropertiesObjects.cs" />
+    <Compile Include="Reports\Contact.cs" />
+    <Compile Include="Reports\ContactReport.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\ContactReport.Designer.cs">
+      <DependentUpon>ContactReport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\ContactReportLayout.cs" />
+    <Compile Include="Reports\PhoneNumber.cs" />
+    <Compile Include="Reports\PhoneNumberReport.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reports\PhoneNumberReport.Designer.cs">
+      <DependentUpon>PhoneNumberReport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\Position.cs" />
+    <Compile Include="ShowHintController.cs" />
+    <Compile Include="Skins\SkinDemoObject.cs" />
+    <Compile Include="BaseObjects\TreeListBaseObject.cs" />
+    <Compile Include="Skins\SkinsWindowControllerBase.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="StateMachine\Employee.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="StateMachine\PaymentTask.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="StateMachine\Status.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="StateMachine\Task.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="StateMachine\TaskStatusStateMachine.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Validation\CodeRuleObject.cs" />
+    <Compile Include="HintAttribute.cs" />
+    <Compile Include="Hints.cs" />
+    <Compile Include="Module.cs" />
+    <Compile Include="Module.Designer.cs">
+      <DependentUpon>Module.cs</DependentUpon>
+    </Compile>
+    <Compile Include="BaseObjects\NamedBaseObject.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="StringCompressionConverter.cs" />
+    <Compile Include="Updater.cs" />
+    <Compile Include="PropertyEditors\BooleanPropertiesObject.cs" />
+    <Compile Include="PropertyEditors\CollectionPropertiesObject.cs" />
+    <Compile Include="PropertyEditors\FileAttachmentPropertiesObject.cs" />
+    <Compile Include="PropertyEditors\DateTimePropertiesObject.cs" />
+    <Compile Include="PropertyEditors\StructPropertiesObject.cs" />
+    <Compile Include="PropertyEditors\ReferencePropertiesObject.cs" />
+    <Compile Include="PropertyEditors\ImagePropertiesObject.cs" />
+    <Compile Include="PropertyEditors\StringPropertiesObject.cs" />
+    <Compile Include="PropertyEditors\EnumPropertiesObject.cs" />
+    <Compile Include="PropertyEditors\NumericPropertiesObject.cs" />
+    <Compile Include="Validation\ComplexValidationSettingsObject.cs" />
+    <Compile Include="Validation\CustomRuleObject.cs" />
+    <Compile Include="Validation\ErrorMessageTemplatesObject.cs" />
+    <Compile Include="Validation\InplaceValidationObject.cs" />
+    <Compile Include="Validation\MiscellaneousValidationFeatures.cs" />
+    <Compile Include="Validation\RuleCombinationOfPropertiesIsUniqueObject.cs" />
+    <Compile Include="Validation\RuleCriteriaObject.cs" />
+    <Compile Include="Validation\ValidationErrorsAndWarningsFeatureObject.cs" />
+    <Compile Include="Validation\RuleFromBoolPropertyObject.cs" />
+    <Compile Include="Validation\RuleIsReferencedObject.cs" />
+    <Compile Include="Validation\RuleObjectExistsObject.cs" />
+    <Compile Include="Validation\RuleRangeObject.cs" />
+    <Compile Include="Validation\RuleRegularExpressionObject.cs" />
+    <Compile Include="Validation\RuleRequiredFieldObject.cs" />
+    <Compile Include="Validation\RuleStringComparisonObject.cs" />
+    <Compile Include="Validation\RuleUniqueValueObject.cs" />
+    <Compile Include="Validation\RuleValueComparisonObject.cs" />
+    <Compile Include="Validation\SimpleValidationSettingsObject.cs" />
+    <Compile Include="Validation\ValidationDemoBaseObject.cs" />
+    <Compile Include="ViewVariants\ViewVariantsObject.cs" />
+    <Compile Include="WelcomeObject.cs" />
+    <Compile Include="XpoDataStoreProvider.cs" />
+    <Compile Include="XpoDataStoreProxy.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Model.DesignedDiffs.xafml">
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Module.resx">
+      <SubType>Designer</SubType>
+      <DependentUpon>Module.cs</DependentUpon>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Reports\ContactReport.resx">
+      <DependentUpon>ContactReport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\PhoneNumberReport.resx">
+      <DependentUpon>PhoneNumberReport.cs</DependentUpon>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Model.DesignedDiffs.Localization.de.xafml">
+      <DependentUpon>Model.DesignedDiffs.xafml</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="PropertyEditors\Resources\Alberta_Berntsen.pdf" />
+  </ItemGroup>
+</Project>

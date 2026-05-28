@@ -1,0 +1,21 @@
+﻿@namespace OutlookInspiredDemo.Win.Editors.DxHtmlEditor
+@using DevExpress.Blazor
+@using Microsoft.AspNetCore.Components.Web
+@implements IDisposable
+
+<DxHtmlEditor Markup="@MarkupState.Markup"
+              MarkupChanged="MarkupChanged"
+              BindMarkupMode="HtmlEditorBindMarkupMode.OnDelayedInput"
+              CssClass="fill-container-editor"
+              InputDelay="2500"
+              @onkeydown="OnKeyDown" />
+
+@code {
+    [Parameter] public EventCallback<KeyboardEventArgs> OnKeyDown { get; set; }
+    [Parameter] public MarkupState MarkupState { get; set; }
+    [Parameter] public EventCallback<string> MarkupChanged { get; set; }
+
+    protected override void OnInitialized() => MarkupState.StateChanged += Refresh;
+    void Refresh() => InvokeAsync(StateHasChanged);
+    public void Dispose() => MarkupState.StateChanged -= Refresh;
+}

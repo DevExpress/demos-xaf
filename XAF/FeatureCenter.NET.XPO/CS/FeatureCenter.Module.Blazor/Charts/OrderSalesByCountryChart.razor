@@ -1,0 +1,36 @@
+﻿@using DevExpress.Blazor
+@using DevExpress.ExpressApp.Blazor.Editors
+@using DevExpress.ExpressApp.Blazor.Editors.Models
+@using FeatureCenter.Module.Northwind
+
+<DxPieChartSeries
+    ArgumentField="(Order x) => x.Customer.Country"
+    ValueField="(Order x) => x.Freight"
+    SummaryMethod="Enumerable.Sum">
+    
+    <DxChartSeriesLabel Visible="true" FormatPattern="{argument}: {percentText}" Position="RelativePosition.Outside">
+        <DxChartSeriesLabelConnector Visible="true" />
+    </DxChartSeriesLabel>
+    
+</DxPieChartSeries>
+
+<DxChartLegend 
+    HorizontalAlignment="HorizontalAlignment.Center"
+    VerticalAlignment="VerticalEdge.Bottom" 
+    Orientation="Orientation.Horizontal" 
+    Position="RelativePosition.Outside" />
+
+@code {
+    [CascadingParameter] 
+    public DxChartListEditor Editor { get; set; }
+
+    protected override void OnParametersSet()
+    {
+        base.OnParametersSet();
+
+        var pieChart = (DxPieChartModel)Editor.ChartModel;
+        
+        pieChart.CssClass = "chart-fullscreen";
+        pieChart.MinDiameter = 0.9;
+    }
+}

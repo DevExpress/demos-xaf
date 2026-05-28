@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?><Project Sdk="Microsoft.NET.Sdk.Web">
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+		<CheckEolTargetFramework>false</CheckEolTargetFramework>
+		<Configurations>Debug;Release;EasyTest</Configurations>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<EnableDefaultItems>false</EnableDefaultItems>
+ 		<ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+        <NoWarn>$(NoWarn)</NoWarn>
+        <WarningsNotAsErrors>;$(WarningsNotAsErrors)</WarningsNotAsErrors>
+	</PropertyGroup>
+	<PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+		<DefineConstants>TRACE;DEBUG</DefineConstants>
+	</PropertyGroup>
+	<PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+		<DefineConstants>TRACE</DefineConstants>
+	</PropertyGroup>
+	<PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'EasyTest|AnyCPU' ">
+		<DefineConstants>TRACE;DEBUG;EASYTEST</DefineConstants>
+	</PropertyGroup>
+	<ItemGroup>
+		<ProjectReference Include="..\OutlookInspiredDemo.Module\OutlookInspiredDemo.Module.csproj" />
+	</ItemGroup>
+	
+	<ItemGroup>
+		<Compile Include="Components\**\*.cs" />
+		<Compile Include="Controllers\**\*.cs" />
+		<Compile Include="Editors\**\*.cs" />
+		<Compile Include="Services\**\*.cs" />
+		<Compile Include="*.cs" />
+		<Content Include="Components\EmployeeEvaluationColumnTemplate.razor.css" />
+		<Content Include="Components\EmployeeTasksColumnTemplate.razor.css" />
+		<Content Include="Editors\LayoutViewStacked\StackedLayoutView.razor.css" />
+		<Content Include="Editors\LayoutView\LayoutView.razor.css" />
+		<Content Include="Editors\LayoutView\SideBySideLayout.razor.css" />
+		<Content Include="Properties\launchSettings.json" CopyToOutputDirectory="PreserveNewest" />
+		<Content Include="wwwroot\**\*.*" />
+		<Content Include="Charts\**\*.razor" />
+		<Content Include="Components\**\*.razor" />
+		<Content Include="Editors\**\*.razor" />
+		<Content Include="Editors\**\*.js" />
+		<Content Include="Images\**\*.*" />
+		<Content Include="Images\ReadMe.txt" />
+		<Content Include="Pages\**\*.*" />
+		<Content Include="*.razor" />
+		<Content Include="appsettings.json" CopyToOutputDirectory="PreserveNewest" />
+		<Content Include="appsettings.Development.json" CopyToOutputDirectory="PreserveNewest" />
+		<Content Include="Model.xafml" CopyToOutputDirectory="PreserveNewest" />
+		<Content Include="ReadMe.txt" />
+	</ItemGroup>
+	
+	<ItemGroup>
+		<PackageReference Include="Azure.Identity" />
+		<PackageReference Include="System.Data.OleDb" />
+		<PackageReference Include="System.Drawing.Common" />
+		<PackageReference Include="System.Reactive" />
+		<PackageReference Include="System.ServiceModel.Http" />
+		<PackageReference Include="System.ServiceModel.NetTcp" />
+		<PackageReference Include="MessagePack" />
+		<PackageReference Include="Microsoft.CodeAnalysis.Workspaces.MSBuild" />
+		<PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" />
+		<PackageReference Include="Microsoft.CodeAnalysis.CSharp.Workspaces" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Proxies" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Design" />
+		<PackageReference Include="Microsoft.Identity.Client" />
+		<PackageReference Include="Microsoft.IdentityModel.Protocols.OpenIdConnect" />
+		<PackageReference Include="Microsoft.NETCore.Platforms" />
+		<PackageReference Include="Remote.Linq.EntityFrameworkCore" />
+		<PackageReference Include="Remote.Linq.Text.Json" />
+		<PackageReference Include="DevExtreme.AspNet.Data" />
+		<PackageReference Include="Microsoft.AspNetCore.OData" />
+		<PackageReference Include="Swashbuckle.AspNetCore.Annotations" />
+		<PackageReference Include="Swashbuckle.AspNetCore" />
+	</ItemGroup>
+	<ItemGroup>
+		<PackageReference Include="DevExpress.Document.Processor" VersionOverride="26.1.2-beta-26148" />
+		<PackageReference Include="DevExpress.ExpressApp.MultiTenancy.Blazor.EFCore" VersionOverride="26.1.2-beta-26148" />
+		<PackageReference Include="DevExpress.ExpressApp.Blazor.All" VersionOverride="26.1.2-beta-26148" />
+		<PackageReference Include="DevExpress.ExpressApp.WebApi" VersionOverride="26.1.2-beta-26148" />
+		
+		
+		
+		
+    
+    
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+	</ItemGroup>
+	<ItemGroup>
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+	</ItemGroup>
+	<ItemGroup>
+	  <Compile Include="Utils\ImageHelper.cs" />
+	</ItemGroup>
+</Project>

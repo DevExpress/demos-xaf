@@ -1,0 +1,41 @@
+﻿@using DevExpress.Blazor
+@using DevExpress.ExpressApp.Blazor.Editors
+@using FeatureCenter.Module.Northwind
+
+<DxChartCommonSeries
+    NameField="(Order x) => x.Employee.FullName"
+    ArgumentField="(Order x) => x.Employee.FullName"
+    ValueField="(Order x) => x.Freight"
+    SummaryMethod="Enumerable.Sum">
+    
+    <SeriesTemplate>
+        <DxChartBarSeries Settings="@context" />
+    </SeriesTemplate>
+
+</DxChartCommonSeries>
+
+<DxChartTooltip Enabled="true" Position="RelativePosition.Outside">
+    <div class="chart-tooltip">
+        <span>@context.Point.Argument: @($"{context.Point.Value:C2}")</span>
+    </div>
+</DxChartTooltip>
+
+<DxChartLegend 
+    HorizontalAlignment="HorizontalAlignment.Center" 
+    VerticalAlignment="VerticalEdge.Bottom"
+    Orientation="Orientation.Horizontal"
+    Position="RelativePosition.Outside" />
+
+@code {
+    [CascadingParameter] 
+    DxChartListEditor Editor { get; set; }
+
+    protected override void OnParametersSet()
+    {
+        base.OnParametersSet();
+
+        var chart = Editor.ChartModel;
+
+        chart.CssClass = "chart-fullscreen";
+    }
+}

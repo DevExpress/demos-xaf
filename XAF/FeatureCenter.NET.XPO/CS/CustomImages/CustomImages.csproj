@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?><Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+<CheckEolTargetFramework>false</CheckEolTargetFramework>
+    <EmbeddedResourceUseDependentUponConvention>false</EmbeddedResourceUseDependentUponConvention>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <RootNamespace>CustomImages</RootNamespace>
+    <AssemblyName>CustomImages</AssemblyName>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <Configurations>Debug;Release</Configurations>
+    <NoWarn>$(NoWarn)</NoWarn>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="CustomImagesAssemblyInfo.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+	<ItemGroup>
+		<PackageReference Include="DevExpress.EasyTest.TestExecutor" VersionOverride="26.1.2-beta-26148" />
+	</ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Images\BO_CustomImageLibraryObject.png" />
+    <EmbeddedResource Include="Images\BO_CustomImageLibraryObject_32x32.png" />
+  </ItemGroup>
+</Project>

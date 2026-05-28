@@ -1,0 +1,29 @@
+﻿using DevExpress.ExpressApp;
+using DevExpress.ExpressApp.Blazor;
+using DevExpress.ExpressApp.SystemModule;
+using DevExpress.ExpressApp.Utils;
+
+namespace OutlookInspiredDemo.Blazor.Server;
+
+public class OutlookInspiredBlazorApplication : BlazorApplication {
+    public OutlookInspiredBlazorApplication(){
+        AboutInfo.Instance.Version = "Version " + AssemblyInfo.FileVersion;
+        AboutInfo.Instance.Copyright = AssemblyInfo.AssemblyCopyright + " All Rights Reserved";
+    }
+    protected override SettingsStorage CreateLogonParameterStoreCore() => new EmptySettingsStorage();
+
+    protected override void OnSetupStarted() {
+        base.OnSetupStarted();
+#if DEBUG || EASYTEST
+        if(CheckCompatibilityType == CheckCompatibilityType.DatabaseSchema) {
+            DatabaseUpdateMode = DatabaseUpdateMode.UpdateDatabaseAlways;
+        }
+#endif
+    }
+
+    class EmptySettingsStorage : SettingsStorage {
+        public override string LoadOption(string optionPath, string optionName) => null;
+        public override void SaveOption(string optionPath, string optionName, string optionValue) { }
+    }
+
+}

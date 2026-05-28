@@ -1,0 +1,117 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Application Logo="ExpressAppLogo">
+  <SchemaModules>
+    <SchemaModule Name="SchedulerModuleBase" Version="13.1.1.0" IsNewNode="True" />
+    <SchemaModule Name="SchedulerWindowsFormsModule" Version="13.1.1.0" IsNewNode="True" />
+    <SchemaModule Name="SystemModule" Version="13.1.6.0" IsNewNode="True" />
+    <SchemaModule Name="SystemWindowsFormsModule" Version="13.1.1.0" IsNewNode="True" />
+  </SchemaModules>
+  <Views>
+    <ListView Id="Employee_Top5_ListView">
+      <Columns IsNewNode="True">
+        <ColumnInfo Id="FirstName" Width="70" />
+        <ColumnInfo Id="LastName" Width="70" />
+        <ColumnInfo Id="Photo" Width="135" />
+        <ColumnInfo Id="FullName" Width="400" />
+      </Columns>
+    </ListView>
+    <ListView Id="DataAccessModeDemoObject_ListView">
+      <Columns>
+        <ColumnInfo Id="Name" Width="210" />
+        <ColumnInfo Id="EnumProperty" Width="105" />
+        <ColumnInfo Id="IntegerProperty" Width="105" />
+        <ColumnInfo Id="BooleanProperty" Width="105" />
+        <ColumnInfo Id="ReferenceObjectA" Width="210" />
+        <ColumnInfo Id="ReferenceObjectA.ReferenceObjectB" Width="210" />
+        <ColumnInfo Id="ReferenceObjectA.ReferenceObjectB.ReferenceObjectC" Width="210" />
+      </Columns>
+    </ListView>
+    <ListView Id="LocalizationObject_ListView">
+      <Columns>
+        <ColumnInfo Id="EnumerationProperty" Width="100" />
+      </Columns>
+    </ListView>
+    <ListView Id="NavigationObject_NavigationItems_ListView">
+      <Columns>
+        <ColumnInfo Id="Name" Width="186" />
+        <ColumnInfo Id="ImageName" Width="120" />
+        <ColumnInfo Id="ChildItemsDisplayStyle" Width="119" />
+      </Columns>
+    </ListView>
+    <ListView Id="Order_ListView" IsGroupPanelVisible="True">
+      <Columns>
+        <ColumnInfo Id="Employee" Width="611" />
+        <ColumnInfo Id="Customer.CompanyName" Width="677" />
+        <ColumnInfo Id="Customer.Country" Width="88" />
+        <ColumnInfo Id="OrderDate" Width="153" />
+        <ColumnInfo Id="Freight" Width="279" />
+      </Columns>
+    </ListView>
+    <ListView Id="OrderBands_ListView">
+      <Columns>
+        <ColumnInfo Id="Contact_Name" Width="120" />
+        <ColumnInfo Id="Contact_Phone" Width="94" />
+        <ColumnInfo Id="Date" Width="63" />
+        <ColumnInfo Id="Contact_Email" Width="200" />
+        <ColumnInfo Id="Qty" Width="41" />
+        <ColumnInfo Id="Product_Company" Width="52" />
+        <ColumnInfo Id="Product_Country" Width="52" />
+        <ColumnInfo Id="Product_Name" Width="0" />
+        <ColumnInfo Id="Product_Region" Width="52" />
+        <ColumnInfo Id="Product_UnitPrice" Width="0" />
+      </Columns>
+    </ListView>
+    <ListView Id="RuleValueComparisonObject_Collection_ListView">
+      <Columns>
+        <ColumnInfo Id="SumIsGreaterThan100" Width="175" />
+      </Columns>
+    </ListView>
+    <ListView Id="RuleRangeObject_Collection_ListView">
+      <Columns>
+        <ColumnInfo Id="AtLeastOneValueWithinFirstWeekOf2009" Width="250" />
+        <ColumnInfo Id="SumBetween0And50" Width="175" />
+      </Columns>
+    </ListView>
+    <ListView Id="Order_ListView_Chart_Countries">
+      <Columns>
+        <ColumnInfo Id="OrderID" Width="50" />
+        <ColumnInfo Id="Customer" Width="70" />
+        <ColumnInfo Id="Employee" Width="70" />
+        <ColumnInfo Id="Freight" Width="50" />
+      </Columns>
+    </ListView>
+    <ListView Id="Order_ListView_Chart_Employees">
+      <Columns>
+        <ColumnInfo Id="OrderID" Width="50" />
+        <ColumnInfo Id="Customer" Width="70" />
+        <ColumnInfo Id="Employee" Width="70" />
+        <ColumnInfo Id="Freight" Width="50" />
+      </Columns>
+    </ListView>
+    <ListView Id="Order_ListView_Chart_SalesByYears">
+      <Columns>
+        <ColumnInfo Id="OrderID" Width="50" />
+        <ColumnInfo Id="Customer" Width="70" />
+        <ColumnInfo Id="Employee" Width="70" />
+        <ColumnInfo Id="Freight" Width="50" />
+      </Columns>
+    </ListView>
+    <ListView Id="Order_ListView_Default">
+      <Columns>
+        <ColumnInfo Id="Employee" Width="611" />
+        <ColumnInfo Id="Customer.CompanyName" Width="677" />
+        <ColumnInfo Id="Customer.Country" Width="88" />
+        <ColumnInfo Id="OrderDate" Width="153" />
+        <ColumnInfo Id="Freight" Width="279" />
+      </Columns>
+    </ListView>
+    <ListView Id="Order_ListView_PivotGrid_SalesAnalysis">
+      <Columns>
+        <ColumnInfo Id="OrderID" Width="50" />
+        <ColumnInfo Id="Customer" Width="70" />
+        <ColumnInfo Id="Employee" Width="70" />
+        <ColumnInfo Id="Freight" Width="50" />
+      </Columns>
+    </ListView>
+  </Views>
+</Application>

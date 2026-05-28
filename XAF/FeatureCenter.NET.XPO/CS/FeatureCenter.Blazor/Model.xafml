@@ -1,0 +1,130 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Application>
+  <ActionDesign>
+    <Actions>
+      <Action Id="SimpleDemoAction_Enabled" ImageName="Action_Save_Alt" />
+    </Actions>
+  </ActionDesign>
+  <Options UIType="TabbedMDI"
+       RestoreTabbedMdiLayout="True"
+       ShowTabImage="True"
+       FormStyle="Ribbon"
+       VirtualScrollingEnabled="True">
+  </Options>
+  <NavigationItems>
+    <Items>
+      <Item Id="ListEditors">
+        <Items>
+          <Item Id="Tree">
+            <Items>
+              <Item Id="NodeImages" Removed="True" />
+            </Items>
+          </Item>
+        </Items>
+      </Item>
+      <Item Id="Property Editors">
+        <Items>
+          <Item Id="SpreadsheetProperties_ListView" Removed="True" />
+        </Items>
+      </Item>
+    </Items>
+  </NavigationItems>
+  <Views>
+    <ListView Id="Order_ListView_PivotGrid_SalesAnalysis" EditorTypeName="DevExpress.ExpressApp.Blazor.Editors.DxPivotGridListEditor" DataAccessMode="DataView" >
+      <Columns>
+        <ColumnInfo Id="Customer.Country" PropertyName="Customer.Country" Index="0" PivotFieldArea="Row" IsNewNode="True" />
+        <ColumnInfo Id="Customer.City" PropertyName="Customer.City" Index="1" PivotFieldArea="Row" IsNewNode="True" />
+        <ColumnInfo Id="Customer" PropertyName="Customer" Index="2" PivotFieldArea="Row" IsNewNode="True" />
+        <ColumnInfo Id="Freight" PropertyName="Freight" Index="3" PivotFieldArea="Data" />
+        <ColumnInfo Id="Employee" PropertyName="Employee" Index="4" PivotFieldArea="Column" IsNewNode="True" />
+      </Columns>
+    </ListView>
+    <DetailView Id="WelcomeObject_DetailView">
+      <Items>
+        <StaticText Id="Welcome_Static" Text="This demo has been designed to help you quickly get acquainted with the eXpressAppFramework and start using it effectively. If you are new to the eXpressApp Framework, you can get a glimpse of various features offered by XAF. Each individual demo shows off some particular XAF feature and comes with a description of that functionality. If you are a seasoned XAF developer, this demo can prove valuable to you too. You can refer to this demo's source code to see how some specific behavior can be implemented.&#xD;&#xA;&#xD;&#xA;To navigate through the individual demos, use the tree view on the left." />
+      </Items>
+    </DetailView>
+    <DetailView Id="DetailViewActionsObject_DetailView">
+      <Layout>
+        <LayoutGroup Id="Main">
+          <LayoutGroup Id="SimpleEditors">
+            <LayoutGroup Id="DetailViewActionsObject" Direction="Vertical">
+              <LayoutItem Id="Name" RelativeSize="100" />
+              <LayoutItem Id="DetailViewActions" RelativeSize="100" />
+            </LayoutGroup>
+          </LayoutGroup>
+        </LayoutGroup>
+      </Layout>
+    </DetailView>
+    <DetailView Id="ReferenceProperties_DetailView">
+      <Layout>
+        <LayoutGroup Id="Main" RelativeSize="100">
+          <LayoutGroup Id="SimpleEditors">
+            <LayoutGroup Id="ReferenceProperties" ShowCaption="False" RelativeSize="45.14038876889849" Direction="Vertical">
+              <LayoutGroup Id="ReferenceProperties_col1" Removed="True">
+              </LayoutGroup>
+              <LayoutGroup Id="Item3" ShowCaption="True" Caption="Lookup" CaptionLocation="Top" Index="1" RelativeSize="31.578947368421051" IsNewNode="True">
+                <LayoutItem Id="LookupReferencedObject" ViewItem="LookupReferencedObject" Index="0" RelativeSize="100" IsNewNode="True" />
+              </LayoutGroup>
+              <LayoutGroup Id="ReferenceProperties_col2" Direction="Horizontal" Index="1" RelativeSize="35.4796320630749" Removed="True" />
+              <LayoutGroup Id="Item21" ShowCaption="True" Caption="Popup Detail View" CaptionLocation="Top" Index="2" RelativeSize="33.014354066985646" IsNewNode="True">
+                <LayoutItem Id="PopupDetailViewObject" ShowCaption="True" ViewItem="PopupDetailViewObject" Index="0" RelativeSize="100" IsNewNode="True" />
+              </LayoutGroup>
+              <LayoutGroup Id="Item4" Index="2" RelativeSize="30.097087378640776" Removed="True">
+                <LayoutItem Id="ExpandPropertiesObject.Name" RelativeSize="30.188679245283019" />
+                <LayoutItem Id="ExpandPropertiesObject.Notes" RelativeSize="69.811320754716988" />
+              </LayoutGroup>
+              <LayoutGroup Id="06989ded-3335-4619-9676-c2d4d0b85b36" Caption="06989ded-3335-4619-9676-c2d4d0b85b36(4)" RelativeSize="16.942148760330578" Direction="Horizontal" Removed="True">
+                <LayoutGroup Id="Item2" RelativeSize="100" Index="0" Removed="True">
+                  <LayoutItem Id="PopupDetailViewObject" RelativeSize="100" />
+                </LayoutGroup>
+                <LayoutGroup Id="Item3" RelativeSize="50" Removed="True">
+                  <LayoutItem Id="LookupReferencedObject" RelativeSize="100" />
+                </LayoutGroup>
+              </LayoutGroup>
+              <LayoutGroup Id="Item1" RelativeSize="30.646672914714152" Removed="True">
+                <LayoutItem Id="EmbeddedDetailViewObject" RelativeSize="100" />
+              </LayoutGroup>
+            </LayoutGroup>
+            <LayoutGroup Id="NamedBaseObject" RelativeSize="54.85961123110151" Caption="Name">
+              <LayoutGroup Id="Item1" ShowCaption="True" Caption="Embedded Detail View" CaptionLocation="Top" Index="0" RelativeSize="27.165354330708663" IsNewNode="True">
+                <LayoutItem Id="EmbeddedDetailViewObject" ShowCaption="False" ViewItem="EmbeddedDetailViewObject" Index="0" RelativeSize="100" IsNewNode="True" />
+              </LayoutGroup>
+              <LayoutGroup Id="Item4" ShowCaption="True" Caption="Expand Properties" CaptionLocation="Top" Index="1" RelativeSize="60.236220472440948" IsNewNode="True">
+                <LayoutItem Id="ExpandPropertiesObject.Name" ViewItem="ExpandPropertiesObject.Name" Index="0" RelativeSize="25.196850393700789" IsNewNode="True" />
+                <LayoutItem Id="ExpandPropertiesObject.Notes" ViewItem="ExpandPropertiesObject.Notes" Index="1" RelativeSize="74.803149606299215" IsNewNode="True" />
+              </LayoutGroup>
+              <LayoutItem Id="Name" RelativeSize="12.598425196850394" Index="2" />
+            </LayoutGroup>
+          </LayoutGroup>
+        </LayoutGroup>
+      </Layout>
+    </DetailView>
+    <ListView Id="RichTextProperties_ListView">
+      <Columns>
+        <ColumnInfo Id="RichTextEditor" MinWidth="470" />
+        <ColumnInfo Id="RichTextEditorWithBars" Index="-1" />
+      </Columns>
+    </ListView>
+    <DetailView Id="RichTextProperties_DetailView">
+      <Layout>
+        <LayoutGroup Id="Main">
+          <LayoutGroup Id="SimpleEditors">
+            <LayoutGroup Id="NamedBaseObject" Index="0">
+              <LayoutItem Id="Name"/>
+            </LayoutGroup>
+            <LayoutGroup Id="RichTextProperties" Caption="RichTextProperties" Index="1">
+              <LayoutItem Id="RichTextEditor" />
+              <LayoutItem Id="RichTextEditorWithBars" Removed="True" />
+            </LayoutGroup>
+          </LayoutGroup>
+        </LayoutGroup>
+      </Layout>
+    </DetailView>
+    <ListView Id="Order_ListView">
+      <Variants>
+        <Variant Id="AsPivot" Removed="True" />
+      </Variants>
+    </ListView>
+  </Views>
+</Application>

@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?><Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+<CheckEolTargetFramework>false</CheckEolTargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <EmbeddedResourceUseDependentUponConvention>false</EmbeddedResourceUseDependentUponConvention>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>FeatureCenter.Win</RootNamespace>
+    <AssemblyName>FeatureCenter.Win</AssemblyName>
+    <AppConfig>App.NetCore.Desktop.config</AppConfig>
+    <ApplicationIcon>demo-center.ico</ApplicationIcon>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <NoWarn>$(NoWarn)</NoWarn>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <UseVSHostingProcess>false</UseVSHostingProcess>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\FeatureCenter.Module\FeatureCenter.Module.csproj" />
+    <ProjectReference Include="..\FeatureCenter.Module.Win\FeatureCenter.Module.Win.csproj" />
+  </ItemGroup>
+  <PropertyGroup>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" />
+    <PackageReference Include="Microsoft.Data.SqlClient" />
+    <PackageReference Include="Microsoft.Extensions.Options" />
+	<PackageReference Include="Microsoft.NETCore.Platforms" />
+	<PackageReference Include="Microsoft.IdentityModel.Protocols.OpenIdConnect" />
+	<PackageReference Include="Azure.Identity" />
+	  <PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" />
+  </ItemGroup>
+  <ItemGroup>
+	  <PackageReference Include="DevExpress.ExpressApp.Dashboards.Win" VersionOverride="26.1.2-beta-26148" />
+    <PackageReference Include="DevExpress.ExpressApp.Notifications.Win" VersionOverride="26.1.2-beta-26148" />
+    <PackageReference Include="DevExpress.ExpressApp.Office.Win" VersionOverride="26.1.2-beta-26148" />
+    <PackageReference Include="DevExpress.ExpressApp.ReportsV2.Win" VersionOverride="26.1.2-beta-26148" />
+    <PackageReference Include="DevExpress.ExpressApp.StateMachine" VersionOverride="26.1.2-beta-26148" />
+    <PackageReference Include="DevExpress.ExpressApp.AuditTrail.Xpo" VersionOverride="26.1.2-beta-26148" />
+    <PackageReference Include="DevExpress.ExpressApp.Chart.Win" VersionOverride="26.1.2-beta-26148" />
+    <PackageReference Include="DevExpress.ExpressApp.FileAttachment.Win" VersionOverride="26.1.2-beta-26148" />
+    <PackageReference Include="DevExpress.ExpressApp.PivotGrid.Win" VersionOverride="26.1.2-beta-26148" />
+    <PackageReference Include="DevExpress.ExpressApp.Scheduler.Win" VersionOverride="26.1.2-beta-26148" />
+    <PackageReference Include="DevExpress.ExpressApp.TreeListEditors.Win" VersionOverride="26.1.2-beta-26148" />
+    <PackageReference Include="DevExpress.ExpressApp.Validation.Win" VersionOverride="26.1.2-beta-26148" />
+    <PackageReference Include="DevExpress.ExpressApp.ViewVariantsModule" VersionOverride="26.1.2-beta-26148" />
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Properties\DemoApplicationVersionInfo.cs" />
+    <Compile Include="Program.cs" />
+    <EmbeddedResource Include="SplashImage.png" />
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="WinApplication.resx">
+      <DependentUpon>WinApplication.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="WinApplication.cs" />
+    <Compile Include="WinApplication.Designer.cs">
+      <DependentUpon>WinApplication.cs</DependentUpon>
+    </Compile>
+    <Content Include="Model.xafml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="app.manifest" />
+    <Content Include="App.NetCore.Desktop.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="demo-center.ico" />
+    <Content Include="ExpressApp.ico" />
+    <Content Include="nwind.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+</Project>

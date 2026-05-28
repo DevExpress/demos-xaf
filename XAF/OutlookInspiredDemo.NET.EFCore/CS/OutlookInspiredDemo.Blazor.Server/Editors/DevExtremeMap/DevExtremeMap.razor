@@ -1,0 +1,49 @@
+﻿@namespace OutlookInspiredDemo.Blazor.Server.Editors.Maps
+@implements IAsyncDisposable
+@inject IJSRuntime JSRuntime
+<div @ref="mapElement"></div>
+
+@code {
+    private IJSObjectReference mapModule;
+    private IJSObjectReference map;
+    private ElementReference mapElement;
+    private DotNetObjectReference<DevExtremeMap> dotNetHelper;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender) {
+        if(firstRender) {
+            dotNetHelper = DotNetObjectReference.Create(this);
+            mapModule = await JSRuntime.InvokeAsync<IJSObjectReference>("import", "./Editors/Maps/DevExtremeMap.razor.js");
+        }
+
+        if(map == null) {
+            var layers = Layers.Select(layer => layer.GetType().GetProperties().ToDictionary(prop => FirstCharacterToLower(prop.Name), prop => prop.GetValue(layer)));
+            var customAttributes = CustomAttributes.Select(FirstCharacterToLower).ToArray();
+            map = await mapModule.InvokeAsync<IJSObjectReference>("addMapToElement", mapElement, Height, layers, Bounds, customAttributes, Annotations, dotNetHelper);
+        }
+    }
+
+    string FirstCharacterToLower(string str) => string.IsNullOrEmpty(str) || char.IsLower(str, 0) ? str : char.ToLowerInvariant(str[0]) + str.Substring(1);
+
+    [Parameter, EditorRequired] public IEnumerable<BaseLayer> Layers { get; set; }
+    [Parameter] public double[] Bounds { get; set; }
+    [Parameter] public string Height { get; set; }
+    [Parameter] public string[] CustomAttributes { get; set; }
+    [Parameter] public EventCallback<string[]> SelectionChanged { get; set; }
+    [Parameter] public List<Annotation> Annotations { get; set; }
+
+    public void Refresh() {
+        mapModule.InvokeVoidAsync("dispose", mapElement);
+        map = null;
+    }
+
+    [JSInvokable]
+    public async Task OnSelectionChanged(string[] keys)
+        => await SelectionChanged.InvokeAsync(keys);
+
+    public async ValueTask DisposeAsync() {
+        if(map is not null) await map.DisposeAsync();
+        if(mapModule is not null) await mapModule.DisposeAsync();
+        dotNetHelper?.Dispose();
+    }
+
+}

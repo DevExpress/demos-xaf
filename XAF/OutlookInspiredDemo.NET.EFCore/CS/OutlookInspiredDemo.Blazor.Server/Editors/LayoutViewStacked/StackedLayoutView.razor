@@ -1,0 +1,24 @@
+﻿@using OutlookInspiredDemo.Blazor.Server.Utils
+@using OutlookInspiredDemo.Module.BusinessObjects
+
+<div class="store-card-container">
+    @if(Data != null) {
+        if(Data.Any()) {
+            @foreach(var entity in Data) {
+                <div class="stacked-card">
+                    <div class="stacked-body">
+                        @entity.Body
+                    </div>
+                    <div class="stacked-footer">
+                        <img src="@(ImageHelper.ToBase64Image(entity?.Image))" class="img-fluid" alt="Store Emblem">
+                    </div>
+                </div>
+            }
+        }
+        <p>RECORDS: @Data.Count()</p>
+    }
+</div>
+
+@code {
+    [Parameter, EditorRequired] public IEnumerable<IStackedLayoutView> Data { get; set; }
+}

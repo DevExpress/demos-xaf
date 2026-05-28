@@ -1,0 +1,54 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31919.166
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "FeatureCenter.Blazor", "FeatureCenter.Blazor\FeatureCenter.Blazor.csproj", "{8DDF8D6E-4B0F-42A4-9A0F-E118A0B3E9D7}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "FeatureCenter.Module.Blazor", "FeatureCenter.Module.Blazor\FeatureCenter.Module.Blazor.csproj", "{46930E15-D36A-475D-A4A5-83849040D49B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CustomImages", "CustomImages\CustomImages.csproj", "{42BD669A-E7EA-D03B-293A-A28F282CC4B3}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FeatureCenter.Module", "FeatureCenter.Module\FeatureCenter.Module.csproj", "{7D9D45F0-A3C1-6146-2A74-1CFA83AC8E70}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FeatureCenter.Module.Win", "FeatureCenter.Module.Win\FeatureCenter.Module.Win.csproj", "{BCDEEA4C-778D-F4B5-0552-6094805023D4}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FeatureCenter.Win", "FeatureCenter.Win\FeatureCenter.Win.csproj", "{741112DB-D51D-BC0C-4ABC-9E0DA1A34D31}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{8DDF8D6E-4B0F-42A4-9A0F-E118A0B3E9D7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8DDF8D6E-4B0F-42A4-9A0F-E118A0B3E9D7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8DDF8D6E-4B0F-42A4-9A0F-E118A0B3E9D7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8DDF8D6E-4B0F-42A4-9A0F-E118A0B3E9D7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{46930E15-D36A-475D-A4A5-83849040D49B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{46930E15-D36A-475D-A4A5-83849040D49B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{46930E15-D36A-475D-A4A5-83849040D49B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{46930E15-D36A-475D-A4A5-83849040D49B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{42BD669A-E7EA-D03B-293A-A28F282CC4B3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{42BD669A-E7EA-D03B-293A-A28F282CC4B3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{42BD669A-E7EA-D03B-293A-A28F282CC4B3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{42BD669A-E7EA-D03B-293A-A28F282CC4B3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7D9D45F0-A3C1-6146-2A74-1CFA83AC8E70}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7D9D45F0-A3C1-6146-2A74-1CFA83AC8E70}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7D9D45F0-A3C1-6146-2A74-1CFA83AC8E70}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7D9D45F0-A3C1-6146-2A74-1CFA83AC8E70}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BCDEEA4C-778D-F4B5-0552-6094805023D4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BCDEEA4C-778D-F4B5-0552-6094805023D4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BCDEEA4C-778D-F4B5-0552-6094805023D4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BCDEEA4C-778D-F4B5-0552-6094805023D4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{741112DB-D51D-BC0C-4ABC-9E0DA1A34D31}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{741112DB-D51D-BC0C-4ABC-9E0DA1A34D31}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{741112DB-D51D-BC0C-4ABC-9E0DA1A34D31}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{741112DB-D51D-BC0C-4ABC-9E0DA1A34D31}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {0A369EFB-7798-4163-9F76-DD0658788AA3}
+	EndGlobalSection
+EndGlobal

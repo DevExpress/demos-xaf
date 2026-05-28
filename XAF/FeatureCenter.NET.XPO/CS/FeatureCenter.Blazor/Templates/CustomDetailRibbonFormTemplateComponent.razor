@@ -1,0 +1,18 @@
+﻿@using DevExpress.ExpressApp
+@using DevExpress.ExpressApp.Blazor
+@using DevExpress.ExpressApp.Blazor.Components
+@using DevExpress.ExpressApp.Blazor.Templates
+
+@inherits FrameTemplateComponentBase<CustomDetailRibbonFormTemplate>
+
+<XafErrorBoundary>
+    <div class="main-content xaf-flex-auto">
+        @FrameTemplate.Ribbon.GetComponentContent()
+        <Hint FrameTemplate="FrameTemplate" />
+        <ViewSiteComponent ViewHolder="@FrameTemplate" />
+    </div>
+</XafErrorBoundary>
+
+@code {
+    public static RenderFragment Create(CustomDetailRibbonFormTemplate detailFormTemplate) => @<CustomDetailRibbonFormTemplateComponent FrameTemplate="@detailFormTemplate" />;
+}

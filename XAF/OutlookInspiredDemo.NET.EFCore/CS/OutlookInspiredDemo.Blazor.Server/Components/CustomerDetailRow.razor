@@ -1,0 +1,48 @@
+﻿@using DevExpress.Blazor
+@using OutlookInspiredDemo.Module.BusinessObjects
+@using OutlookInspiredDemo.Blazor.Server.Components
+@using OutlookInspiredDemo.Blazor.Server.Editors.LayoutView
+
+<DxTabs>
+    <DxTabPage>
+        <TextTemplate>
+            <BOImage ObjectType="typeof(CustomerEmployee)" />
+            Employees
+        </TextTemplate>
+        <ChildContent>
+            <OutlookInspiredDemo.Blazor.Server.Editors.LayoutView.LayoutView Data="@(Customer?.Employees ?? Enumerable.Empty<ILayoutViewItem>())" />
+        </ChildContent>
+    </DxTabPage>
+
+    <DxTabPage>
+        <TextTemplate>
+            <BOImage ObjectType="typeof(Order)" />
+            Recent Orders
+        </TextTemplate>
+        <ChildContent>
+            <DxGrid Data="@(Customer?.RecentOrders ?? Enumerable.Empty<Order>())" AllowSelectRowByClick=@true>
+                <Columns>
+                    <DxGridDataColumn FieldName="@nameof(Order.InvoiceNumber)" />
+                    <DxGridDataColumn FieldName="@nameof(Order.Employee)" />
+                    <DxGridDataColumn FieldName="@nameof(Order.OrderDate)" SortIndex="0" />
+                    <DxGridDataColumn FieldName="@nameof(Order.ShipDate)" />
+                    <DxGridDataColumn FieldName="@nameof(Order.SaleAmount)" />
+                    <DxGridDataColumn FieldName="@nameof(Order.ShippingAmount)" />
+                    <DxGridDataColumn FieldName="@nameof(Order.TotalAmount)" />
+                </Columns>
+                <TotalSummary>
+                    <DxGridSummaryItem SummaryType="GridSummaryItemType.Count" FieldName="@nameof(Order.InvoiceNumber)" />
+                    <DxGridSummaryItem SummaryType="GridSummaryItemType.Sum" FieldName="@nameof(Order.SaleAmount)" />
+                    <DxGridSummaryItem SummaryType="GridSummaryItemType.Sum" FieldName="@nameof(Order.TotalAmount)" />
+                    <DxGridSummaryItem SummaryType="GridSummaryItemType.Sum" FieldName="@nameof(Order.ShippingAmount)" />
+                </TotalSummary>
+            </DxGrid>
+        </ChildContent>
+    </DxTabPage>
+</DxTabs>
+
+@code {
+    [Parameter] public Customer Customer { get; set; }
+
+    public static RenderFragment Create(Customer customer) => @<CustomerDetailRow Customer="@customer" />;
+}

@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Application>
+  <ActionDesign>
+    <Actions>
+	  <Action Id="About Info" Caption="Über..." />
+      <Action Id="ChooseSkin" Caption="Stil auswählen" />
+      <Action Id="Close" Caption="Schließen" />
+      <Action Id="EditModel" Caption="Modell bearbeiten" />
+      <Action Id="Exit" Caption="Beenden" />
+      <Action Id="Export" Caption="Exportieren" />
+      <Action Id="OpenObject" Caption="Objekt öffnen" />
+      <Action Id="ShowToolbar" Caption="Zeige Symbolleiste" />
+    </Actions>
+  </ActionDesign>
+</Application>

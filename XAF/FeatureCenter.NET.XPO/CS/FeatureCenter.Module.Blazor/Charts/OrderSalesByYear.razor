@@ -1,0 +1,32 @@
+﻿@using DevExpress.Blazor
+@using DevExpress.ExpressApp.Blazor.Editors
+@using FeatureCenter.Module.Northwind
+
+<DxChartAreaSeries
+    ArgumentField="(Order x) => new DateTime(x.OrderDate.Year, 1, 1)"
+    ValueField="(Order x) => x.Freight"
+    SummaryMethod="Enumerable.Sum" />
+
+<DxChartArgumentAxis TickInterval="ChartAxisInterval.Year" />
+
+<DxChartTooltip Enabled="true">
+    <div class="chart-tooltip">
+        <span>@($"{context.Point.Argument:yyyy} : {context.Point.Value:C2}")</span>
+    </div>
+</DxChartTooltip>
+
+<DxChartLegend Visible="false"/>
+
+@code {
+    [CascadingParameter] 
+    DxChartListEditor Editor { get; set; }
+
+    protected override void OnParametersSet()
+    {
+        base.OnParametersSet();
+
+        var chart = Editor.ChartModel;
+
+        chart.CssClass = "chart-fullscreen";
+    }
+}

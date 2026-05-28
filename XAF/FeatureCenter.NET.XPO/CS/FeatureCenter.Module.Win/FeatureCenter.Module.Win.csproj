@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="utf-8"?><Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+<CheckEolTargetFramework>false</CheckEolTargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <EmbeddedResourceUseDependentUponConvention>false</EmbeddedResourceUseDependentUponConvention>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <OutputType>Library</OutputType>
+    <RootNamespace>FeatureCenter.Module.Win</RootNamespace>
+    <AssemblyName>FeatureCenter.Module.Win</AssemblyName>
+    <EnableDefaultItems>false</EnableDefaultItems>
+	<NoWarn>WFO1000;$(NoWarn)</NoWarn>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\FeatureCenter.Module\FeatureCenter.Module.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+	  <PackageReference Include="DevExpress.ExpressApp.Dashboards.Win" VersionOverride="26.1.2-beta-26148" />
+    <PackageReference Include="DevExpress.ExpressApp.Office.Win" VersionOverride="26.1.2-beta-26148" />
+    <PackageReference Include="DevExpress.ExpressApp.Chart.Win" VersionOverride="26.1.2-beta-26148" />
+    <PackageReference Include="DevExpress.ExpressApp.FileAttachment.Win" VersionOverride="26.1.2-beta-26148" />
+    <PackageReference Include="DevExpress.ExpressApp.PivotGrid.Win" VersionOverride="26.1.2-beta-26148" />
+    <PackageReference Include="DevExpress.ExpressApp.Scheduler.Win" VersionOverride="26.1.2-beta-26148" />
+    <PackageReference Include="DevExpress.ExpressApp.TreeListEditors.Win" VersionOverride="26.1.2-beta-26148" />
+    <PackageReference Include="DevExpress.ExpressApp.Validation.Win" VersionOverride="26.1.2-beta-26148" />
+    <PackageReference Include="DevExpress.Persistent.BaseImpl.Xpo" VersionOverride="26.1.2-beta-26148" />
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Actions\WinCustomizeActionControlController.cs" />
+    <Compile Include="Actions\WinCustomizeNavigationActionControlController.cs" />
+    <Compile Include="Actions\WinDisableExportControllerForDemoItem.cs" />
+    <Compile Include="Audit\AuditPerformanceDemoControllerWin.cs" />
+    <Compile Include="Audit\AuditPerformanceObject.cs" />
+    <Compile Include="Audit\AuditPerformanceObjectsBatchModificationController.cs" />
+    <Compile Include="ConcurrentModifications\WinConcurrentModificationsController.cs" />
+    <Compile Include="Controllers\ImageLibraryBrowserControllers.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="CreateDemoObjectsPoolControllerWin.cs" />
+    <Compile Include="CustomizeNavBarAppearanceController.cs" />
+    <Compile Include="DemoAboutInfoController.cs" />
+    <Compile Include="ImageLibrary\ImageBrowserCategory.cs" />
+    <Compile Include="ImageLibrary\ImagePreviewObject.cs" />
+    <Compile Include="ImageLibrary\ImageSourceBrowser.cs" />
+    <Compile Include="ImageLibrary\IPictureItem.cs" />
+    <Compile Include="ImageLibrary\WinThumbnailEditor.cs" />
+    <Compile Include="Localization\ChangeLanguageController.cs" />
+    <Compile Include="Splash\CustomXtraSplashForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Splash\CustomXtraSplashForm.Designer.cs">
+      <DependentUpon>CustomXtraSplashForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="HidePrintPreviewForNestedDetailViewController.cs" />
+    <Compile Include="ImagesGroup\ImageSourceBrowserViewController.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ListEditors\WinCustomListEditor.cs" />
+    <Compile Include="Navigation\NavigationActionContainerPropertyEditor.cs" />
+    <Compile Include="Printing\EventDemoObject.cs" />
+    <Compile Include="Printing\GridDemoObject.cs" />
+    <Compile Include="Printing\LayoutDemoObject.cs" />
+    <Compile Include="Printing\PrintingObjectsController.cs" />
+    <Compile Include="Printing\TreeListDemoObject.cs" />
+    <Compile Include="ProgressForm.cs" />
+    <Compile Include="PropertyEditors\CSCodePropertyEditor.cs" />
+    <Compile Include="Splash\SplashController.cs" />
+    <Compile Include="Templates\DetailForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Templates\DetailForm.designer.cs">
+      <DependentUpon>DetailForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Templates\DetailRibbonForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Templates\DetailRibbonForm.designer.cs">
+      <DependentUpon>DetailRibbonForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Templates\FrameTemplateLocalizers.cs" />
+    <Compile Include="Templates\MainForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Templates\MainForm.designer.cs">
+      <DependentUpon>MainForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Templates\MainRibbonForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Templates\MainRibbonForm.designer.cs">
+      <DependentUpon>MainRibbonForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="TreeList\CategorizedItemObject.cs" />
+    <Compile Include="TreeList\TreeNodeObject.cs" />
+    <Compile Include="PropertyEditors\CustomDateTimeEditor.cs" />
+    <Compile Include="PropertyEditors\CustomIntegerEditor.cs" />
+    <Compile Include="PropertyEditors\CustomStringEditor.cs" />
+    <Compile Include="SkinsWindowController.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="WinModule.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Updater.cs" />
+    <Compile Include="WinModule.Designer.cs">
+      <DependentUpon>WinModule.cs</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Splash\CustomXtraSplashForm.resx">
+      <DependentUpon>CustomXtraSplashForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Model.NetCore.Desktop\Model.DesignedDiffs.xafml">
+      <SubType>Designer</SubType>
+	  <LogicalName>FeatureCenter.Module.Win.Model.DesignedDiffs.xafml</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Templates\DetailForm.resx">
+      <DependentUpon>DetailForm.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Templates\DetailRibbonForm.resx">
+      <DependentUpon>DetailRibbonForm.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Templates\MainForm.resx">
+      <DependentUpon>MainForm.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Templates\MainRibbonForm.resx">
+      <DependentUpon>MainRibbonForm.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="WinModule.resx">
+      <DependentUpon>WinModule.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="PropertyEditors\Resources\StringInSpecialFormatRtfText.rtf" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Model.NetCore.Desktop\Model.DesignedDiffs.Localization.de.xafml">
+      <DependentUpon>Model.DesignedDiffs.xafml</DependentUpon>
+	  <LogicalName>FeatureCenter.Module.Win.Model.DesignedDiffs.Localization.de.xafml</LogicalName>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Templates\DetailForm.de.resx">
+      <DependentUpon>DetailForm.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Templates\DetailRibbonForm.de.resx">
+      <DependentUpon>DetailRibbonForm.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Templates\MainForm.de.resx">
+      <DependentUpon>MainForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Templates\MainRibbonForm.de.resx">
+      <DependentUpon>MainRibbonForm.cs</DependentUpon>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Images\ImageBrowserCategory.png" />
+    <EmbeddedResource Include="Images\ImageBrowserNode.png" />
+  </ItemGroup>
+  <ItemGroup>
+	<PackageReference Include="Microsoft.NETCore.Platforms" />
+  </ItemGroup>
+</Project>

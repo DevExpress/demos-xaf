@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?><Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <CheckEolTargetFramework>false</CheckEolTargetFramework>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <Configurations>Debug;Release</Configurations>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <NoWarn>$(NoWarn)</NoWarn>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+  
+  <ItemGroup>
+    <None Update="Model.xafml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="BlazorApplication.cs" />
+    <Compile Include="Program.cs" />
+    <Compile Include="Services\CircuitHandlerProxy.cs" />
+    <Compile Include="Services\InitialApplicationState.cs" />
+    <Compile Include="Startup.cs" />
+    <Compile Include="Templates\CustomDetailRibbonFormTemplate.cs" />
+    <Content Include="App_Data\nwind.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Pages\_Host.cshtml" />
+    <Content Include="Properties\launchSettings.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="_Imports.razor" />
+    <Content Include="App.razor" />
+    <Content Include="appsettings.Development.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="appsettings.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Model.xafml" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="wwwroot\**\*.*" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="DevExtreme.AspNet.Data" />
+    <PackageReference Include="Microsoft.Identity.Client" />
+    <PackageReference Include="System.CodeDom" />
+    <PackageReference Include="System.Reactive" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\CustomImages\CustomImages.csproj" />
+    <ProjectReference Include="..\FeatureCenter.Module\FeatureCenter.Module.csproj" />
+    <ProjectReference Include="..\FeatureCenter.Module.Blazor\FeatureCenter.Module.Blazor.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="DevExpress.ExpressApp.Blazor.All" VersionOverride="26.1.2-beta-26148" />
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+  </ItemGroup>
+  <ItemGroup>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Templates\CustomDetailRibbonFormTemplateComponent.razor" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Templates\Hint.razor" />
+  </ItemGroup>
+</Project>

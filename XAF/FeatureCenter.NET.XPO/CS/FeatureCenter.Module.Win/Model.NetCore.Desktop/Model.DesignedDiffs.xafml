@@ -1,0 +1,335 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Application>
+  <ActionDesign>
+    <Actions>
+      <Action Id="PrintingSettingsStorage" PaintStyle="CaptionAndImage" />
+    </Actions>
+  </ActionDesign>
+  <BOModel>
+    <Class Name="FeatureCenter.Module.PropertyEditors.ReferenceProperties">
+      <OwnMembers>
+        <Member Name="PopupDetailViewObject" PropertyEditorType="DevExpress.ExpressApp.Win.Editors.ObjectPropertyEditor" />
+      </OwnMembers>
+    </Class>
+  </BOModel>
+  <NavigationItems DefaultChildItemsDisplayStyle="List" NavigationStyle="TreeList">
+    <Items>
+      <Item Id="Actions">
+        <Items>
+          <Item Id="CustomizeActionControlObject" ViewId="CustomizeActionControlObject_DetailView" IsNewNode="True" />
+        </Items>
+      </Item>
+      <Item Id="Conditional Appearance" Index="4" />
+      <Item Id="Custom Fields" Index="5" />
+      <Item Id="Dashboards" Index="6" />
+      <Item Id="Domain Components" Index="7" />
+      <Item Id="Filtering" Index="8" />
+      <Item Id="Frame Templates" Index="9" IsNewNode="True">
+        <Items IsNewNode="True">
+          <Item Id="SplashDemoDashboard" ViewId="SplashDemoDashboard" IsNewNode="True" />
+        </Items>
+      </Item>
+      <Item Id="Key Property" Index="11" />
+      <Item Id="Layout" Index="13" />
+      <Item Id="ListEditors" Index="14" />
+      <Item Id="Localization" Index="15" />
+      <Item Id="Navigation" Index="16" />
+      <Item Id="NonPersistent" Index="17" />
+      <Item Id="Notifications" Index="18" />
+      <Item Id="Performance" Caption="Performance" Index="19" IsNewNode="True">
+        <Items IsNewNode="True">
+          <Item Id="PerformanceDashboard" ViewId="PerformanceDashboard" IsNewNode="True" />
+        </Items>
+      </Item>
+      <Item Id="Printing" Index="20" />
+      <Item Id="Property Editors" Index="21">
+        <Items>
+          <Item Id="ColorPropertiesObject_ListView" Removed="True" />
+        </Items>
+      </Item>
+      <Item Id="Reports" Index="22" />
+      <Item Id="Validation" Index="23" />
+      <Item Id="View Variants" Index="24" />
+      <Item Id="State Machine" Index="25" />
+      <Item Id="Default" Index="26" />
+    </Items>
+  </NavigationItems>
+  <Options EnableHtmlFormatting="True" />
+  <SchemaModules>
+    <SchemaModule Name="SchedulerModuleBase" Version="13.1.1.0" IsNewNode="True" />
+    <SchemaModule Name="SchedulerWindowsFormsModule" Version="13.1.1.0" IsNewNode="True" />
+    <SchemaModule Name="SystemModule" Version="13.1.6.0" />
+    <SchemaModule Name="SystemWindowsFormsModule" Version="13.1.1.0" IsNewNode="True" />
+    <SchemaModule Name="ValidationModule" Version="13.1.1.0" IsNewNode="True" />
+  </SchemaModules>
+  <Templates>
+    <Template Id="DevExpress.ExpressApp.Win.Templates.PopupForm" IsNewNode="True">
+      <FormStates IsNewNode="True">
+        <FormState Id="SchedulerNotifications_DetailView" State="Normal" X="470" Y="170" Width="1019" Height="667" IsNewNode="True" />
+        <FormState Id="TaskWithNotifications_DetailView" State="Normal" X="470" Y="170" Width="1019" Height="667" IsNewNode="True" />
+      </FormStates>
+    </Template>
+    <Template Id="FeatureCenter.Module.Win.MainForm" IsNewNode="True">
+      <FormStates IsNewNode="True">
+        <FormState Id="Default" State="Maximized" IsNewNode="True" />
+      </FormStates>
+    </Template>
+  </Templates>
+  <Views>
+    <DetailView Id="AuditPerformanceObject_DetailView">
+      <Layout>
+        <LayoutGroup Id="Main">
+          <LayoutGroup Id="SimpleEditors">
+            <LayoutGroup Id="NamedBaseObject" Index="0" />
+            <LayoutGroup Id="AuditPerformanceObject" Index="1" ShowCaption="False" />
+          </LayoutGroup>
+        </LayoutGroup>
+      </Layout>
+    </DetailView>
+    <DashboardView Id="ConcurrentModificationsDashboard">
+      <Layout>
+        <LayoutGroup Id="Main" TextAlignMode="AlignLocal" />
+      </Layout>
+    </DashboardView>
+    <DetailView Id="CriteriaProperties_DetailView">
+      <Items>
+        <PropertyEditor Id="CriteriaWithNestedProperties" Removed="True" />
+      </Items>
+      <Layout>
+        <LayoutGroup Id="Main" RelativeSize="100">
+          <LayoutGroup Id="SimpleEditors" Index="0" RelativeSize="100">
+            <LayoutGroup Id="CriteriaProperties">
+              <LayoutItem Id="CriteriaWithNestedProperties" Removed="True" />
+            </LayoutGroup>
+          </LayoutGroup>
+        </LayoutGroup>
+      </Layout>
+    </DetailView>
+    <ListView Id="CriteriaProperties_ListView">
+      <Columns>
+        <ColumnInfo Id="CriteriaWithNestedProperties" Removed="True" />
+      </Columns>
+    </ListView>
+    <ListView Id="CustomEmployee_ListView_1" ClassName="FeatureCenter.Module.Performance.CustomEmployee" IsNewNode="True">
+      <Columns IsNewNode="True">
+        <ColumnInfo Id="FullName" PropertyName="FullName" Width="400" SortIndex="0" SortOrder="Ascending" Index="0" IsNewNode="True" />
+        <ColumnInfo Id="FirstName" PropertyName="FirstName" Width="70" Index="1" IsNewNode="True" />
+        <ColumnInfo Id="LastName" PropertyName="LastName" Width="70" Index="2" IsNewNode="True" />
+      </Columns>
+    </ListView>
+	<DetailView Id="Messages_DetailView">
+      <Items>
+        <PropertyEditor Id="Win.Caption" PropertyName="Win.Caption" IsNewNode="True" />
+        <PropertyEditor Id="Win.Type" PropertyName="Win.Type" Caption="Notification Control Type" IsNewNode="True" />
+      </Items>
+      <Layout>
+        <LayoutGroup Id="Main">
+          <LayoutGroup Id="SimpleEditors" RelativeSize="100">
+            <LayoutGroup Id="MessageOptions" RelativeSize="100" ShowCaption="False">
+              <LayoutGroup Id="MessageOptions_col1" RelativeSize="50">
+              </LayoutGroup>
+              <LayoutGroup Id="MessageOptions_col2" RelativeSize="50">
+                <LayoutItem Id="Win.Caption" ViewItem="Win.Caption" ShowCaption="" Index="0" IsNewNode="True" />
+                <LayoutItem Id="Win.Type" ViewItem="Win.Type" ShowCaption="" Index="1"  IsNewNode="True" />
+              </LayoutGroup>
+            </LayoutGroup>
+          </LayoutGroup>
+          <LayoutGroup Id="SizeableEditors">
+            <LayoutItem Id="ActionContainer" />
+            <LayoutItem Id="HowToDoIt" Index="1" />
+          </LayoutGroup>
+        </LayoutGroup>
+      </Layout>
+    </DetailView>
+    <DetailView Id="CustomizeActionControlObject_DetailView">
+      <Items>
+        <ActionContainerViewItem Id="CustomizeActionViewItemRecordEdit" ActionContainer="RecordEdit" Caption="CustomizeActionViewItemRecordEdit" IsNewNode="True" />
+        <ActionContainerViewItem Id="CustomizeActionViewItemView" ActionContainer="View" Caption="CustomizeActionViewItemEdit" IsNewNode="True" />
+      </Items>
+      <Layout>
+        <LayoutGroup Id="Main" RelativeSize="100">
+          <LayoutGroup Id="SimpleEditors" RelativeSize="100">
+            <LayoutGroup Id="CustomizeAction" Index="0" RelativeSize="100" Caption="Caption">
+              <LayoutItem Id="CustomizeActionViewItemView" ViewItem="CustomizeActionViewItemView" Index="0" RelativeSize="95.02332814930016" IsNewNode="True" />
+              <LayoutItem Id="CustomizeActionViewItemRecordEdit" ViewItem="CustomizeActionViewItemRecordEdit" Index="1" RelativeSize="95.02332814930016" IsNewNode="True" />
+              <LayoutItem Id="Caption" Removed="True" />
+            </LayoutGroup>
+          </LayoutGroup>
+        </LayoutGroup>
+      </Layout>
+    </DetailView>
+    <DashboardView Id="DashboardView1">
+      <Layout>
+        <LayoutGroup Id="Main" TextAlignMode="AlignLocal">
+          <LayoutGroup Id="Item1" TextAlignMode="AlignLocal" />
+          <SplitterItem Id="SplitterItem1" Index="1" RelativeSize="1" IsNewNode="True" />
+          <LayoutItem Id="Sales_Analysis" Index="2" ViewItem="Sales_Analysis" />
+        </LayoutGroup>
+      </Layout>
+    </DashboardView>
+    <DashboardView Id="DashboardView2">
+      <Layout>
+        <LayoutGroup Id="Main" TextAlignMode="AlignLocal">
+          <LayoutItem Id="Top_5_Employees" Index="2" ViewItem="Top_5_Employees" />
+        </LayoutGroup>
+      </Layout>
+    </DashboardView>
+    <DashboardView Id="DashboardView3">
+      <Layout>
+        <LayoutGroup Id="Main" TextAlignMode="AlignLocal">
+          <SplitterItem Id="SplitterItem1" Index="1" RelativeSize="0" IsNewNode="True" />
+        </LayoutGroup>
+      </Layout>
+    </DashboardView>
+    <DashboardView Id="DashboardView4">
+      <Layout>
+        <LayoutGroup Id="Main" TextAlignMode="AlignLocal">
+          <LayoutGroup Id="Text_Image_ActionContainer">
+            <LayoutGroup Id="TextGroup" TextAlignMode="AlignLocal" />
+            <LayoutGroup Id="ImageAndActionContainerGroup" TextAlignMode="AlignLocal">
+              <LayoutGroup Id="ImageGroup" TextAlignMode="AlignLocal" />
+              <LayoutGroup Id="ActionContainerGroup" TextAlignMode="AlignLocal">
+                <LayoutItem Id="ActionContainer" SizeConstraintsType="Custom" />
+              </LayoutGroup>
+            </LayoutGroup>
+          </LayoutGroup>
+        </LayoutGroup>
+      </Layout>
+    </DashboardView>
+    <ListView Id="DataAccessModeDemoObject_ListView" DataAccessMode="InstantFeedback" />
+    <DetailView Id="DetailViewActionsObject_DetailView" ClassName="FeatureCenter.Module.Actions.DetailViewActionsObject">
+      <Layout>
+        <LayoutGroup Id="Main">
+          <LayoutGroup Id="SimpleEditors">
+            <LayoutGroup Id="DetailViewActionsObject">
+              <LayoutItem Id="DetailViewActions" TextAlignMode="CustomSize" ViewItem="DetailViewActions" />
+            </LayoutGroup>
+          </LayoutGroup>
+        </LayoutGroup>
+      </Layout>
+    </DetailView>
+    <ListView Id="FullyAuditedBatchCreationObject_ListView">
+      <Columns>
+        <ColumnInfo Id="Name" PropertyName="Name">
+          <Summary>
+            <ColumnSummaryItem Id="Summary0" Index="0" SummaryType="Count" IsNewNode="True" />
+          </Summary>
+        </ColumnInfo>
+      </Columns>
+    </ListView>
+    <ListView Id="Order_ListView_Chart_Countries" EditorTypeName="DevExpress.ExpressApp.Chart.Win.ChartListEditor" />
+    <ListView Id="Order_ListView_Chart_Employees" EditorTypeName="DevExpress.ExpressApp.Chart.Win.ChartListEditor" />
+    <ListView Id="Order_ListView_Chart_SalesByYears" EditorTypeName="DevExpress.ExpressApp.Chart.Win.ChartListEditor" />
+    <ListView Id="Order_ListView_PivotGrid_SalesAnalysis" EditorTypeName="DevExpress.ExpressApp.PivotGrid.Win.PivotGridListEditor" />
+    <ListView Id="OrderBands_ListView" AllowDelete="False">
+      <Columns>
+        <ColumnInfo Id="Contact_Phone" RowIndex="1" />
+        <ColumnInfo Id="Contact_Email" RowIndex="1" />
+        <ColumnInfo Id="Product_Country" RowIndex="1" />
+        <ColumnInfo Id="Product_Region" RowIndex="1" />
+      </Columns>
+    </ListView>
+    <DashboardView Id="PerformanceDashboard" Caption="Delayed Data Loading in Detail Views" ImageName="Delayed_DetailView_Data_Loading" IsNewNode="True">
+      <Items IsNewNode="True">
+        <DashboardViewItem Id="ListView" ViewId="CustomEmployee_ListView" Caption="List View" IsNewNode="True" />
+        <DashboardViewItem Id="ListView_with_DelayedDetailViewDataLoading" ViewId="CustomEmployee_ListView_1" ActionsToolbarVisibility="Show" Caption="List View with a delayed DetailView data loading" IsNewNode="True" />
+      </Items>
+      <Layout IsNewNode="True">
+        <LayoutGroup Id="Main" Index="0" RelativeSize="100" Direction="Horizontal" IsNewNode="True">
+          <LayoutGroup Id="ListView_Group" Caption="Default mode" ShowCaption="True" TextAlignMode="AlignWithChildren" RelativeSize="50" Index="0" IsNewNode="True">
+            <LayoutItem Id="ListView" ViewItem="ListView" RelativeSize="90" CaptionLocation="Top" IsNewNode="True" />
+          </LayoutGroup>
+          <LayoutGroup Id="ListView_with_DelayedDetailViewDataLoading_Group" Caption="Delayed data loading in DetailView" ShowCaption="True" TextAlignMode="AlignWithChildren" RelativeSize="50" Index="1" IsNewNode="True">
+            <LayoutItem Id="ListView_with_DelayedDetailViewDataLoading" ViewItem="ListView_with_DelayedDetailViewDataLoading" RelativeSize="90" CaptionLocation="Top" IsNewNode="True" />
+          </LayoutGroup>
+        </LayoutGroup>
+      </Layout>
+    </DashboardView>
+    <DetailView Id="ReferenceProperties_DetailView">
+      <Items>
+        <PropertyEditor Id="GridLookupReferencedObject" Removed="True" />
+      </Items>
+      <Layout>
+        <LayoutGroup Id="Main" RelativeSize="100">
+          <LayoutGroup Id="SimpleEditors">
+            <LayoutGroup Id="ReferenceProperties" ShowCaption="False" RelativeSize="27.03962703962704" Direction="Vertical">
+              <LayoutGroup Id="06989ded-3335-4619-9676-c2d4d0b85b36" Caption="06989ded-3335-4619-9676-c2d4d0b85b36(4)" RelativeSize="100">
+                <LayoutGroup Id="Item3" RelativeSize="50.470219435736674">
+                  <LayoutItem Id="LookupReferencedObject" RelativeSize="100" />
+                </LayoutGroup>
+                <LayoutGroup Id="Item2" RelativeSize="49.529780564263326">
+                  <LayoutItem Id="PopupDetailViewObject" RelativeSize="100" />
+                </LayoutGroup>
+              </LayoutGroup>
+              <LayoutGroup Id="ReferenceProperties_col1" Index="1" RelativeSize="23.354231974921632" Caption="Grid Lookup Referenced Object" Direction="Horizontal" Removed="True">
+                <LayoutItem Id="GridLookupReferencedObject" Index="0" RelativeSize="100" Removed="True" />
+              </LayoutGroup>
+              <LayoutGroup Id="ReferenceProperties_col2" Direction="Horizontal" Index="2" RelativeSize="21.786833855799372" Removed="True" />
+              <LayoutGroup Id="Item4" Index="3" RelativeSize="29.723225030084237" Removed="True">
+                <LayoutItem Id="ExpandPropertiesObject.Name" RelativeSize="34.04255319148936" />
+                <LayoutItem Id="ExpandPropertiesObject.Notes" RelativeSize="65.95744680851064" />
+              </LayoutGroup>
+              <LayoutGroup Id="Item1" Removed="True" />
+            </LayoutGroup>
+            <LayoutGroup Id="Item1" ShowCaption="True" Caption="Embedded Detail View" CaptionLocation="Top" TextAlignMode="AlignWithChildren" Index="1" RelativeSize="15.384615384615385" IsNewNode="True">
+              <LayoutItem Id="EmbeddedDetailViewObject" ShowCaption="False" ViewItem="EmbeddedDetailViewObject" Index="0" RelativeSize="100" IsNewNode="True" />
+            </LayoutGroup>
+            <LayoutGroup Id="Item4" ShowCaption="True" Caption="Expand Properties" CaptionLocation="Top" Index="2" RelativeSize="48.717948717948715" IsNewNode="True">
+              <LayoutItem Id="ExpandPropertiesObject.Name" ViewItem="ExpandPropertiesObject.Name" Index="0" RelativeSize="17.48633879781421" IsNewNode="True" />
+              <LayoutItem Id="ExpandPropertiesObject.Notes" ViewItem="ExpandPropertiesObject.Notes" Index="1" RelativeSize="82.51366120218579" IsNewNode="True" />
+            </LayoutGroup>
+            <LayoutGroup Id="NamedBaseObject" Index="3" RelativeSize="8.857808857808857">
+              <LayoutItem Id="Name" RelativeSize="100" />
+            </LayoutGroup>
+          </LayoutGroup>
+        </LayoutGroup>
+      </Layout>
+    </DetailView>
+    <ListView Id="ReferenceProperties_ListView">
+      <Columns>
+        <ColumnInfo Id="GridLookupReferencedObject" Removed="True" />
+      </Columns>
+    </ListView>
+    <DetailView Id="RichTextProperties_DetailView">
+      <Items>
+        <PropertyEditor Id="RichTextEditor" MenuManagerType="None" />
+        <PropertyEditor Id="RichTextEditorWithBars" MenuManagerType="Bars" />
+      </Items>
+      <Layout>
+        <LayoutGroup Id="Main">
+          <LayoutGroup Id="SimpleEditors">
+            <LayoutGroup Id="NamedBaseObject" Index="0" />
+          </LayoutGroup>
+        </LayoutGroup>
+      </Layout>
+    </DetailView>
+    <ListView Id="RichTextProperties_ListView">
+      <Columns>
+        <ColumnInfo Id="RichTextEditorWithBars" CustomHeight="150" />
+        <ColumnInfo Id="RichTextEditor" CustomHeight="150" />
+      </Columns>
+    </ListView>
+    <DashboardView Id="SplashDemoDashboard" Caption="Splash Screens" ImageName="Demo_Welcome" IsNewNode="True">
+      <Items IsNewNode="True">
+        <ActionContainerViewItem Id="SplashDemoActionContainer" ActionContainer="SplashDemo" IsNewNode="True" />
+      </Items>
+      <Layout IsNewNode="True">
+        <LayoutGroup Id="Main" ShowCaption="False" IsNewNode="True">
+          <LayoutItem Id="SplashDemoActionContainer" ViewItem="SplashDemoActionContainer" Index="0" IsNewNode="True" />
+        </LayoutGroup>
+      </Layout>
+    </DashboardView>
+    <DetailView Id="SpreadsheetProperties_DetailView">
+      <Items>
+        <PropertyEditor Id="SpreadsheetEditorWithoutBars" MenuManagerType="None" />
+      </Items>
+      <Layout>
+        <LayoutGroup Id="Main">
+          <LayoutGroup Id="SimpleEditors">
+            <LayoutGroup Id="NamedBaseObject" Index="0" />
+          </LayoutGroup>
+        </LayoutGroup>
+      </Layout>
+    </DetailView>
+  </Views>
+</Application>
