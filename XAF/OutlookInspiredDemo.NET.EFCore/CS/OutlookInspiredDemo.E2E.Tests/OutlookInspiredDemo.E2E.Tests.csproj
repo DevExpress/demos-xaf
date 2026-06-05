@@ -31,7 +31,7 @@
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
-    <PackageReference Include="DevExpress.EasyTest.TestExecutor" VersionOverride="26.1.2-beta-26148" />
+    <PackageReference Include="DevExpress.EasyTest.TestExecutor" VersionOverride="26.1.2-beta-26156" />
     
     
   </ItemGroup>

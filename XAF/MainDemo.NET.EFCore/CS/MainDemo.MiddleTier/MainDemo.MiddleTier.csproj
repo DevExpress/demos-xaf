@@ -61,10 +61,10 @@
   </ItemGroup>
   
   <ItemGroup>
-    <PackageReference Include="DevExpress.ExpressApp.CodeAnalysis" VersionOverride="26.1.2-beta-26148" />
-    <PackageReference Include="DevExpress.ExpressApp.Security.AspNetCore.EFCore" VersionOverride="26.1.2-beta-26148" />
-    <PackageReference Include="DevExpress.ExpressApp.AuditTrail.EFCore" VersionOverride="26.1.2-beta-26148" />
-    <PackageReference Include="DevExpress.ExpressApp.Core.All" VersionOverride="26.1.2-beta-26148" />
+    <PackageReference Include="DevExpress.ExpressApp.CodeAnalysis" VersionOverride="26.1.2-beta-26156" />
+    <PackageReference Include="DevExpress.ExpressApp.Security.AspNetCore.EFCore" VersionOverride="26.1.2-beta-26156" />
+    <PackageReference Include="DevExpress.ExpressApp.AuditTrail.EFCore" VersionOverride="26.1.2-beta-26156" />
+    <PackageReference Include="DevExpress.ExpressApp.Core.All" VersionOverride="26.1.2-beta-26156" />
     
     
     

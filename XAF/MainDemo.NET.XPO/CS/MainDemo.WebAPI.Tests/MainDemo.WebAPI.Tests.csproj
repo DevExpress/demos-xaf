@@ -67,10 +67,10 @@
   </ItemGroup>
   
   <ItemGroup>
-    <PackageReference Include="DevExpress.ExpressApp.CodeAnalysis" VersionOverride="26.1.2-beta-26148" />
-    <PackageReference Include="DevExpress.ExpressApp.Api.Xpo.All" VersionOverride="26.1.2-beta-26148" />
-    <PackageReference Include="DevExpress.AspNetCore.Reporting" VersionOverride="26.1.2-beta-26148" />
-    <PackageReference Include="DevExpress.ExpressApp.Core.All" VersionOverride="26.1.2-beta-26148" />
+    <PackageReference Include="DevExpress.ExpressApp.CodeAnalysis" VersionOverride="26.1.2-beta-26156" />
+    <PackageReference Include="DevExpress.ExpressApp.Api.Xpo.All" VersionOverride="26.1.2-beta-26156" />
+    <PackageReference Include="DevExpress.AspNetCore.Reporting" VersionOverride="26.1.2-beta-26156" />
+    <PackageReference Include="DevExpress.ExpressApp.Core.All" VersionOverride="26.1.2-beta-26156" />
     
     
     

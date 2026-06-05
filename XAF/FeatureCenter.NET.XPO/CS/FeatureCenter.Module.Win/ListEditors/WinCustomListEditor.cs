@@ -86,7 +86,17 @@ namespace FeatureCenter.Module.Win.ListEditors {
             : base(info) {
         }
         public override void Dispose() {
-            controlDataSource = null;
+            if(controlDataSource != null) {
+                IBindingList bindable = controlDataSource as IBindingList;
+                if(bindable != null) {
+                    bindable.ListChanged -= dataSource_ListChanged;
+                }
+                controlDataSource = null;
+            }
+            if(_barManager != null) {
+                _barManager.QueryShowPopupMenu -= BarManager_QueryShowPopupMenu;
+                _barManager = null;
+            }
             base.Dispose();
         }
         public override void Refresh() {
@@ -192,10 +202,14 @@ namespace FeatureCenter.Module.Win.ListEditors {
                 e.BreakShowPopupMenu = false;
             }
         }
-
+        BarManager _barManager;
         public void SetMenu(PopupMenu popupMenu, BarManager barManager) {
-            barManager.SetPopupContextMenu(control, popupMenu);
-            barManager.QueryShowPopupMenu += BarManager_QueryShowPopupMenu;
+            if(_barManager != null) {
+                _barManager.QueryShowPopupMenu -= BarManager_QueryShowPopupMenu;
+            }
+            _barManager = barManager;
+            _barManager.SetPopupContextMenu(control, popupMenu);
+            _barManager.QueryShowPopupMenu += BarManager_QueryShowPopupMenu;
         }
         #endregion
 

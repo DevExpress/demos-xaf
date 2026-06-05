@@ -66,7 +66,7 @@ public class ApplicationBuilder : IDesignTimeApplicationFactory {
             .AddValidation()
             .AddViewVariants()
             .AddAI(options => {
-                options.ChatClient = _ => new AzureOpenAIClient(AzureOpenAIEndpoint, AzureOpenAIKey).GetChatClient("gpt-4.1").AsIChatClient();
+                options.ChatClient = _ => new AzureOpenAIClient(AzureOpenAIEndpoint, AzureOpenAIKey).GetChatClient("demo").AsIChatClient();
             })
             .AddMainDemoModule()
             .Add<MainDemoWinModule>();

@@ -1348,7 +1348,7 @@ namespace FeatureCenter.Module {
             if(ObjectSpace.FindObject<CustomFormattedProperties>(null) == null) {
                 CustomFormattedProperties obj1 = ObjectSpace.CreateObject<CustomFormattedProperties>();
                 obj1.Name = "Object 1";
-                obj1.UrlString = "http://www.devexpress.com/xaf";
+                obj1.UrlString = "https://www.devexpress.com/xaf";
                 obj1.PhoneString = "(123)444-5555";
                 //obj1.NumberFromZeroTo999 = 1;
                 obj1.DateAndTimeOfDay = new DateTime(1998, 1, 1, 15, 30, 5);
