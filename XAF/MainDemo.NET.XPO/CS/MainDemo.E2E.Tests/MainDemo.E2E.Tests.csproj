@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?><Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net9.0-windows</TargetFramework>
+    <TargetFramework>net10.0-windows</TargetFramework>
     <CheckEolTargetFramework>false</CheckEolTargetFramework>
     <UseWindowsForms>true</UseWindowsForms>
     <IsPackable>false</IsPackable>
@@ -23,7 +23,6 @@
     <PackageReference Include="Selenium.Support" />
     <PackageReference Include="Selenium.WebDriver" />
     <PackageReference Include="System.Data.SqlClient" />
-    <PackageReference Include="System.Security.AccessControl" />
     <PackageReference Include="xunit.v3" />
     <PackageReference Include="xunit.runner.visualstudio">
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
@@ -33,8 +32,8 @@
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
-    <PackageReference Include="DevExpress.ExpressApp.CodeAnalysis" VersionOverride="26.1.2-beta-26156" />
-    <PackageReference Include="DevExpress.EasyTest.TestExecutor" VersionOverride="26.1.2-beta-26156" />
+    <PackageReference Include="DevExpress.ExpressApp.CodeAnalysis" VersionOverride="26.1.3" />
+    <PackageReference Include="DevExpress.EasyTest.TestExecutor" VersionOverride="26.1.3" />
     
     
   </ItemGroup>

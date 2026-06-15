@@ -45,7 +45,7 @@
     <ProjectReference Include="..\FeatureCenter.Module.Blazor\FeatureCenter.Module.Blazor.csproj" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="DevExpress.ExpressApp.Blazor.All" VersionOverride="26.1.2-beta-26156" />
+    <PackageReference Include="DevExpress.ExpressApp.Blazor.All" VersionOverride="26.1.3" />
     
     
     

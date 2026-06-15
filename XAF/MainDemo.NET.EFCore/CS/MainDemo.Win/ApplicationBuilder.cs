@@ -6,6 +6,7 @@ using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using Azure.AI.OpenAI;
 using Demos.Data;
+using DevExpress.AIIntegration;
 using DevExpress.Data.Utils;
 using DevExpress.ExpressApp;
 using DevExpress.ExpressApp.ApplicationBuilder;
@@ -37,6 +38,11 @@ public class ApplicationBuilder : IDesignTimeApplicationFactory {
         // Register 3rd-party IoC containers (like Autofac, Dryloc, etc.)
         // builder.UseServiceProviderFactory(new DryIocServiceProviderFactory());
         // builder.UseServiceProviderFactory(new AutofacServiceProviderFactory());
+        #region AI Chat Client
+        AIExtensionsContainerDesktop.Default.UnregisterChatClient();
+        AIExtensionsContainerDesktop.Default.RegisterChatClient(
+            _ => new AzureOpenAIClient(AzureOpenAIEndpoint, AzureOpenAIKey).GetChatClient("gpt-4.1").AsIChatClient());
+        #endregion
         builder.Services.AddDistributedMemoryCache();
         builder.UseApplication<MainDemoWinApplication>();
         builder.Modules
@@ -60,9 +66,7 @@ public class ApplicationBuilder : IDesignTimeApplicationFactory {
                 options.AllowValidationDetailsAccess = false;
             })
             .AddViewVariants()
-            .AddAI(options => {
-                options.ChatClient = _ => new AzureOpenAIClient(AzureOpenAIEndpoint, AzureOpenAIKey).GetChatClient("demo").AsIChatClient();
-            })
+            .AddAI()
             .AddMainDemoModule()
             .Add<MainDemoWinModule>();
         builder.ObjectSpaceProviders
@@ -189,7 +193,7 @@ public class ApplicationBuilder : IDesignTimeApplicationFactory {
         get {
             string azureOpenAIEndpoint = GetEnvironmentVariable("AZURE_OPENAI_ENDPOINT", IsDeveloperMode);
             if(string.IsNullOrEmpty(azureOpenAIEndpoint))
-                azureOpenAIEndpoint = "https://public-api.devexpress.com/demo-openai";//DevExpress proxy-server
+                azureOpenAIEndpoint = "https://api.devexpress.com/demo-openai";//DevExpress proxy-server
             return new Uri(azureOpenAIEndpoint);
         }
     }

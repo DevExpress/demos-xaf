@@ -1,6 +1,10 @@
 ﻿using System.Text;
+using Azure.AI.OpenAI;
 using Demos.Data;
+using DevExpress.AIIntegration;
+using DevExpress.AspNetCore.Reporting;
 using DevExpress.Blazor.Reporting;
+using DevExpress.Data.Utils;
 using DevExpress.ExpressApp.ApplicationBuilder;
 using DevExpress.ExpressApp.Blazor.ApplicationBuilder;
 using DevExpress.ExpressApp.Blazor.Services;
@@ -20,8 +24,7 @@ using Microsoft.AspNetCore.Components.Server.Circuits;
 using Microsoft.AspNetCore.OData;
 using Microsoft.AspNetCore.OData.Batch;
 using Microsoft.AspNetCore.SignalR;
-using Microsoft.Extensions.DependencyInjection.Extensions;
-using Microsoft.Identity.Web;
+using Microsoft.Extensions.AI;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 
@@ -40,6 +43,14 @@ public class Startup {
         services.AddScoped<IDataService, CustomDataService>();
 
         services.AddSingleton(typeof(HubConnectionHandler<>), typeof(ProxyHubConnectionHandler<>));
+
+        #region AI Chat Client
+        services.AddSingleton<IChatClient>(services => {
+            EnsureAzureOpenAISettings();
+            return new AzureOpenAIClient(new(AzureOpenAIEndpoint), new System.ClientModel.ApiKeyCredential(AzureOpenAIKey))
+                    .GetChatClient("gpt-4.1").AsIChatClient();
+        });
+        #endregion
 
         services.AddRazorPages();
         services.AddServerSideBlazor();
@@ -71,6 +82,30 @@ public class Startup {
             });
 
             builder.Modules
+                .AddAI((options, aiConfig) => {
+                    aiConfig.AddBlazorReportingAIIntegration(cfg =>
+                            cfg.AddSummarization(summarizeOptions =>
+                                summarizeOptions.SetSummarizationMode(SummarizationMode.Abstractive)
+                                .SetTemperature(0.1f))
+                            .AddTranslation(translateOptions =>
+                                    translateOptions.SetLanguages(options.Languages)
+                                        .EnableTranslation()
+                                        .EnableInlineTranslation())
+                            );
+                    aiConfig.AddWebReportingAIIntegration(reportingCfg => {
+                        reportingCfg
+                           .AddPromptToReportConverter()
+                           .AddPromptToExpressionConverter()
+                           .AddLocalization()
+                           .AddSummarization(configure => configure.SetSummarizationMode(SummarizationMode.Abstractive))
+                           .AddTranslation(translationCfg => {
+                               translationCfg
+                                   .EnableTranslation()
+                                   .EnableInlineTranslation()
+                                   .SetLanguages(options.Languages);
+                           });
+                    });
+                })
                 .AddAuditTrailXpo()
                 .AddCloning(
                 )
@@ -254,10 +289,18 @@ public class Startup {
             connectionString = configuration.GetConnectionString("ConnectionString");
         }
 #if EASYTEST
-            if(configuration.GetConnectionString("EasyTestConnectionString") != null) {
-                connectionString = configuration.GetConnectionString("EasyTestConnectionString");
-            }
+        if(configuration.GetConnectionString("EasyTestConnectionString") != null) {
+            connectionString = configuration.GetConnectionString("EasyTestConnectionString");
+        }
 #endif
         return connectionString;
     }
+    void EnsureAzureOpenAISettings() {
+        AzureOpenAIEndpoint = Configuration.GetSection("AIIntegrationSettings")["EndpointUrl"];
+        AzureOpenAIKey = Configuration.GetSection("AIIntegrationSettings")["Key"];
+        if(string.IsNullOrEmpty(AzureOpenAIEndpoint)) { AzureOpenAIEndpoint = SafeEnvironment.GetEnvironmentVariable("AZURE_OPENAI_ENDPOINT", EnvironmentVariableTarget.User); }
+        if(string.IsNullOrEmpty(AzureOpenAIKey)) { AzureOpenAIKey = SafeEnvironment.GetEnvironmentVariable("AZURE_OPENAI_API_KEY", EnvironmentVariableTarget.User); }
+    }
+    static string AzureOpenAIEndpoint { get; set; }
+    static string AzureOpenAIKey { get; set; }
 }

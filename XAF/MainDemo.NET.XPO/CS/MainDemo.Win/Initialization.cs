@@ -23,7 +23,7 @@ namespace MainDemo.Win {
             if(!Directory.Exists(workingDirectory)) {
                 Tracing.Tracer.LogText("The default WebApi folder does not exist. Fallback to the developer WebApi folder.");
                 string buildConfiguration = Path.GetFileName(Path.GetDirectoryName(AppDomain.CurrentDomain.SetupInformation.ApplicationBase));
-                workingDirectory = Path.Combine(AppDomain.CurrentDomain.SetupInformation.ApplicationBase, @$"..\..\..\MainDemo.MiddleTier\Bin\{buildConfiguration}\net9.0-windows");
+                workingDirectory = Path.Combine(AppDomain.CurrentDomain.SetupInformation.ApplicationBase, @$"..\..\..\MainDemo.MiddleTier\Bin\{buildConfiguration}\net10.0-windows");
                 if(!Directory.Exists(workingDirectory)) {
                     workingDirectory = Path.Combine(AppDomain.CurrentDomain.SetupInformation.ApplicationBase, $@"..\..\..\MainDemo.MiddleTier\Bin\{buildConfiguration}");
                 }

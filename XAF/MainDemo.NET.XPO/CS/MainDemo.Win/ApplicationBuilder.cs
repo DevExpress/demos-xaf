@@ -43,6 +43,11 @@ public class ApplicationBuilder : IDesignTimeApplicationFactory {
         // Register 3rd-party IoC containers (like Autofac, Dryloc, etc.)
         // builder.UseServiceProviderFactory(new DryIocServiceProviderFactory());
         // builder.UseServiceProviderFactory(new AutofacServiceProviderFactory());
+        #region AI Chat Client
+        AIExtensionsContainerDesktop.Default.UnregisterChatClient();
+        AIExtensionsContainerDesktop.Default.RegisterChatClient(
+            _ => new AzureOpenAIClient(AzureOpenAIEndpoint, AzureOpenAIKey).GetChatClient("gpt-4.1").AsIChatClient());
+        #endregion
 
         builder.UseApplication<MainDemoWinApplication>();
         // Modules
@@ -65,15 +70,13 @@ public class ApplicationBuilder : IDesignTimeApplicationFactory {
             .AddScheduler()
             .AddValidation()
             .AddViewVariants()
-            .AddAI(options => {
-                options.ChatClient = _ => new AzureOpenAIClient(AzureOpenAIEndpoint, AzureOpenAIKey).GetChatClient("demo").AsIChatClient();
-            })
+            .AddAI()
             .AddMainDemoModule()
             .Add<MainDemoWinModule>();
 
         builder.Services.Configure<ObjectSpaceProviderOptions>(options => {
             options.Events.OnObjectSpaceCreated += context => {
-                
+
             };
         });
 
@@ -203,7 +206,7 @@ public class ApplicationBuilder : IDesignTimeApplicationFactory {
         get {
             string azureOpenAIEndpoint = GetEnvironmentVariable("AZURE_OPENAI_ENDPOINT", IsDeveloperMode);
             if(string.IsNullOrEmpty(azureOpenAIEndpoint))
-                azureOpenAIEndpoint = "https://public-api.devexpress.com/demo-openai";//DevExpress proxy-server
+                azureOpenAIEndpoint = "https://api.devexpress.com/demo-openai";//DevExpress proxy-server
             return new Uri(azureOpenAIEndpoint);
         }
     }

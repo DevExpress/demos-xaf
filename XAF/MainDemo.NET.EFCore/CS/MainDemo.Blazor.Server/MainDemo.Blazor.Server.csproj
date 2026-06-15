@@ -41,50 +41,70 @@
     <PackageReference Include="Swashbuckle.AspNetCore" />
     <PackageReference Include="System.Drawing.Common" />
     <PackageReference Include="System.Reactive" />
-	<PackageReference Include="Microsoft.Identity.Client" />
-	<PackageReference Include="Microsoft.Identity.Web.UI" />
-	<PackageReference Include="Microsoft.NETCore.Platforms" />
-	<PackageReference Include="Microsoft.EntityFrameworkCore.Design" />
-	<PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" />
-	<PackageReference Include="Microsoft.EntityFrameworkCore" />
-	<PackageReference Include="Microsoft.EntityFrameworkCore.Proxies" />
-	<PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" />
+    <PackageReference Include="Microsoft.Identity.Client" />
+    <PackageReference Include="Microsoft.Identity.Web.UI" />
+    <PackageReference Include="Microsoft.NETCore.Platforms" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Proxies" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" />
+    <PackageReference Include="Microsoft.Extensions.AI" />
+    <PackageReference Include="Microsoft.Agents.AI" />
+    <PackageReference Include="Microsoft.Agents.AI.Workflows" />
+    <PackageReference Include="Microsoft.Extensions.AI.OpenAI" />
+    <PackageReference Include="Azure.AI.OpenAI" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\MainDemo.Module\MainDemo.Module.csproj" />
   </ItemGroup>
   
   <ItemGroup>
-    <PackageReference Include="DevExpress.ExpressApp.CodeAnalysis" VersionOverride="26.1.2-beta-26156" />
-    <PackageReference Include="DevExpress.ExpressApp.WebApi.de" VersionOverride="26.1.2-beta-26156" />
-    <PackageReference Include="DevExpress.ExpressApp.AuditTrail.EFCore" VersionOverride="26.1.2-beta-26156" />
-    <PackageReference Include="DevExpress.ExpressApp.Dashboards.Blazor" VersionOverride="26.1.2-beta-26156" />
-    <PackageReference Include="DevExpress.ExpressApp.TreeListEditors" VersionOverride="26.1.2-beta-26156" />
-    <PackageReference Include="DevExpress.ExpressApp.ViewVariantsModule.de" VersionOverride="26.1.2-beta-26156" />
-    <PackageReference Include="DevExpress.Drawing.Skia.de" VersionOverride="26.1.2-beta-26156" />
-    <PackageReference Include="DevExpress.ExpressApp.CloneObject" VersionOverride="26.1.2-beta-26156" />
-    <PackageReference Include="DevExpress.ExpressApp.ConditionalAppearance" VersionOverride="26.1.2-beta-26156" />
-    <PackageReference Include="DevExpress.ExpressApp.FileAttachment.Blazor" VersionOverride="26.1.2-beta-26156" />
-    <PackageReference Include="DevExpress.ExpressApp.Notifications.Blazor" VersionOverride="26.1.2-beta-26156" />
-    <PackageReference Include="DevExpress.ExpressApp.Scheduler.Blazor.de" VersionOverride="26.1.2-beta-26156" />
-    <PackageReference Include="DevExpress.ExpressApp.Office.Blazor" VersionOverride="26.1.2-beta-26156" />
-    <PackageReference Include="DevExpress.ExpressApp.Scheduler.Blazor" VersionOverride="26.1.2-beta-26156" />
-    <PackageReference Include="DevExpress.ExpressApp.ReportsV2.Blazor.de" VersionOverride="26.1.2-beta-26156" />
-    <PackageReference Include="DevExpress.ExpressApp.Validation.Blazor" VersionOverride="26.1.2-beta-26156" />
-    <PackageReference Include="DevExpress.ExpressApp.ConditionalAppearance.de" VersionOverride="26.1.2-beta-26156" />
-    <PackageReference Include="DevExpress.ExpressApp.ViewVariantsModule" VersionOverride="26.1.2-beta-26156" />
-    <PackageReference Include="DevExpress.ExpressApp.AuditTrail.EFCore.de" VersionOverride="26.1.2-beta-26156" />
-    <PackageReference Include="DevExpress.ExpressApp.Dashboards.Blazor.de" VersionOverride="26.1.2-beta-26156" />
-    <PackageReference Include="DevExpress.ExpressApp.CloneObject.de" VersionOverride="26.1.2-beta-26156" />
-    <PackageReference Include="DevExpress.ExpressApp.FileAttachment.Blazor.de" VersionOverride="26.1.2-beta-26156" />
-    <PackageReference Include="DevExpress.ExpressApp.Notifications.Blazor.de" VersionOverride="26.1.2-beta-26156" />
-    <PackageReference Include="DevExpress.ExpressApp.Office.Blazor.de" VersionOverride="26.1.2-beta-26156" />
-    <PackageReference Include="DevExpress.ExpressApp.ReportsV2.Blazor" VersionOverride="26.1.2-beta-26156" />
-    <PackageReference Include="DevExpress.ExpressApp.TreeListEditors.de" VersionOverride="26.1.2-beta-26156" />
-    <PackageReference Include="DevExpress.ExpressApp.WebApi" VersionOverride="26.1.2-beta-26156" />
-    <PackageReference Include="DevExpress.ExpressApp.Validation.Blazor.de" VersionOverride="26.1.2-beta-26156" />
-    <PackageReference Include="DevExpress.Drawing.Skia" VersionOverride="26.1.2-beta-26156" />
-	  
+    <PackageReference Include="DevExpress.ExpressApp.CodeAnalysis" VersionOverride="26.1.3" />
+    <PackageReference Include="DevExpress.AIIntegration.AspNetCore.Reporting" VersionOverride="26.1.3" />
+    <PackageReference Include="DevExpress.AIIntegration.Blazor.Chat.WebView" VersionOverride="26.1.3" />
+    <PackageReference Include="DevExpress.ExpressApp.ConditionalAppearance.de" VersionOverride="26.1.3" />
+    <PackageReference Include="DevExpress.ExpressApp.FileAttachment.Blazor.de" VersionOverride="26.1.3" />
+    <PackageReference Include="DevExpress.AIIntegration.Blazor.Reporting.Viewer" VersionOverride="26.1.3" />
+    <PackageReference Include="DevExpress.ExpressApp.AuditTrail.EFCore" VersionOverride="26.1.3" />
+    <PackageReference Include="DevExpress.ExpressApp.Dashboards.Blazor" VersionOverride="26.1.3" />
+    <PackageReference Include="DevExpress.ExpressApp.TreeListEditors" VersionOverride="26.1.3" />
+    <PackageReference Include="DevExpress.ExpressApp.Office.Blazor.de" VersionOverride="26.1.3" />
+    <PackageReference Include="DevExpress.ExpressApp.Notifications.Blazor.de" VersionOverride="26.1.3" />
+    <PackageReference Include="DevExpress.ExpressApp.AI.Blazor" VersionOverride="26.1.3" />
+    <PackageReference Include="DevExpress.ExpressApp.Validation.Blazor.de" VersionOverride="26.1.3" />
+    <PackageReference Include="DevExpress.ExpressApp.CloneObject" VersionOverride="26.1.3" />
+    <PackageReference Include="DevExpress.ExpressApp.ConditionalAppearance" VersionOverride="26.1.3" />
+    <PackageReference Include="DevExpress.ExpressApp.FileAttachment.Blazor" VersionOverride="26.1.3" />
+    <PackageReference Include="DevExpress.ExpressApp.Notifications.Blazor" VersionOverride="26.1.3" />
+    <PackageReference Include="DevExpress.ExpressApp.CloneObject.de" VersionOverride="26.1.3" />
+    <PackageReference Include="DevExpress.ExpressApp.Office.Blazor" VersionOverride="26.1.3" />
+    <PackageReference Include="DevExpress.ExpressApp.Scheduler.Blazor" VersionOverride="26.1.3" />
+    <PackageReference Include="DevExpress.ExpressApp.ViewVariantsModule.de" VersionOverride="26.1.3" />
+    <PackageReference Include="DevExpress.ExpressApp.Scheduler.Blazor.de" VersionOverride="26.1.3" />
+    <PackageReference Include="DevExpress.Drawing.Skia.de" VersionOverride="26.1.3" />
+    <PackageReference Include="DevExpress.ExpressApp.Validation.Blazor" VersionOverride="26.1.3" />
+    <PackageReference Include="DevExpress.ExpressApp.TreeListEditors.de" VersionOverride="26.1.3" />
+    <PackageReference Include="DevExpress.ExpressApp.ViewVariantsModule" VersionOverride="26.1.3" />
+    <PackageReference Include="DevExpress.ExpressApp.WebApi.de" VersionOverride="26.1.3" />
+    <PackageReference Include="DevExpress.ExpressApp.ReportsV2.Blazor.de" VersionOverride="26.1.3" />
+    <PackageReference Include="DevExpress.AIIntegration.Blazor.Chat.WebView.de" VersionOverride="26.1.3" />
+    <PackageReference Include="DevExpress.AIIntegration.Blazor.Reporting.Viewer.de" VersionOverride="26.1.3" />
+    <PackageReference Include="DevExpress.ExpressApp.Dashboards.Blazor.de" VersionOverride="26.1.3" />
+    <PackageReference Include="DevExpress.ExpressApp.AI.Blazor.de" VersionOverride="26.1.3" />
+    <PackageReference Include="DevExpress.ExpressApp.ReportsV2.Blazor" VersionOverride="26.1.3" />
+    <PackageReference Include="DevExpress.ExpressApp.AuditTrail.EFCore.de" VersionOverride="26.1.3" />
+    <PackageReference Include="DevExpress.ExpressApp.WebApi" VersionOverride="26.1.3" />
+    <PackageReference Include="DevExpress.Drawing.Skia" VersionOverride="26.1.3" />
+    
+    
+    
+    
+    
+    
+    
+    
+    
     
     
     
@@ -135,7 +155,8 @@
     
     
     
-	  
+    
+    
     
     
     
