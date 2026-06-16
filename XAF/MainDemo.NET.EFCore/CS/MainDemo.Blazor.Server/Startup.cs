@@ -251,8 +251,6 @@ public class Startup {
                 });
         });
 
-        services.Configure<ModelNodeGenerationOptions>(options => options.UseNodeFiltering = true);
-
         services.Configure<Microsoft.AspNetCore.Mvc.JsonOptions>(o => {
             //The code below specifies that the naming of properties in an object serialized to JSON must always exactly match
             //the property names within the corresponding CLR type so that the property names are displayed correctly in the Swagger UI.

@@ -100,7 +100,6 @@ public class Startup {
         });
         services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme).AddCookie(options => options.LoginPath = "/LoginPage");
         services.AddSingleton<IMapApiKeyProvider, MapApiKeyProvider>();
-        services.Configure<ModelNodeGenerationOptions>(options => options.UseNodeFiltering = true);
     }
 
     //private static void ExtractDb(string connectionString){

@@ -16,7 +16,7 @@
     <Compile Include="Tests.cs" />
   </ItemGroup>
   <ItemGroup>
-	  <PackageReference Include="NUnit3TestAdapter" />
+	<PackageReference Include="NUnit3TestAdapter" />
 	<PackageReference Include="Microsoft.NETCore.Platforms" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" />
     <PackageReference Include="Selenium.Support" />

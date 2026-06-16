@@ -52,7 +52,6 @@ namespace FeatureCenter.Blazor
             services.AddScoped<InitialApplicationStateInitializer>();
             services.AddScheduler();
             services.AddNotifications();
-            services.Configure<ModelNodeGenerationOptions>(options => options.UseNodeFiltering = true);
         }
 
         // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
