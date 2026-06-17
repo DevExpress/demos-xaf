@@ -77,6 +77,24 @@ public class Startup {
             });
 
             builder.Modules
+                .AddAuditTrailEFCore()
+                .AddCloning()
+                .AddConditionalAppearance()
+                .AddDashboards(options => {
+                    options.DashboardDataType = typeof(DevExpress.Persistent.BaseImpl.EF.DashboardData);
+                })
+                .AddFileAttachments()
+                .AddOffice()
+                .AddReports(options => {
+                    options.EnableInplaceReports = true;
+                    options.ReportDataType = typeof(DevExpress.Persistent.BaseImpl.EF.ReportDataV2);
+                    options.ReportStoreMode = DevExpress.ExpressApp.ReportsV2.ReportStoreModes.XML;
+                })
+                .AddValidation(options => {
+                    options.AllowValidationDetailsAccess = false;
+                })
+                .AddScheduler()
+                .AddNotifications()
                 .AddAI((options, aiConfig) => {
                     aiConfig.AddBlazorReportingAIIntegration(cfg =>
                             cfg.AddSummarization(summarizeOptions =>
@@ -101,24 +119,6 @@ public class Startup {
                            });
                     });
                 })
-                .AddAuditTrailEFCore()
-                .AddCloning()
-                .AddConditionalAppearance()
-                .AddDashboards(options => {
-                    options.DashboardDataType = typeof(DevExpress.Persistent.BaseImpl.EF.DashboardData);
-                })
-                .AddFileAttachments()
-                .AddOffice()
-                .AddReports(options => {
-                    options.EnableInplaceReports = true;
-                    options.ReportDataType = typeof(DevExpress.Persistent.BaseImpl.EF.ReportDataV2);
-                    options.ReportStoreMode = DevExpress.ExpressApp.ReportsV2.ReportStoreModes.XML;
-                })
-                .AddValidation(options => {
-                    options.AllowValidationDetailsAccess = false;
-                })
-                .AddScheduler()
-                .AddNotifications()
                 .AddMainDemoModule()
                 .Add<MainDemoBlazorModule>();
 

@@ -82,6 +82,19 @@ public class Startup {
             });
 
             builder.Modules
+                .AddReports()
+                .AddAuditTrailXpo()
+                .AddCloning(
+                )
+                .AddConditionalAppearance()
+                .AddDashboards(options => {
+                    options.DashboardDataType = typeof(DevExpress.Persistent.BaseImpl.DashboardData);
+                })
+                .AddFileAttachments()
+                .AddOffice()
+                .AddValidation()
+                .AddScheduler()
+                .AddNotifications()
                 .AddAI((options, aiConfig) => {
                     aiConfig.AddBlazorReportingAIIntegration(cfg =>
                             cfg.AddSummarization(summarizeOptions =>
@@ -106,19 +119,6 @@ public class Startup {
                            });
                     });
                 })
-                .AddAuditTrailXpo()
-                .AddCloning(
-                )
-                .AddConditionalAppearance()
-                .AddDashboards(options => {
-                    options.DashboardDataType = typeof(DevExpress.Persistent.BaseImpl.DashboardData);
-                })
-                .AddFileAttachments()
-                .AddOffice()
-                .AddReports()
-                .AddValidation()
-                .AddScheduler()
-                .AddNotifications()
                 .AddMainDemoModule()
                 .Add<MainDemoBlazorModule>();
 
