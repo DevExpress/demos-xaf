@@ -15,7 +15,7 @@ public class MediaFile_DeepUpdate_Tests : BaseWebApiTest {
     public async System.Threading.Tasks.Task DeepCreate_with_FileData() {
         await WebApiClient.AuthenticateAsync("Sam", "");
 
-        var _newEmployee = await WebApiClient.PostAsync(new DTO.Employee() {
+        var _newEmployee = await WebApiClient.PostAsync(new Dto.Employee() {
             FirstName = "Test2",
             LastName = "Test2",
             Email = "MediaFileTests@com.com"

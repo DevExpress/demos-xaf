@@ -196,8 +196,7 @@ public class ApplicationBuilder : IDesignTimeApplicationFactory {
         string environmentVariable = SafeEnvironment.GetEnvironmentVariable(variableName, EnvironmentVariableTarget.User);
         if(string.IsNullOrEmpty(environmentVariable) && allowSetNewEnvironmentVariable) {
             environmentVariable = XtraInputBox.Show($"Please enter {variableName} variable.", variableName, string.Empty);
-            if(string.IsNullOrEmpty(environmentVariable))
-                Application.Exit();
+            if(string.IsNullOrEmpty(environmentVariable)) { return null; }
             SafeEnvironment.SetEnvironmentVariable(variableName, environmentVariable, EnvironmentVariableTarget.User);
         }
         return environmentVariable;

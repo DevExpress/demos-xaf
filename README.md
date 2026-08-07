@@ -70,3 +70,4 @@ Refer to the following DevExpress XAF help topic for information on system requi
 * [Support Center](https://supportcenter.devexpress.com/ask)
 * [Considerations for Newcomers](https://www.devexpress.com/products/net/application_framework/xaf-considerations-for-newcomers.xml)
 * [Developer Groups and Extensions | Consulting and Training](https://www.devexpress.com/products/net/application_framework/#community)
+ 

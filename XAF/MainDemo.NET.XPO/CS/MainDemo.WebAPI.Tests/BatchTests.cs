@@ -22,13 +22,13 @@ public class BatchTests(SharedTestHostHolder fixture) : IAsyncLifetime, IDisposa
     [Fact]
     public async Task BatchModificationTest() {
         #region Preparing test data
-        var employee = await CreateAsync(httpClient, new DTO.Employee {
+        var employee = await CreateAsync(httpClient, new Dto.Employee {
             FirstName = "First Name",
             LastName = "Johnson",
             Email = "BatchTests@example.com",
         });
 
-        var department = await CreateAsync(httpClient, new DTO.Department {
+        var department = await CreateAsync(httpClient, new Dto.Department {
             Title = "New department",
             Positions = [new() { Title = "New position in new department" }],
             DepartmentHead = employee,
@@ -167,7 +167,7 @@ public class BatchTests(SharedTestHostHolder fixture) : IAsyncLifetime, IDisposa
         #endregion
 
         #region  Validate response
-        department = await GetByKeyAsync<DTO.Department>(httpClient, department.Oid);
+        department = await GetByKeyAsync<Dto.Department>(httpClient, department.Oid);
         Assert.Equal("Department new Title", department.Title);
         Assert.Equal("New office on the top floor", department.Office);
         #endregion
@@ -176,13 +176,13 @@ public class BatchTests(SharedTestHostHolder fixture) : IAsyncLifetime, IDisposa
     [Fact]
     public async Task BatchQueryTest() {
         #region Preparing test data
-        var employee = await CreateAsync(httpClient, new DTO.Employee {
+        var employee = await CreateAsync(httpClient, new Dto.Employee {
             FirstName = "Stefan",
             LastName = "Johnson",
             Email = "BatchTests@example.com",
         });
 
-        var department = await CreateAsync(httpClient, new DTO.Department {
+        var department = await CreateAsync(httpClient, new Dto.Department {
             Title = "New department",
             Positions = [new() { Title = "New position in new department" }],
             DepartmentHead = employee,

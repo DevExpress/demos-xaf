@@ -26,8 +26,8 @@ namespace MainDemo.WebAPI.Tests {
             Assert.Equal(newNonPersistentObject.Name, loadedObject.Name);
             Assert.Equal(newNonPersistentObject.Oid, loadedObject.Oid);
 
-            var deletedObjectKey = (await WebApiClient.DeleteAsync<CustomNonPersistentObject>(newNonPersistentObject.Oid.ToString())).Oid;
-            Assert.Equal(newNonPersistentObject.Oid, deletedObjectKey);
+            var deletedObjectKey = await WebApiClient.DeleteAsync<CustomNonPersistentObject>(newNonPersistentObject.Oid.ToString());
+            Assert.Equal(System.Net.HttpStatusCode.OK, deletedObjectKey);
         }
 
         [Fact]
@@ -53,8 +53,8 @@ namespace MainDemo.WebAPI.Tests {
             Assert.Equal("Updated Value", loadedObject.Name);
             Assert.Equal(newNonPersistentObject.Oid, loadedObject.Oid);
 
-            var deletedObjectKey = (await WebApiClient.DeleteAsync<CustomNonPersistentObject>(newNonPersistentObject.Oid.ToString())).Oid;
-            Assert.Equal(newNonPersistentObject.Oid, deletedObjectKey);
+            var deletedObjectKey = await WebApiClient.DeleteAsync<CustomNonPersistentObject>(newNonPersistentObject.Oid.ToString());
+            Assert.Equal(System.Net.HttpStatusCode.OK, deletedObjectKey);
         }
     }
 }

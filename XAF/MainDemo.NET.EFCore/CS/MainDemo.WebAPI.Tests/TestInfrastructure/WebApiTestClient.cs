@@ -1,4 +1,5 @@
-﻿using System.Net.Http.Headers;
+﻿using System.Net;
+using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Text;
 using System.Text.Json;
@@ -84,6 +85,10 @@ namespace MainDemo.WebAPI.TestInfrastructure {
                 return await httpResponse.Content.ReadFromJsonAsync<JsonElement>();
             }
         }
+        public async Task<HttpStatusCode> RequestVoidAsync(HttpRequestMessage request, bool preventAuthorization = false) {
+            using var httpResponse = await SendAsync(request, preventAuthorization);
+            return httpResponse.StatusCode;
+        }
 
         public async Task<object> RequestAsync(Type type, HttpRequestMessage request, bool preventAuthorization = false) {
             var json = await RequestAsync(request, preventAuthorization);
@@ -91,9 +96,15 @@ namespace MainDemo.WebAPI.TestInfrastructure {
             return json.Deserialize(type)
                 ?? throw new NullReferenceException();
         }
+        public Task<HttpStatusCode> RequestVoidAsync(Type type, HttpRequestMessage request, bool preventAuthorization = false) {
+            return RequestVoidAsync(request, preventAuthorization);
+        }
 
         public async Task<T> RequestAsync<T>(HttpRequestMessage request, bool preventAuthorization = false) {
             return (T)await RequestAsync(typeof(T), request, preventAuthorization);
+        }
+        public Task<HttpStatusCode> RequestVoidAsync<T>(HttpRequestMessage request, bool preventAuthorization = false) {
+            return RequestVoidAsync(typeof(T), request, preventAuthorization);
         }
         #endregion
 
@@ -126,8 +137,8 @@ namespace MainDemo.WebAPI.TestInfrastructure {
                new HttpRequestMessage(HttpMethod.Get, $"/api/MediaFile/DownloadStream?objectType={typeof(T).Name}&objectKey={key}&propertyName={propertyName}"));
             return await httpResponse.Content.ReadAsByteArrayAsync();
         }
-        public Task<T> DeleteAsync<T>(string key)
-            => RequestAsync<T>(
+        public Task<HttpStatusCode> DeleteAsync<T>(string key)
+            => RequestVoidAsync<T>(
                 new HttpRequestMessage(HttpMethod.Delete, GetTypeUri<T>(key)));
 
         public Task<T> PostAsync<T>(T value) where T : notnull
@@ -186,8 +197,8 @@ namespace MainDemo.WebAPI.TestInfrastructure {
             => RequestAsync(type,
                 new HttpRequestMessage(HttpMethod.Get, GetTypeUri(type, key)));
 
-        public Task<object> DeleteAsync(Type type, string key)
-            => RequestAsync(type,
+        public Task<HttpStatusCode> DeleteAsync(Type type, string key)
+            => RequestVoidAsync(type,
                 new HttpRequestMessage(HttpMethod.Delete, GetTypeUri(type, key)));
 
         public Task<object> PostAsync(Type type, object value)

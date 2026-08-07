@@ -13,6 +13,9 @@
     </Class>
   </BOModel>
   <Localization>
+    <LocalizationGroup Name="Messages">
+      <LocalizationItem Name="MaxTabLimit" Value="Sie haben die maximale Anzahl geöffneter Tabs ({0}) erreicht. Schließen Sie ungenutzte Tabs, um einen neuen zu öffnen." />
+    </LocalizationGroup>
     <LocalizationGroup Name="Paycheck">
       <LocalizationItem Name="ChartLabel" Value="Monatlicher Gehaltszeitplan" />
     </LocalizationGroup>

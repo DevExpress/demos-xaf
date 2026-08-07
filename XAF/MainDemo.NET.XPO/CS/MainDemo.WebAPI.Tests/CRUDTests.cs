@@ -16,7 +16,7 @@ public class CRUDTests : BaseWebApiTest {
     [Fact]
     public async System.Threading.Tasks.Task CheckUnauthorizedAccess() {
         try {
-            await WebApiClient.GetAllAsync(typeof(DTO.ApplicationUser), true);
+            await WebApiClient.GetAllAsync(typeof(Dto.ApplicationUser), true);
             Assert.Fail("The HttpRequestException is expected : Unauthorized");
         }
         catch(HttpRequestException e) {
@@ -25,7 +25,7 @@ public class CRUDTests : BaseWebApiTest {
     }
 
     [Theory]
-    [InlineData(typeof(DTO.ApplicationUser))]
+    [InlineData(typeof(Dto.ApplicationUser))]
     public async System.Threading.Tasks.Task GetBasic(Type boType) {
         await WebApiClient.AuthenticateAsync("John", "");
         var items = await WebApiClient.GetAllAsync(boType);
@@ -36,23 +36,23 @@ public class CRUDTests : BaseWebApiTest {
     [Fact]
     public async System.Threading.Tasks.Task CreateApplicationUser() {
         await WebApiClient.AuthenticateAsync("Sam", "");
-        DTO.ApplicationUser newUser = null;
+        Dto.ApplicationUser newUser = null;
         try {
-            newUser = await WebApiClient.PostAsync(new DTO.ApplicationUser() {
+            newUser = await WebApiClient.PostAsync(new Dto.ApplicationUser() {
                 UserName = "<TestUser>"
             });
 
             Assert.NotNull(newUser);
             Assert.Equal("<TestUser>", newUser.UserName);
 
-            var newUser_Loaded = await WebApiClient.GetByKeyAsync<DTO.ApplicationUser>(newUser.Oid.ToString());
+            var newUser_Loaded = await WebApiClient.GetByKeyAsync<Dto.ApplicationUser>(newUser.Oid.ToString());
             Assert.Equal(newUser.UserName, newUser_Loaded.UserName);
             Assert.Equal(newUser.Oid, newUser_Loaded.Oid);
         }
         finally {
             if(newUser != null) {
-                var deletedObjectKey = (await WebApiClient.DeleteAsync<DTO.ApplicationUser>(newUser.Oid.ToString())).Oid;
-                Assert.Equal(newUser.Oid, deletedObjectKey);
+                HttpStatusCode deletedStatus = (await WebApiClient.DeleteAsync<Dto.ApplicationUser>(newUser.Oid.ToString()));
+                Assert.Equal(HttpStatusCode.OK, deletedStatus);
             }
         }
     }
@@ -61,7 +61,7 @@ public class CRUDTests : BaseWebApiTest {
     public async System.Threading.Tasks.Task GetApplicationUserWithRef() {
         await WebApiClient.AuthenticateAsync("Sam", "");
 
-        var results = await WebApiClient.GetAllAsync<DTO.ApplicationUser>(nameof(ApplicationUser.LoginInfo));
+        var results = await WebApiClient.GetAllAsync<Dto.ApplicationUser>(nameof(ApplicationUser.LoginInfo));
         var admin = results.First(x => x.UserName == "Sam");
         Assert.Equal(SecurityDefaults.PasswordAuthentication, admin.LoginInfo![0].LoginProviderName);
     }
@@ -70,35 +70,35 @@ public class CRUDTests : BaseWebApiTest {
     public async System.Threading.Tasks.Task Assign_an_object_to_a_reference_property() {
         await WebApiClient.AuthenticateAsync("Sam", "");
 
-        DTO.Employee _newEmployee = null;
+        Dto.Employee _newEmployee = null;
 
         try {
-            _newEmployee = await WebApiClient.PostAsync(new DTO.Employee() {
+            _newEmployee = await WebApiClient.PostAsync(new Dto.Employee() {
                 FirstName = "Test",
                 LastName = "Test",
                 Email= "Test@com.com",
             });
 
-            var newEmployee = await WebApiClient.GetByKeyAsync<DTO.Employee>(_newEmployee.Oid.ToString(), nameof(Employee.Department));
+            var newEmployee = await WebApiClient.GetByKeyAsync<Dto.Employee>(_newEmployee.Oid.ToString(), nameof(Employee.Department));
             Assert.NotNull(newEmployee);
             Assert.Null(newEmployee.Department);
 
 
-            var departments = await WebApiClient.GetAllAsync<DTO.Department>();
+            var departments = await WebApiClient.GetAllAsync<Dto.Department>();
             var department = departments.First();
             Assert.NotNull(department);
 
-            await WebApiClient.CreateRefAsync<DTO.Employee, DTO.Department>(newEmployee.Oid.ToString(), nameof(Employee.Department), department.Oid.ToString());
+            await WebApiClient.CreateRefAsync<Dto.Employee, Dto.Department>(newEmployee.Oid.ToString(), nameof(Employee.Department), department.Oid.ToString());
 
-            newEmployee = await WebApiClient.GetByKeyAsync<DTO.Employee>(newEmployee.Oid.ToString(), nameof(Employee.Department));
+            newEmployee = await WebApiClient.GetByKeyAsync<Dto.Employee>(newEmployee.Oid.ToString(), nameof(Employee.Department));
             Assert.NotNull(newEmployee);
             Assert.NotNull(newEmployee.Department);
             Assert.Equal(newEmployee.Department.Oid, department.Oid);
         }
         finally {
             if(_newEmployee != null) {
-                var deletedObjectKey = (await WebApiClient.DeleteAsync<DTO.Employee>(_newEmployee.Oid.ToString())).Oid;
-                Assert.Equal(_newEmployee.Oid, deletedObjectKey);
+                HttpStatusCode deletedStatus = (await WebApiClient.DeleteAsync<Dto.Employee>(_newEmployee.Oid.ToString()));
+                Assert.Equal(HttpStatusCode.OK, deletedStatus);
             }
         }
     }
@@ -107,39 +107,39 @@ public class CRUDTests : BaseWebApiTest {
     public async System.Threading.Tasks.Task Add_an_object_to_a_collection() {
         await WebApiClient.AuthenticateAsync("Sam", "");
 
-        DTO.DemoTask _newTask = null;
+        Dto.DemoTask _newTask = null;
 
         try {
-            _newTask = await WebApiClient.PostAsync(new DTO.DemoTask() {
+            _newTask = await WebApiClient.PostAsync(new Dto.DemoTask() {
                 Subject = "123",
                 Status = Module.BusinessObjects.TaskStatus.NotStarted.ToString()
             });;
 
-            var newTask = await WebApiClient.GetByKeyAsync<DTO.DemoTask>(_newTask.Oid.ToString(), nameof(DemoTask.Employees));
+            var newTask = await WebApiClient.GetByKeyAsync<Dto.DemoTask>(_newTask.Oid.ToString(), nameof(DemoTask.Employees));
             Assert.NotNull(newTask);
             Assert.Empty(newTask.Employees!);
 
 
-            var employees = await WebApiClient.GetAllAsync<DTO.Employee>();
+            var employees = await WebApiClient.GetAllAsync<Dto.Employee>();
             var employee = employees.First();
             Assert.NotNull(employee);
             if(employee.Tasks != null) {
                 Assert.Null(employee.Tasks.FirstOrDefault(r => r.Oid == newTask.Oid));
             }
 
-            await WebApiClient.CreateRefAsync<DTO.Employee, DTO.DemoTask>(employee.Oid.ToString(), nameof(Employee.Tasks), newTask.Oid.ToString());
+            await WebApiClient.CreateRefAsync<Dto.Employee, Dto.DemoTask>(employee.Oid.ToString(), nameof(Employee.Tasks), newTask.Oid.ToString());
 
-            employee = await WebApiClient.GetByKeyAsync<DTO.Employee>(employee.Oid.ToString(), nameof(employee.Tasks));
+            employee = await WebApiClient.GetByKeyAsync<Dto.Employee>(employee.Oid.ToString(), nameof(employee.Tasks));
             Assert.NotNull(employee);
             Assert.NotNull(employee.Tasks.FirstOrDefault(r => r.Oid == newTask.Oid));
 
-            newTask = await WebApiClient.GetByKeyAsync<DTO.DemoTask>(newTask.Oid.ToString(), nameof(DTO.DemoTask.Employees));
+            newTask = await WebApiClient.GetByKeyAsync<Dto.DemoTask>(newTask.Oid.ToString(), nameof(Dto.DemoTask.Employees));
             Assert.NotNull(newTask.Employees.FirstOrDefault(r => r.Oid == employee.Oid));
         }
         finally {
             if(_newTask != null) {
-                var deletedObjectKey = (await WebApiClient.DeleteAsync<DTO.DemoTask>(_newTask.Oid.ToString())).Oid;
-                Assert.Equal(_newTask.Oid, deletedObjectKey);
+                HttpStatusCode deletedStatus = (await WebApiClient.DeleteAsync<Dto.DemoTask>(_newTask.Oid.ToString()));
+                Assert.Equal(HttpStatusCode.OK, deletedStatus);
             }
         }
     }

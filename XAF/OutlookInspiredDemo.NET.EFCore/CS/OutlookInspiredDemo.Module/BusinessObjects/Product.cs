@@ -50,6 +50,7 @@ namespace OutlookInspiredDemo.Module.BusinessObjects {
         [NotMapped]
         [HideInUI(HideInUI.DetailView)]
         public virtual ObservableCollection<MapItem> CitySales { get; set; } = new();
+        [HideInUI(HideInUI.FilterEditor)]
         public virtual Picture PrimaryImage { get; set; }
         [Column(TypeName = CurrencyType)]
         public virtual decimal Cost { get; set; }

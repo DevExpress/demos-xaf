@@ -14,7 +14,7 @@ public class BusinessObjectActionTests : BaseWebApiTest {
         var tomorrow = today.AddDays(1);
         var afterTomorrow = today.AddDays(2);
 
-        DTO.DemoTask demoTask = new DTO.DemoTask() {
+        Dto.DemoTask demoTask = new Dto.DemoTask() {
             Description = "Test demo task",
             Subject = "Do something",
             ActualWorkHours = 1,
@@ -28,16 +28,16 @@ public class BusinessObjectActionTests : BaseWebApiTest {
             demoTask = await WebApiClient.PostAsync(demoTask);
             Assert.NotNull(demoTask);
 
-            var uri = WebApiClient.GetTypeUri<DTO.DemoTask>(demoTask.Oid.ToString()) + "/Postpone";
+            var uri = WebApiClient.GetTypeUri<Dto.DemoTask>(demoTask.Oid.ToString()) + "/Postpone";
             using var response = await WebApiClient.SendAsync(new HttpRequestMessage(HttpMethod.Post, uri));
             Assert.Equal(HttpStatusCode.OK, response.StatusCode);
 
-            demoTask = await WebApiClient.GetByKeyAsync<DTO.DemoTask>(demoTask.Oid.ToString());
+            demoTask = await WebApiClient.GetByKeyAsync<Dto.DemoTask>(demoTask.Oid.ToString());
             Assert.NotNull(demoTask);
             Assert.Equal(afterTomorrow, demoTask.DueDate);
         }
         finally {
-            _ = await WebApiClient.DeleteAsync<DTO.DemoTask>(demoTask.Oid.ToString());
+            _ = await WebApiClient.DeleteAsync<Dto.DemoTask>(demoTask.Oid.ToString());
         }
     }
 }

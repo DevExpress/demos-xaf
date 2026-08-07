@@ -24,6 +24,7 @@ namespace FeatureCenter.Module.Win {
         private static readonly object settingsReloaded = new object();
         private UIType uiType;
         private StatusMessagesHelper statusMessagesHelper;
+        private FormWindowState prevWindowState;
 
         protected virtual void InitializeImages() {
             ImageOptionsHelper.AssignImage(barMdiChildrenListItem.ImageOptions, "Action_WindowList");
@@ -79,6 +80,7 @@ namespace FeatureCenter.Module.Win {
             if(handler != null) {
                 handler(this, new TemplateViewChangedEventArgs(view));
             }
+            ReLayout();
         }
         protected virtual void RaiseSettingsReloaded() {
             EventHandler handler = (EventHandler)Events[settingsReloaded];
@@ -98,12 +100,23 @@ namespace FeatureCenter.Module.Win {
             barManager.ForceLinkCreate();
             statusMessagesHelper = new StatusMessagesHelper(barContainerStatusMessages);
             OnUITypeChanged();
+            prevWindowState = WindowState;
         }
         protected override void OnLoad(EventArgs e) {
             base.OnLoad(e);
             hintPanel.UpdateInfoImage();
         }
-        
+        protected override void OnResize(EventArgs e) {
+            base.OnResize(e);
+            if(this.WindowState != prevWindowState) {
+                prevWindowState = this.WindowState;
+                ReLayout();
+            }
+        }
+        private void ReLayout() {
+            this.viewSiteControlPanel.PerformLayout();
+        }
+
         #region IActionControlsSite Members
         IEnumerable<IActionControl> IActionControlsSite.ActionControls {
             get { return barManager.ActionControls; }

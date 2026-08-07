@@ -1,4 +1,4 @@
-﻿namespace MainDemo.WebAPI.Tests.DTO {
+﻿namespace MainDemo.WebAPI.Tests.Dto {
     public class DemoTask {
         public Guid Oid { get; set; }
         public List<Employee> Employees { get; set; }

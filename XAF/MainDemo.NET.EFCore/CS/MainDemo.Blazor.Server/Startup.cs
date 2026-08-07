@@ -110,6 +110,7 @@ public class Startup {
                            .AddPromptToReportConverter()
                            .AddPromptToExpressionConverter()
                            .AddLocalization()
+                           .AddTestDataSource()
                            .AddSummarization(configure => configure.SetSummarizationMode(SummarizationMode.Abstractive))
                            .AddTranslation(translationCfg => {
                                translationCfg

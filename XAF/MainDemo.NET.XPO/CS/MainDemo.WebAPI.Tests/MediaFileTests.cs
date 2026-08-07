@@ -15,7 +15,7 @@ public class MediaFileTests : BaseWebApiTest {
     [Fact]
     public async System.Threading.Tasks.Task LoadApplicationUserPhotoTest() {
         await WebApiClient.AuthenticateAsync("Sam", "");
-        var userSamId = (await WebApiClient.GetAllAsync<DTO.ApplicationUser>()).First(u => u.UserName == "Sam").Oid;
+        var userSamId = (await WebApiClient.GetAllAsync<Dto.ApplicationUser>()).First(u => u.UserName == "Sam").Oid;
 
         var photo = await WebApiClient.DownloadStream<ApplicationUser>(userSamId.ToString(), nameof(ApplicationUser.Photo));
         Assert.True(photo.Length > 1000);
@@ -24,7 +24,7 @@ public class MediaFileTests : BaseWebApiTest {
     public async System.Threading.Tasks.Task Upload_ApplicationUser_Photo() {
         await WebApiClient.AuthenticateAsync("Sam", "");
 
-        var newUser = await WebApiClient.PostAsync(new DTO.ApplicationUser() {
+        var newUser = await WebApiClient.PostAsync(new Dto.ApplicationUser() {
             UserName = "<TestUser>"
         });
 
@@ -50,12 +50,12 @@ public class MediaFileTests : BaseWebApiTest {
     public async System.Threading.Tasks.Task Upload_FileData() {
         await WebApiClient.AuthenticateAsync("Sam", "");
 
-        var _newEmployee = await WebApiClient.PostAsync(new DTO.Employee() {
+        var _newEmployee = await WebApiClient.PostAsync(new Dto.Employee() {
             FirstName = "Test",
             LastName = "Test",
             Email = "MediaFileTests@com.com",
         });
-        var resume = await WebApiClient.PostAsync(new DTO.Resume() {
+        var resume = await WebApiClient.PostAsync(new Dto.Resume() {
             Employee = _newEmployee
         });
 

@@ -57,8 +57,8 @@ public class CRUDTests : BaseWebApiTest {
         }
         finally {
             if(newUser != null) {
-                var deletedObjectKey = (await WebApiClient.DeleteAsync<ApplicationUser>(newUser.ID.ToString())).ID;
-                Assert.Equal(newUser.ID, deletedObjectKey);
+                var deletedObjectKey = await WebApiClient.DeleteAsync<ApplicationUser>(newUser.ID.ToString());
+                Assert.Equal(System.Net.HttpStatusCode.OK, deletedObjectKey);
             }
         }
     }
@@ -101,8 +101,8 @@ public class CRUDTests : BaseWebApiTest {
         }
         finally {
             if(_newEmployee != null) {
-                var deletedObjectKey = (await WebApiClient.DeleteAsync<Employee>(_newEmployee.ID.ToString())).ID;
-                Assert.Equal(_newEmployee.ID, deletedObjectKey);
+                var deletedObjectKey = await WebApiClient.DeleteAsync<Employee>(_newEmployee.ID.ToString());
+                Assert.Equal(System.Net.HttpStatusCode.OK, deletedObjectKey);
             }
         }
     }
@@ -142,8 +142,8 @@ public class CRUDTests : BaseWebApiTest {
         }
         finally {
             if(_newTask != null) {
-                var deletedObjectKey = (await WebApiClient.DeleteAsync<DemoTask>(_newTask.ID.ToString())).ID;
-                Assert.Equal(_newTask.ID, deletedObjectKey);
+                var deletedObjectKey = await WebApiClient.DeleteAsync<DemoTask>(_newTask.ID.ToString());
+                Assert.Equal(System.Net.HttpStatusCode.OK, deletedObjectKey);
             }
         }
     }

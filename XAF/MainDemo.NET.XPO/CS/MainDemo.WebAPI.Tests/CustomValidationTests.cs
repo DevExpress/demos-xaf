@@ -13,7 +13,7 @@ public class CustomValidationTests : BaseWebApiTest {
     public async System.Threading.Tasks.Task CreateApplicationUser_ValidateUserNameIsNotEmpty() {
         await WebApiClient.AuthenticateAsync("Sam", "");
 
-        var errorResult = await Assert.ThrowsAnyAsync<HttpRequestException>(() => WebApiClient.PostAsync(new DTO.ApplicationUser()));
+        var errorResult = await Assert.ThrowsAnyAsync<HttpRequestException>(() => WebApiClient.PostAsync(new Dto.ApplicationUser()));
 
         string expectedErrorMessage =
             $"Bad Request : Data Validation Error: Please review and correct the data validation error(s) listed below to proceed.{Environment.NewLine}" +
@@ -21,11 +21,11 @@ public class CustomValidationTests : BaseWebApiTest {
         Assert.Equal(expectedErrorMessage, errorResult.Message);
         Assert.Equal(HttpStatusCode.BadRequest, errorResult.StatusCode);
 
-        var newUser = _ = await WebApiClient.PostAsync(new DTO.ApplicationUser() {
+        var newUser = _ = await WebApiClient.PostAsync(new Dto.ApplicationUser() {
             UserName = "CreateApplicationUser_ValidateUserNameIsNotEmpty"
         });
         Assert.NotNull(newUser);
-        await WebApiClient.DeleteAsync<DTO.ApplicationUser>(newUser.Oid.ToString());
+        await WebApiClient.DeleteAsync<Dto.ApplicationUser>(newUser.Oid.ToString());
     }
 
     public override ValueTask InitializeAsync() {

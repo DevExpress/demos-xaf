@@ -38,7 +38,8 @@ public class BusinessObjectActionTests : BaseWebApiTest {
             Assert.Equal(afterTomorrow, demoTask.DueDate);
         }
         finally {
-            _ = await WebApiClient.DeleteAsync<DemoTask>(demoTask.ID.ToString());
+            HttpStatusCode deletedStatus = (await WebApiClient.DeleteAsync<DemoTask>(demoTask.ID.ToString()));
+            Assert.Equal(HttpStatusCode.OK, deletedStatus);
         }
     }
 }

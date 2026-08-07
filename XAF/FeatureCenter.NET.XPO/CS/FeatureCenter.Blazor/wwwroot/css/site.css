@@ -38,11 +38,11 @@ app {
 /*RichEdit*/
 
 .hint-layout {
-    background: var(--dxds-primary-10, var(--bs-primary-bg-subtle));
+    background: var(--dxds-primary-20, var(--bs-primary-bg-subtle));
     padding: 0.75rem;
     margin-bottom: 1rem;
-    border: 1px solid var(--dxds-color-border-neutral-default-rest, var(--bs-dark-bg-subtle));
-    color: var(--bs-primary-text-emphasis);
+    border: 1px solid var(--dxds-neutral-250, var(--bs-primary-text-emphasis));
+    color: var(--dxds-neutral-250, var(--bs-primary-text-emphasis));
     white-space: pre-line;
 }
 

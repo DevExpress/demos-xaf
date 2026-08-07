@@ -1,4 +1,4 @@
-﻿namespace MainDemo.WebAPI.Tests.DTO {
+﻿namespace MainDemo.WebAPI.Tests.Dto {
     public class ApplicationUser {
         public Guid Oid { get; set; }
         public string UserName { get; set; }
