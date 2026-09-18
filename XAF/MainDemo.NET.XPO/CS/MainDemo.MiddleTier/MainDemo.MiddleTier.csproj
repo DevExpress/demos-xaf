@@ -41,7 +41,7 @@
   </ItemGroup>
   <ItemGroup>
 	<PackageReference Include="Microsoft.AspNetCore.Authentication.Negotiate" />
-    <PackageReference Include="Remote.Linq.EntityFrameworkCore" />
+    <PackageReference Include="Remote.Linq" />
     <PackageReference Include="Microsoft.CodeAnalysis.CSharp" />
 	<PackageReference Include="MessagePack" />
     <PackageReference Include="System.ServiceModel.Primitives" />
@@ -54,9 +54,9 @@
   </ItemGroup>
   
   <ItemGroup>
-    <PackageReference Include="DevExpress.ExpressApp.CodeAnalysis" VersionOverride="26.1.4" />
-    <PackageReference Include="DevExpress.ExpressApp.Security.AspNetCore.Xpo" VersionOverride="26.1.4" />
-    <PackageReference Include="DevExpress.ExpressApp.Core.All" VersionOverride="26.1.4" />
+    <PackageReference Include="DevExpress.ExpressApp.CodeAnalysis" VersionOverride="26.1.5" />
+    <PackageReference Include="DevExpress.ExpressApp.Security.AspNetCore.Xpo" VersionOverride="26.1.5" />
+    <PackageReference Include="DevExpress.ExpressApp.Core.All" VersionOverride="26.1.5" />
     
     
     

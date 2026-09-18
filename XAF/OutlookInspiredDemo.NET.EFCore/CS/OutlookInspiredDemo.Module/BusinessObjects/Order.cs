@@ -54,10 +54,9 @@ namespace OutlookInspiredDemo.Module.BusinessObjects {
         public virtual ObservableCollection<OrderItem> OrderItems { get; set; } = new();
         public virtual ShipmentCourier ShipmentCourier { get; set; }
         [EditorAlias(EditorAliases.EnumImageOnlyEditor)]
-        [HideInUI(HideInUI.FilterEditor)]
         public virtual ShipmentStatus ShipmentStatus { get; set; }
 
-        [HideInUI(HideInUI.DetailView | HideInUI.FilterEditor)]
+        [HideInUI(HideInUI.ListView | HideInUI.ListViewColumn | HideInUI.DetailView | HideInUI.FilterEditor)]
         [XafDisplayName(nameof(ShipmentStatus))]
         [ImageEditor(ListViewImageEditorMode = ImageEditorMode.PictureEdit,
             DetailViewImageEditorMode = ImageEditorMode.PictureEdit, ImageSizeMode = ImageSizeMode.Zoom)]
@@ -91,11 +90,10 @@ namespace OutlookInspiredDemo.Module.BusinessObjects {
                 )
             )
         )")]
-        [HideInUI(HideInUI.FilterEditor)]
         public PaymentStatus PaymentStatus => EvaluateAlias<PaymentStatus>();
 
-        [HideInUI(HideInUI.DetailView | HideInUI.FilterEditor)]
-        [XafDisplayName(nameof(ShipmentStatus))]
+        [HideInUI(HideInUI.ListView | HideInUI.ListViewColumn | HideInUI.DetailView | HideInUI.FilterEditor)]
+        [XafDisplayName(nameof(PaymentStatus))]
         [ImageEditor(ListViewImageEditorMode = ImageEditorMode.PictureEdit,
             DetailViewImageEditorMode = ImageEditorMode.PictureEdit, ImageSizeMode = ImageSizeMode.Zoom)]
         public byte[] PaymentStatusImage => ImageLoader.Instance.GetEnumValueImageInfo(PaymentStatus).ImageBytes;

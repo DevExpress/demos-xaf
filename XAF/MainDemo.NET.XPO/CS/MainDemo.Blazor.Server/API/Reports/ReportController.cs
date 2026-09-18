@@ -44,7 +44,8 @@ public class ReportController : ControllerBase {
     private async Task<object> GetReportContentAsync(XtraReport report, ExportTarget fileType) {
         Stream ms = await service.ExportReportAsync(report, fileType);
         HttpContext.Response.RegisterForDispose(ms);
-        return File(ms, service.GetContentType(fileType), $"{report.DisplayName}.{service.GetFileExtension(fileType)}");
+        string extension = service.GetFileExtension(fileType);
+        return File(ms, service.GetContentType(fileType), $"{report.DisplayName}.{extension}");
     }
 
     [HttpGet("DownloadByKey({key})")]

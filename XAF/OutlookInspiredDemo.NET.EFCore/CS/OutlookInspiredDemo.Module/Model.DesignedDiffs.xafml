@@ -226,11 +226,9 @@
       <Columns>
         <ColumnInfo Id="ActualWeight" Index="-1" />
         <ColumnInfo Id="Customer" Index="-1" />
-        <ColumnInfo Id="PaymentStatusImage" Index="-1" />
-        <ColumnInfo Id="ShipmentStatusImage" Index="-1" />
         <ColumnInfo Id="Store" Index="-1" />
-        <ColumnInfo Id="ShipmentStatus" Index="0" />
-        <ColumnInfo Id="PaymentStatus" Index="1" />
+        <ColumnInfo Id="PaymentStatus" Index="0" />
+        <ColumnInfo Id="ShipmentStatus" Index="1" />
         <ColumnInfo Id="InvoiceNumber" Width="123" Index="2" />
         <ColumnInfo Id="PONumber" Index="3" Width="125" />
         <ColumnInfo Id="OrderDate" Index="4" Width="137" />
@@ -415,8 +413,6 @@
     </DetailView>
     <ListView Id="CustomerStore_Orders_ListView">
       <Columns>
-        <ColumnInfo Id="PaymentStatusImage" Index="-1" />
-        <ColumnInfo Id="ShipmentStatusImage" Index="-1" />
         <ColumnInfo Id="PaymentStatus" Index="1" />
         <ColumnInfo Id="ShipmentStatus" Index="2" />
         <ColumnInfo Id="ShipmentCourier" Index="4" />
@@ -970,16 +966,13 @@
       <Columns>
         <ColumnInfo Id="ActualWeight" Index="-1" />
         <ColumnInfo Id="Employee" Index="-1" />
-        <ColumnInfo Id="PaymentStatusImage" Index="-1" />
         <ColumnInfo Id="PONumber" Index="-1" />
         <ColumnInfo Id="RefundTotal" Index="-1" />
         <ColumnInfo Id="SaleAmount" Index="-1" />
-		<ColumnInfo Id="Location" Index="-1" />
-		<ColumnInfo Id="Comments" Index="-1" />
-        <ColumnInfo Id="Shipment_Status" Index="-1" PropertyName="ShipmentStatus" IsNewNode="True" />
-        <ColumnInfo Id="ShipmentStatusImage" Index="-1" />
-        <ColumnInfo Id="PaymentStatus" Index="0" Caption=" " ToolTip="Payment Status" Width="40" PropertyName="PaymentStatusImage" />
-        <ColumnInfo Id="ShipmentStatus" Index="1" Caption=" " ToolTip="Shipment Status" Width="40" PropertyName="ShipmentStatusImage" />
+        <ColumnInfo Id="Location" Index="-1" />
+        <ColumnInfo Id="Comments" Index="-1" />
+        <ColumnInfo Id="PaymentStatus" Index="0" />
+        <ColumnInfo Id="ShipmentStatus" Index="1" />
         <ColumnInfo Id="InvoiceNumber" Width="71" Index="2">
           <Summary>
             <ColumnSummaryItem Id="Count" SummaryType="Count" IsNewNode="True" />
@@ -1178,7 +1171,7 @@
         <ColumnInfo Id="ProductionStart" Index="-1" />
         <ColumnInfo Id="Support" Index="-1" />
         <ColumnInfo Id="Weight" Index="-1" />
-        <ColumnInfo Id="PrimaryImage" Index="1" Caption=" " Width="49" PropertyName="PrimaryImage.Data" />
+        <ColumnInfo Id="PrimaryImage" Index="1" Caption="Primary Image" ToolTip="Primary Image" Width="70" PropertyName="PrimaryImage.Data" />
         <ColumnInfo Id="Name" Index="2">
           <Summary>
             <ColumnSummaryItem Id="Count" SummaryType="Count" IsNewNode="True" />

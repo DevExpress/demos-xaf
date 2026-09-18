@@ -12,7 +12,6 @@
     <WarningsAsErrors>NU1604;NU1603;NU1506;$(WarningsAsErrors)</WarningsAsErrors>
     <WarningsNotAsErrors>NU1901;NU1902;NU1903;NU1904;DX1000;DX1001;DX1002;$(WarningsNotAsErrors)</WarningsNotAsErrors>
   </PropertyGroup>
-  <!-- CodeAnalysis packages (do not remove this ItemGroup) -->
   <ItemGroup>
   </ItemGroup>
   <!-- Common (.NET/.NET Framework) PackageReferences -->
@@ -78,11 +77,11 @@
     <PackageVersion Include="MySql.EntityFrameworkCore" Version="9.0.9" />
     <PackageVersion Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.0" />
     <PackageVersion Include="Oracle.EntityFrameworkCore" Version="10.23.26000" />
-    <PackageVersion Include="Pomelo.EntityFrameworkCore.MySql" Version="9.0.0" />
     <PackageVersion Include="Remote.Linq" Version="7.2.0" />
     <PackageVersion Include="Remote.Linq.EntityFrameworkCore" Version="7.2.0" />
     <PackageVersion Include="Remote.Linq.Text.Json" Version="7.2.0" />
     <PackageVersion Include="System.CodeDom" Version="9.0.0" />
+    <PackageVersion Include="System.CommandLine" Version="2.0.9" />
     <PackageVersion Include="System.Configuration.ConfigurationManager" Version="9.0.8" />
     <PackageVersion Include="System.Diagnostics.EventLog" Version="10.0.2" />
     <PackageVersion Include="System.Security.Permissions" Version="9.0.0" />
