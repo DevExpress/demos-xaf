@@ -55,6 +55,7 @@
 		<PackageReference Include="System.Data.OleDb" />
 		<PackageReference Include="System.Drawing.Common" />
 		<PackageReference Include="System.Reactive" />
+		<PackageReference Include="System.Security.Cryptography.Pkcs" />
 		<PackageReference Include="System.ServiceModel.Http" />
 		<PackageReference Include="System.ServiceModel.NetTcp" />
 		<PackageReference Include="MessagePack" />
@@ -79,10 +80,10 @@
 		<PackageReference Include="Swashbuckle.AspNetCore" />
 	</ItemGroup>
 	<ItemGroup>
-		<PackageReference Include="DevExpress.Document.Processor" VersionOverride="26.1.5" />
-		<PackageReference Include="DevExpress.ExpressApp.MultiTenancy.Blazor.EFCore" VersionOverride="26.1.5" />
-		<PackageReference Include="DevExpress.ExpressApp.Blazor.All" VersionOverride="26.1.5" />
-		<PackageReference Include="DevExpress.ExpressApp.WebApi" VersionOverride="26.1.5" />
+		<PackageReference Include="DevExpress.Document.Processor" VersionOverride="26.1.6" />
+		<PackageReference Include="DevExpress.ExpressApp.MultiTenancy.Blazor.EFCore" VersionOverride="26.1.6" />
+		<PackageReference Include="DevExpress.ExpressApp.Blazor.All" VersionOverride="26.1.6" />
+		<PackageReference Include="DevExpress.ExpressApp.WebApi" VersionOverride="26.1.6" />
 		
 		
 		

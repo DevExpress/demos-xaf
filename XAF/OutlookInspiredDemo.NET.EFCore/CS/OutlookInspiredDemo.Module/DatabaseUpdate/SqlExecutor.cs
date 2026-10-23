@@ -55,7 +55,7 @@ namespace OutlookInspiredDemo.Module.DatabaseUpdate {
             insertData.Clear();
             customSql.Clear();
         }
-
+#pragma warning disable DX0024
         void DoInsert(string insertSql, List<object[]> tableData, int maxThreads) {
             int columnsCount = tableData[0].Length;
             int threadsCount = Math.Min(tableData.Count, maxThreads);
@@ -63,7 +63,6 @@ namespace OutlookInspiredDemo.Module.DatabaseUpdate {
             var tasks = new Task[threadsCount];
             for(int t = 0; t < threadsCount; t++) {
                 tasks[t] = Task.Factory.StartNew((t) => {
-#pragma warning disable DX00024
                     int threadNumber = (int)t;
                     SqlConnection conn = connectionPool[threadNumber];
                     SqlTransaction transaction = conn.BeginTransaction();
@@ -101,7 +100,6 @@ namespace OutlookInspiredDemo.Module.DatabaseUpdate {
                     finally {
                         transaction.Dispose();
                     }
-#pragma warning restore DX00024
                 }, t);
             }
             Task.WaitAll(tasks);
@@ -143,7 +141,7 @@ namespace OutlookInspiredDemo.Module.DatabaseUpdate {
                 transaction.Dispose();
             }
         }
-
+#pragma warning restore DX0024
         static object EnsureDbNull(object obj) {
             return obj != null ? obj : DBNull.Value;
         }

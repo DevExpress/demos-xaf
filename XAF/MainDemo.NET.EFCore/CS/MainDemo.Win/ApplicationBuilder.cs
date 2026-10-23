@@ -179,34 +179,22 @@ public class ApplicationBuilder : IDesignTimeApplicationFactory {
         return BuildApplication();
     }
 
-    static string GetEnvironmentVariable(string variableName, bool allowSetNewEnvironmentVariable = false) {
-        string environmentVariable = SafeEnvironment.GetEnvironmentVariable(variableName, EnvironmentVariableTarget.User);
-        if(string.IsNullOrEmpty(environmentVariable) && allowSetNewEnvironmentVariable) {
-            environmentVariable = XtraInputBox.Show($"Please enter {variableName} variable.", variableName, string.Empty);
-            if(string.IsNullOrEmpty(environmentVariable)) { return null; }
-            SafeEnvironment.SetEnvironmentVariable(variableName, environmentVariable, EnvironmentVariableTarget.User);
-        }
-        return environmentVariable;
-    }
     static Uri AzureOpenAIEndpoint {
         get {
-            string azureOpenAIEndpoint = GetEnvironmentVariable("AZURE_OPENAI_ENDPOINT", IsDeveloperMode);
-            if(string.IsNullOrEmpty(azureOpenAIEndpoint))
-                azureOpenAIEndpoint = "https://api.devexpress.com/demo-openai";//DevExpress proxy-server
+            string azureOpenAIEndpoint = ConfigurationManager.AppSettings["AIIntegration_EndpointUrl"];
+            if(string.IsNullOrEmpty(azureOpenAIEndpoint)) {
+                azureOpenAIEndpoint = SafeEnvironment.GetEnvironmentVariable("AZURE_OPENAI_ENDPOINT", EnvironmentVariableTarget.User);
+            }
             return new Uri(azureOpenAIEndpoint);
         }
     }
     static System.ClientModel.ApiKeyCredential AzureOpenAIKey {
         get {
-            string azureOpenAIKey = GetEnvironmentVariable("AZURE_OPENAI_API_KEY", IsDeveloperMode);
-            if(string.IsNullOrEmpty(azureOpenAIKey))
-                azureOpenAIKey = "DEMO";//Demo key
+            string azureOpenAIKey = ConfigurationManager.AppSettings["AIIntegration_Key"];
+            if(string.IsNullOrEmpty(azureOpenAIKey)) {
+                azureOpenAIKey = SafeEnvironment.GetEnvironmentVariable("AZURE_OPENAI_API_KEY", EnvironmentVariableTarget.User);
+            }
             return new System.ClientModel.ApiKeyCredential(azureOpenAIKey);
-        }
-    }
-    static bool IsDeveloperMode {
-        get {
-            return string.Equals(AssemblyInfo.Version, $"{AssemblyInfo.VersionShort}.0.0", StringComparison.InvariantCultureIgnoreCase);
         }
     }
 }

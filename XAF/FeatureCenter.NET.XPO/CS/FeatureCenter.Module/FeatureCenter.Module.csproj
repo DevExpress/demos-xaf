@@ -41,7 +41,7 @@
     <PackageReference Include="System.Security.Cryptography.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="DevExpress.ExpressApp.Blazor.All" VersionOverride="26.1.5" />
+    <PackageReference Include="DevExpress.ExpressApp.Blazor.All" VersionOverride="26.1.6" />
     
     
     

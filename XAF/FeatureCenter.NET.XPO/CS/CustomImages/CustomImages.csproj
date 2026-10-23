@@ -25,7 +25,7 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
 	<ItemGroup>
-		<PackageReference Include="DevExpress.EasyTest.TestExecutor" VersionOverride="26.1.5" />
+		<PackageReference Include="DevExpress.EasyTest.TestExecutor" VersionOverride="26.1.6" />
 	</ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="Images\BO_CustomImageLibraryObject.png" />

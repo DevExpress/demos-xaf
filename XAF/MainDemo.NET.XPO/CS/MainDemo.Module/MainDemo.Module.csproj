@@ -53,18 +53,18 @@
   </ItemGroup>
   
   <ItemGroup>
-    <PackageReference Include="DevExpress.Win.Design" VersionOverride="26.1.5" />
-    <PackageReference Include="DevExpress.ExpressApp.CodeAnalysis" VersionOverride="26.1.5" />
-    <PackageReference Include="DevExpress.ExpressApp.CloneObject" VersionOverride="26.1.5" />
-    <PackageReference Include="DevExpress.ExpressApp.ConditionalAppearance" VersionOverride="26.1.5" />
-    <PackageReference Include="DevExpress.ExpressApp.Dashboards" VersionOverride="26.1.5" />
-    <PackageReference Include="DevExpress.ExpressApp.TreeListEditors" VersionOverride="26.1.5" />
-    <PackageReference Include="DevExpress.ExpressApp.Office" VersionOverride="26.1.5" />
-    <PackageReference Include="DevExpress.ExpressApp.ReportsV2" VersionOverride="26.1.5" />
-    <PackageReference Include="DevExpress.ExpressApp.Security" VersionOverride="26.1.5" />
-    <PackageReference Include="DevExpress.ExpressApp.Validation" VersionOverride="26.1.5" />
-    <PackageReference Include="DevExpress.ExpressApp.ViewVariantsModule" VersionOverride="26.1.5" />
-    <PackageReference Include="DevExpress.Persistent.BaseImpl.Xpo" VersionOverride="26.1.5" />
+    <PackageReference Include="DevExpress.Win.Design" VersionOverride="26.1.6" />
+    <PackageReference Include="DevExpress.ExpressApp.CodeAnalysis" VersionOverride="26.1.6" />
+    <PackageReference Include="DevExpress.ExpressApp.CloneObject" VersionOverride="26.1.6" />
+    <PackageReference Include="DevExpress.ExpressApp.ConditionalAppearance" VersionOverride="26.1.6" />
+    <PackageReference Include="DevExpress.ExpressApp.Dashboards" VersionOverride="26.1.6" />
+    <PackageReference Include="DevExpress.ExpressApp.TreeListEditors" VersionOverride="26.1.6" />
+    <PackageReference Include="DevExpress.ExpressApp.Office" VersionOverride="26.1.6" />
+    <PackageReference Include="DevExpress.ExpressApp.ReportsV2" VersionOverride="26.1.6" />
+    <PackageReference Include="DevExpress.ExpressApp.Security" VersionOverride="26.1.6" />
+    <PackageReference Include="DevExpress.ExpressApp.Validation" VersionOverride="26.1.6" />
+    <PackageReference Include="DevExpress.ExpressApp.ViewVariantsModule" VersionOverride="26.1.6" />
+    <PackageReference Include="DevExpress.Persistent.BaseImpl.Xpo" VersionOverride="26.1.6" />
     
     
     

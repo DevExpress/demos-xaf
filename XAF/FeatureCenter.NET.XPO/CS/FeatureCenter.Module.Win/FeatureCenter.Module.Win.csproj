@@ -34,15 +34,15 @@
     <ProjectReference Include="..\FeatureCenter.Module\FeatureCenter.Module.csproj" />
   </ItemGroup>
   <ItemGroup>
-	  <PackageReference Include="DevExpress.ExpressApp.Dashboards.Win" VersionOverride="26.1.5" />
-    <PackageReference Include="DevExpress.ExpressApp.Office.Win" VersionOverride="26.1.5" />
-    <PackageReference Include="DevExpress.ExpressApp.Chart.Win" VersionOverride="26.1.5" />
-    <PackageReference Include="DevExpress.ExpressApp.FileAttachment.Win" VersionOverride="26.1.5" />
-    <PackageReference Include="DevExpress.ExpressApp.PivotGrid.Win" VersionOverride="26.1.5" />
-    <PackageReference Include="DevExpress.ExpressApp.Scheduler.Win" VersionOverride="26.1.5" />
-    <PackageReference Include="DevExpress.ExpressApp.TreeListEditors.Win" VersionOverride="26.1.5" />
-    <PackageReference Include="DevExpress.ExpressApp.Validation.Win" VersionOverride="26.1.5" />
-    <PackageReference Include="DevExpress.Persistent.BaseImpl.Xpo" VersionOverride="26.1.5" />
+	  <PackageReference Include="DevExpress.ExpressApp.Dashboards.Win" VersionOverride="26.1.6" />
+    <PackageReference Include="DevExpress.ExpressApp.Office.Win" VersionOverride="26.1.6" />
+    <PackageReference Include="DevExpress.ExpressApp.Chart.Win" VersionOverride="26.1.6" />
+    <PackageReference Include="DevExpress.ExpressApp.FileAttachment.Win" VersionOverride="26.1.6" />
+    <PackageReference Include="DevExpress.ExpressApp.PivotGrid.Win" VersionOverride="26.1.6" />
+    <PackageReference Include="DevExpress.ExpressApp.Scheduler.Win" VersionOverride="26.1.6" />
+    <PackageReference Include="DevExpress.ExpressApp.TreeListEditors.Win" VersionOverride="26.1.6" />
+    <PackageReference Include="DevExpress.ExpressApp.Validation.Win" VersionOverride="26.1.6" />
+    <PackageReference Include="DevExpress.Persistent.BaseImpl.Xpo" VersionOverride="26.1.6" />
     
     
     

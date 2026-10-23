@@ -3,7 +3,7 @@ using DevExpress.EasyTest.Framework;
 using OpenQA.Selenium;
 using Xunit;
 
-[assembly: CollectionBehavior(DisableTestParallelization = true)]
+[assembly: Xunit.v3.Parallelization(Mode = Xunit.Sdk.ParallelMode.None)]
 
 // Refer to the following article for more information: https://docs.devexpress.com/eXpressAppFramework/403852/
 
@@ -22,13 +22,19 @@ public class MainDemoTests : IDisposable {
         FixtureContext.RegisterDatabases(new DatabaseOptions(MainDemoDBName, "MainDemo.EFCore_v26.1", server: "(localdb)\\mssqllocaldb"));
     }
     public void Dispose() {
-        FixtureContext.CloseRunningApplications();
-        // Temporary fix for VS2022 17.14 because it doesn't execute Application.ApplicationExited event after process.CloseMainWindow()
-        // and so we cannot stop the MiddleTier server after the test. The problem is reproduced only with xUnit.v3 and Microsoft.Testing.Platform.
-        Process existProc = Process.GetProcessesByName("MainDemo.MiddleTier").FirstOrDefault();
-        if(existProc != null) {
-            existProc.Kill();
-            existProc.WaitForExit();
+        try {
+            FixtureContext.CloseRunningApplications();
+            // Temporary fix for VS2022 17.14 because it doesn't execute Application.ApplicationExited event after process.CloseMainWindow()
+            // and so we cannot stop the MiddleTier server after the test. The problem is reproduced only with xUnit.v3 and Microsoft.Testing.Platform.
+            Process existProc = Process.GetProcessesByName("MainDemo.MiddleTier").FirstOrDefault();
+            if(existProc != null) {
+                existProc.Kill();
+                existProc.WaitForExit();
+            }
+        }
+        finally {
+            // stops listening to the harness events (one context per test), also when an application could not be closed
+            ((IDisposable)FixtureContext).Dispose();
         }
     }
 

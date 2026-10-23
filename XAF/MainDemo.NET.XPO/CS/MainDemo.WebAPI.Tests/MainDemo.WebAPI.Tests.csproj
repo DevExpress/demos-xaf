@@ -40,7 +40,7 @@
   <ItemGroup>
 	<PackageReference Include="NUnit3TestAdapter" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" />
-    <PackageReference Include="xunit.v3" />
+    <PackageReference Include="xunit.v3.mtp-off" />
     <PackageReference Include="xunit.runner.visualstudio">
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
       <PrivateAssets>all</PrivateAssets>
@@ -66,10 +66,10 @@
   </ItemGroup>
   
   <ItemGroup>
-    <PackageReference Include="DevExpress.ExpressApp.CodeAnalysis" VersionOverride="26.1.5" />
-    <PackageReference Include="DevExpress.ExpressApp.Api.Xpo.All" VersionOverride="26.1.5" />
-    <PackageReference Include="DevExpress.AspNetCore.Reporting" VersionOverride="26.1.5" />
-    <PackageReference Include="DevExpress.ExpressApp.Core.All" VersionOverride="26.1.5" />
+    <PackageReference Include="DevExpress.ExpressApp.CodeAnalysis" VersionOverride="26.1.6" />
+    <PackageReference Include="DevExpress.ExpressApp.Api.Xpo.All" VersionOverride="26.1.6" />
+    <PackageReference Include="DevExpress.AspNetCore.Reporting" VersionOverride="26.1.6" />
+    <PackageReference Include="DevExpress.ExpressApp.Core.All" VersionOverride="26.1.6" />
     
     
     

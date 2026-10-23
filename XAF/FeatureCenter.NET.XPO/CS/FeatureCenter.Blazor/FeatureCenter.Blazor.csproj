@@ -38,6 +38,7 @@
     <PackageReference Include="Microsoft.Identity.Client" />
     <PackageReference Include="System.CodeDom" />
     <PackageReference Include="System.Reactive" />
+    <PackageReference Include="System.Security.Cryptography.Pkcs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\CustomImages\CustomImages.csproj" />
@@ -45,7 +46,7 @@
     <ProjectReference Include="..\FeatureCenter.Module.Blazor\FeatureCenter.Module.Blazor.csproj" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="DevExpress.ExpressApp.Blazor.All" VersionOverride="26.1.5" />
+    <PackageReference Include="DevExpress.ExpressApp.Blazor.All" VersionOverride="26.1.6" />
     
     
     

@@ -15,10 +15,9 @@ public class Initialization {
     }
     public static Process RunSecurityServer(IEnumerable<string> args) {
         KillServerProcess();
-        var proc = new Process();
-        proc.StartInfo.WindowStyle = ProcessWindowStyle.Minimized;
+        string arguments = null;
         if(args.Any()) {
-            proc.StartInfo.Arguments = string.Concat(proc.StartInfo.Arguments, " ", string.Join(" ", args.Select(a => "\"" + a + "\"")));
+            arguments = string.Concat(string.Join(" ", args.Select(a => "\"" + a + "\"")));
         }
         string workingDirectory = Path.Combine(AppDomain.CurrentDomain.SetupInformation.ApplicationBase, @"..\OutlookInspiredDemo.MiddleTier");
         if(!Directory.Exists(workingDirectory)) {
@@ -33,9 +32,13 @@ public class Initialization {
         if(!File.Exists(fileName)) {
             throw new FileNotFoundException("Could not start a server process. The OutlookInspiredDemo.MiddleTier.exe file is missing.\r\nPlease ensure that you have built the OutlookInspiredDemo.MiddleTier project.");
         }
-        proc.StartInfo.FileName = fileName;
-        proc.StartInfo.WorkingDirectory = workingDirectory;
-        proc.Start();
+        Process proc = DevExpress.Data.Utils.SafeProcess.Start(fileName, arguments, (info) => {
+            info.WindowStyle = ProcessWindowStyle.Minimized;
+            info.WorkingDirectory = workingDirectory;
+        });
+        if(proc == null) {
+            throw new InvalidOperationException("Could not start the OutlookInspiredDemo.MiddleTier process.");
+        }
         return proc;
     }
 }

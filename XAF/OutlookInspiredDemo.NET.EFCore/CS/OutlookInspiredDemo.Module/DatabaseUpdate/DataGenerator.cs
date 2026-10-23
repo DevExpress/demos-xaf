@@ -12,7 +12,7 @@ namespace OutlookInspiredDemo.Module.DatabaseUpdate {
         private const string picturesFolder = "Pictures";
         private readonly IObjectSpace objectSpace;
         private readonly SqlExecutor sqlExecutor;
-        private readonly Random random = new Random(0);
+        private readonly DevExpress.Data.Utils.NonCryptographicRandom random = new DevExpress.Data.Utils.NonCryptographicRandom(0);
 
         private Dictionary<long, Picture> pictures = new Dictionary<long, Picture>();
         private IList<Emblem> emblems;
@@ -64,10 +64,12 @@ namespace OutlookInspiredDemo.Module.DatabaseUpdate {
             var stream = assembly.GetManifestResourceStream($"{rootNamespace}.{filePath}");
             return Updater.Bytes(stream);
         }
+#pragma warning disable DX0025
         private byte[] GetPdfFileData(int pdfFileIndex) {
             string pdfFileName = $"{(pdfFileIndex + 1).ToString("000")}.pdf";
             return GetResourceFileData($"Resources.Catalogs.{pdfFileName}");
         }
+#pragma warning restore DX0025
         private Picture GetPicture(long? idInt64) {
             Picture result = null;
             if(idInt64.HasValue) {

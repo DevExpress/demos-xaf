@@ -44,6 +44,7 @@
     <PackageReference Include="Remote.Linq" />
     <PackageReference Include="Microsoft.CodeAnalysis.CSharp" />
 	<PackageReference Include="MessagePack" />
+    <PackageReference Include="System.Security.Cryptography.Pkcs" />
     <PackageReference Include="System.ServiceModel.Primitives" />
 	<PackageReference Include="Microsoft.Identity.Web" />
 	<PackageReference Include="System.Drawing.Common" />
@@ -54,9 +55,9 @@
   </ItemGroup>
   
   <ItemGroup>
-    <PackageReference Include="DevExpress.ExpressApp.CodeAnalysis" VersionOverride="26.1.5" />
-    <PackageReference Include="DevExpress.ExpressApp.Security.AspNetCore.Xpo" VersionOverride="26.1.5" />
-    <PackageReference Include="DevExpress.ExpressApp.Core.All" VersionOverride="26.1.5" />
+    <PackageReference Include="DevExpress.ExpressApp.CodeAnalysis" VersionOverride="26.1.6" />
+    <PackageReference Include="DevExpress.ExpressApp.Security.AspNetCore.Xpo" VersionOverride="26.1.6" />
+    <PackageReference Include="DevExpress.ExpressApp.Core.All" VersionOverride="26.1.6" />
     
     
     

@@ -39,6 +39,7 @@
 		<PackageReference Include="Swashbuckle.AspNetCore.Annotations" />
 		<PackageReference Include="System.Data.OleDb" />
 		<PackageReference Include="System.Drawing.Common" />
+		<PackageReference Include="System.Security.Cryptography.Pkcs" />
 		<PackageReference Include="System.ServiceModel.Http" />
 		<PackageReference Include="System.ServiceModel.NetTcp" />
 		<PackageReference Include="HarfBuzzSharp.NativeAssets.Linux" />
@@ -63,11 +64,11 @@
 		<PackageReference Include="DevExtreme.AspNet.Data" />
 	</ItemGroup>
 	<ItemGroup>
-		<PackageReference Include="DevExpress.Document.Processor" VersionOverride="26.1.5" />
-		<PackageReference Include="DevExpress.Drawing.Skia" VersionOverride="26.1.5" />
-		<PackageReference Include="DevExpress.ExpressApp.Blazor.All" VersionOverride="26.1.5" />
-		<PackageReference Include="DevExpress.ExpressApp.MultiTenancy.AspNetCore.EFCore" VersionOverride="26.1.5" />
-		<PackageReference Include="DevExpress.ExpressApp.WebApi" VersionOverride="26.1.5" />
+		<PackageReference Include="DevExpress.Document.Processor" VersionOverride="26.1.6" />
+		<PackageReference Include="DevExpress.Drawing.Skia" VersionOverride="26.1.6" />
+		<PackageReference Include="DevExpress.ExpressApp.Blazor.All" VersionOverride="26.1.6" />
+		<PackageReference Include="DevExpress.ExpressApp.MultiTenancy.AspNetCore.EFCore" VersionOverride="26.1.6" />
+		<PackageReference Include="DevExpress.ExpressApp.WebApi" VersionOverride="26.1.6" />
 		
 		
 		

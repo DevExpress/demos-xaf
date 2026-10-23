@@ -1,9 +1,10 @@
 ﻿using System.Diagnostics;
+using System.IO;
 using DevExpress.EasyTest.Framework;
 using OpenQA.Selenium;
 using Xunit;
 
-[assembly: CollectionBehavior(DisableTestParallelization = true)]
+[assembly: Xunit.v3.Parallelization(Mode = Xunit.Sdk.ParallelMode.None)]
 
 // Refer to the following article for more information: https://docs.devexpress.com/eXpressAppFramework/403852/
 
@@ -24,13 +25,51 @@ public class OutlookInspiredDemoTests : IDisposable {
         FixtureContext.RegisterDatabases(new DatabaseOptions(HostDbName, HostDbName, server: "(localdb)\\mssqllocaldb"));
     }
     public void Dispose() {
-        FixtureContext.CloseRunningApplications();
-        // Temporary fix for VS2022 17.14 because it doesn't execute Application.ApplicationExited event after process.CloseMainWindow()
-        // and so we cannot stop the MiddleTier server after the test. The problem is reproduced only with xUnit.v3 and Microsoft.Testing.Platform.
-        Process existProc = Process.GetProcessesByName("OutlookInspiredDemo.MiddleTier").FirstOrDefault();
-        if(existProc != null) {
-            existProc.Kill();
-            existProc.WaitForExit();
+        try {
+            FixtureContext.CloseRunningApplications();
+            // Temporary fix for VS2022 17.14 because it doesn't execute Application.ApplicationExited event after process.CloseMainWindow()
+            // and so we cannot stop the MiddleTier server after the test. The problem is reproduced only with xUnit.v3 and Microsoft.Testing.Platform.
+            Process existProc = Process.GetProcessesByName("OutlookInspiredDemo.MiddleTier").FirstOrDefault();
+            if(existProc != null) {
+                existProc.Kill();
+                existProc.WaitForExit();
+            }
+        }
+        finally {
+            // the logs are copied and the context stops listening to the harness events (one context per test)
+            // also when an application could not be closed
+            try {
+                CopyApplicationLogs();
+            }
+            finally {
+                ((IDisposable)FixtureContext).Dispose();
+            }
+        }
+    }
+    // The application's eXpressAppFramework.log explains a failed start, but the CI job uploads OUTPUT_DIRECTORY
+    // only, and this class is not a BaseFixture, which copies the logs itself. Copied after the applications are
+    // closed, so the log is complete.
+    void CopyApplicationLogs() {
+        string outputDirectory = Environment.GetEnvironmentVariable("OUTPUT_DIRECTORY");
+        if(string.IsNullOrEmpty(outputDirectory)) {
+            return;
+        }
+        string testName = TestContext.Current.Test?.TestDisplayName ?? "test";
+        foreach(char invalid in Path.GetInvalidFileNameChars()) {
+            testName = testName.Replace(invalid, '_');
+        }
+        foreach((string application, string folder) in new[] { (BlazorAppName, Path.Combine(BlazorAppPath, "bin", "EasyTest")), (WinAppName, Path.GetDirectoryName(WinAppPath) ?? "") }) {
+            if(!Directory.Exists(folder)) {
+                continue;
+            }
+            foreach(string log in Directory.GetFiles(folder, "eXpressAppFramework*.log")) {
+                try {
+                    Directory.CreateDirectory(outputDirectory);
+                    File.Copy(log, Path.Combine(outputDirectory, $"{testName}.{application}.{Path.GetFileName(log)}"), true);
+                }
+                catch(IOException) {
+                }
+            }
         }
     }
 

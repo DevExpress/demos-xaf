@@ -23,7 +23,7 @@ static class Program {
             Tracing.LocalUserAppDataPath = Application.LocalUserAppDataPath;
         }
         Tracing.Initialize();
-        Environment.SetEnvironmentVariable("ASPNETCORE_ENVIRONMENT", "Development");
+        DevExpress.Data.Utils.SafeEnvironment.SetEnvironmentVariable("ASPNETCORE_ENVIRONMENT", "Development");
 
         Initialization.RunSecurityServer(args);
 
