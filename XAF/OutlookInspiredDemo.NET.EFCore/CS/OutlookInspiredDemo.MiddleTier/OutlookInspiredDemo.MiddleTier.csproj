@@ -64,11 +64,11 @@
 		<PackageReference Include="DevExtreme.AspNet.Data" />
 	</ItemGroup>
 	<ItemGroup>
-		<PackageReference Include="DevExpress.Document.Processor" VersionOverride="26.1.6" />
-		<PackageReference Include="DevExpress.Drawing.Skia" VersionOverride="26.1.6" />
-		<PackageReference Include="DevExpress.ExpressApp.Blazor.All" VersionOverride="26.1.6" />
-		<PackageReference Include="DevExpress.ExpressApp.MultiTenancy.AspNetCore.EFCore" VersionOverride="26.1.6" />
-		<PackageReference Include="DevExpress.ExpressApp.WebApi" VersionOverride="26.1.6" />
+		<PackageReference Include="DevExpress.Document.Processor" VersionOverride="26.1.7" />
+		<PackageReference Include="DevExpress.Drawing.Skia" VersionOverride="26.1.7" />
+		<PackageReference Include="DevExpress.ExpressApp.Blazor.All" VersionOverride="26.1.7" />
+		<PackageReference Include="DevExpress.ExpressApp.MultiTenancy.AspNetCore.EFCore" VersionOverride="26.1.7" />
+		<PackageReference Include="DevExpress.ExpressApp.WebApi" VersionOverride="26.1.7" />
 		
 		
 		

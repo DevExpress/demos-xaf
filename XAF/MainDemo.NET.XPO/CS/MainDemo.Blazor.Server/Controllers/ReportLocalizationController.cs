@@ -23,10 +23,18 @@ public class ReportLocalizationController : ViewController<DetailView> {
     }
     private async void CustomizeReportDesigner(ReportDesignerViewItem propertyEditor) {
         propertyEditor.CallbacksModel.CustomizeLocalization = "ReportingLocalization.onCustomizeLocalization";
-        await jSRuntime.InvokeVoidAsync("ReportingLocalization.setCurrentCulture", cultureInfoService.CurrentCulture.Name);
+        await SetCurrentCultureAsync();
     }
     private async void CustomizeFilterPropertyEditor(FilterPropertyEditor filterPropertyEditor) {
         filterPropertyEditor.ComponentModel.CustomizeLocalization = "ReportingLocalization.onCustomizeLocalization";
-        await jSRuntime.InvokeVoidAsync("ReportingLocalization.setCurrentCulture", cultureInfoService.CurrentCulture.Name);
+        await SetCurrentCultureAsync();
+    }
+    private async Task SetCurrentCultureAsync() {
+        try {
+            await jSRuntime.InvokeVoidAsync("ReportingLocalization.setCurrentCulture", cultureInfoService.CurrentCulture.Name);
+        }
+        catch(JSDisconnectedException) {
+            // The circuit closed, so there is no client report or filter left to localize.
+        }
     }
 }

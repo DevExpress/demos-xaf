@@ -113,12 +113,12 @@
 		<PackageReference Include="DevExtreme.AspNet.Data" />
 	</ItemGroup>
 	<ItemGroup>
-		<PackageReference Include="DevExpress.Document.Processor" VersionOverride="26.1.6" />
-		<PackageReference Include="DevExpress.ExpressApp.MultiTenancy.Win.EFCore" VersionOverride="26.1.6" />
-		<PackageReference Include="DevExpress.ExpressApp.Scheduler.Win" VersionOverride="26.1.6" />
-		<PackageReference Include="DevExpress.ExpressApp.Api.Xpo.All" VersionOverride="26.1.6" />
-		<PackageReference Include="DevExpress.ExpressApp.Security.EFCore.Extensions.Win" VersionOverride="26.1.6" />
-		<PackageReference Include="DevExpress.ExpressApp.Win.All" VersionOverride="26.1.6" />
+		<PackageReference Include="DevExpress.Document.Processor" VersionOverride="26.1.7" />
+		<PackageReference Include="DevExpress.ExpressApp.MultiTenancy.Win.EFCore" VersionOverride="26.1.7" />
+		<PackageReference Include="DevExpress.ExpressApp.Scheduler.Win" VersionOverride="26.1.7" />
+		<PackageReference Include="DevExpress.ExpressApp.Api.Xpo.All" VersionOverride="26.1.7" />
+		<PackageReference Include="DevExpress.ExpressApp.Security.EFCore.Extensions.Win" VersionOverride="26.1.7" />
+		<PackageReference Include="DevExpress.ExpressApp.Win.All" VersionOverride="26.1.7" />
 		
 		
 		

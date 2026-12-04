@@ -52,7 +52,9 @@
     <PackageVersion Include="xunit.v3.mtp-off" Version="4.0.2" />
     <PackageVersion Include="XunitContext" Version="3.2.2" />
   </ItemGroup>
-  <ItemGroup Condition="'$(TargetFramework)' == 'net10.0' Or '$(TargetFramework)' == 'net10.0-windows' Or '$(TargetFramework)' == 'net10.0-windows7.0'">
+  <!-- The .NET 10 and .NET 11 groups are joined because their package versions are identical. -->
+  <ItemGroup Condition="'$(TargetFramework)' == 'net10.0' Or '$(TargetFramework)' == 'net10.0-windows' Or '$(TargetFramework)' == 'net10.0-windows7.0'
+                        Or '$(TargetFramework)' == 'net11.0' Or '$(TargetFramework)' == 'net11.0-windows' Or '$(TargetFramework)' == 'net11.0-windows7.0'">
     <PackageVersion Include="FirebirdSql.EntityFrameworkCore.Firebird" Version="13.0.0-alpha1" />
     <PackageVersion Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="9.0.0" />
     <PackageVersion Include="Microsoft.AspNetCore.Components.Web" Version="9.0.0" />
@@ -174,7 +176,9 @@
     <PackageVersion Include="System.Security.Permissions" Version="8.0.0" />
   </ItemGroup>
   <!-- .NET PackageReferences -->
-  <ItemGroup Condition="'$(TargetFramework)' == 'net8.0' Or '$(TargetFramework)' == 'net8.0-windows' Or '$(TargetFramework)' == 'net8.0-windows7.0' Or '$(TargetFramework)' == 'net9.0' Or '$(TargetFramework)' == 'net9.0-windows' Or '$(TargetFramework)' == 'net9.0-windows7.0' Or '$(TargetFramework)' == 'net10.0' Or '$(TargetFramework)' == 'net10.0-windows' Or '$(TargetFramework)' == 'net10.0-windows7.0'">
+  <!-- The .NET 11 group is joined with .NET 8/9/10 because their package versions are identical. -->
+  <ItemGroup Condition="'$(TargetFramework)' == 'net8.0' Or '$(TargetFramework)' == 'net8.0-windows' Or '$(TargetFramework)' == 'net8.0-windows7.0' Or '$(TargetFramework)' == 'net9.0' Or '$(TargetFramework)' == 'net9.0-windows' Or '$(TargetFramework)' == 'net9.0-windows7.0' Or '$(TargetFramework)' == 'net10.0' Or '$(TargetFramework)' == 'net10.0-windows' Or '$(TargetFramework)' == 'net10.0-windows7.0'
+                        Or '$(TargetFramework)' == 'net11.0' Or '$(TargetFramework)' == 'net11.0-windows' Or '$(TargetFramework)' == 'net11.0-windows7.0'">
     <PackageVersion Include="Autofac.Extensions.DependencyInjection" Version="10.0.0" />
     <PackageVersion Include="AutoFixture.NUnit3" Version="4.18.1" />
     <PackageVersion Include="AutoFixture.Xunit3" Version="4.19.0" />

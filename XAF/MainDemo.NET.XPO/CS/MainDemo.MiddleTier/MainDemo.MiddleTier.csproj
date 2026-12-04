@@ -55,9 +55,9 @@
   </ItemGroup>
   
   <ItemGroup>
-    <PackageReference Include="DevExpress.ExpressApp.CodeAnalysis" VersionOverride="26.1.6" />
-    <PackageReference Include="DevExpress.ExpressApp.Security.AspNetCore.Xpo" VersionOverride="26.1.6" />
-    <PackageReference Include="DevExpress.ExpressApp.Core.All" VersionOverride="26.1.6" />
+    <PackageReference Include="DevExpress.ExpressApp.CodeAnalysis" VersionOverride="26.1.7" />
+    <PackageReference Include="DevExpress.ExpressApp.Security.AspNetCore.Xpo" VersionOverride="26.1.7" />
+    <PackageReference Include="DevExpress.ExpressApp.Core.All" VersionOverride="26.1.7" />
     
     
     

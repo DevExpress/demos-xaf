@@ -15,7 +15,7 @@ namespace MainDemo.WebAPI.TestInfrastructure {
 
             string userKey = nonSecuredOS.GetKeyValueAsString(serviceUser);
             var xafIdentityCreator = serviceProvider.GetRequiredService<IStandardAuthenticationIdentityCreator>();
-            var principal = new ClaimsPrincipal(xafIdentityCreator.CreateIdentity(userKey, ((ISecurityUser)serviceUser).UserName, null));
+            var principal = new ClaimsPrincipal(xafIdentityCreator.CreateIdentity(userKey, ((ISecurityUser)serviceUser).UserName));
             ((IPrincipalProviderInitializer)serviceProvider.GetRequiredService<IPrincipalProvider>()).SetUser(principal);
 
             var securityStrategy = serviceProvider.GetRequiredService<ISecurityStrategyBase>();
