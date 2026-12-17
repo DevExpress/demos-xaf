@@ -36,6 +36,7 @@ public class ApplicationUser : PermissionPolicyUser, ISecurityUserWithLoginInfo,
     }
 
     [VisibleInListView(false)]
+    [Aggregated, ExpandObjectMembers(ExpandObjectMembers.Never)]
     [ImageEditor(ListViewImageEditorCustomHeight = 75, DetailViewImageEditorFixedHeight = 150)]
     public MediaDataObject Photo {
         get { return photo; }

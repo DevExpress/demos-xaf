@@ -7,8 +7,8 @@
 			</OwnMembers>
 		</Class>
 	</BOModel>
-	<Options ShowTabImage="False" UIType="TabbedMDI" FormStyle="Ribbon">
-		<LayoutManagerOptions EnableLayoutGroupImages="False" GroupStyle="Title" ItemToBorderHorizontalDistance="12" ItemToItemHorizontalDistance="24" />
+	<Options ShowTabImage="True" UIType="TabbedMDI" FormStyle="Ribbon">
+		<LayoutManagerOptions EnableLayoutGroupImages="True" GroupStyle="Title" ItemToBorderHorizontalDistance="12" ItemToItemHorizontalDistance="24" />
 	</Options>
 	<SchemaModules>
 		<SchemaModule Name="SchedulerModuleBase" Version="18.2.0.0" IsNewNode="True" />
@@ -130,7 +130,7 @@
 			</ActionContainer>
 		</ActionToContainerMapping>
 	</ActionDesign>
-	<NavigationItems NavigationStyle="Accordion" ShowImages="False" DefaultChildItemsDisplayStyle="List" >
+	<NavigationItems NavigationStyle="Accordion" ShowImages="True" DefaultChildItemsDisplayStyle="List" >
 		<Items>
 			<Item Id="Default">
 				<Items>

@@ -12,7 +12,7 @@ namespace MainDemo.WebAPI.Tests {
 
         [Fact]
         public void Load_user_object_using_CurrentUserId_custom_function() {
-            using var scope = fixture.Host.Services.GetRequiredService<IServiceScopeFactory>().CreateScope();
+            using var scope = fixture.Services.GetRequiredService<IServiceScopeFactory>().CreateScope();
             scope.ServiceProvider.Authenticate("John");
 
 
@@ -31,7 +31,7 @@ namespace MainDemo.WebAPI.Tests {
 
         [Fact]
         public void Load_user_object_using_Custom_function() {
-            using var scope = fixture.Host.Services.GetRequiredService<IServiceScopeFactory>().CreateScope();
+            using var scope = fixture.Services.GetRequiredService<IServiceScopeFactory>().CreateScope();
             scope.ServiceProvider.Authenticate("John");
 
 

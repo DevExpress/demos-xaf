@@ -23,6 +23,8 @@ public sealed class MainDemoModule : ModuleBase {
 
         this.AdditionalExportedTypes.Add(typeof(DevExpress.Persistent.BaseImpl.EF.PermissionPolicy.PermissionPolicyRole));
         this.AdditionalExportedTypes.Add(typeof(ApplicationUser));
+        this.AdditionalExportedTypes.Add(typeof(DevExpress.Persistent.BaseImpl.EF.ModelDifference));
+        this.AdditionalExportedTypes.Add(typeof(DevExpress.Persistent.BaseImpl.EF.ModelDifferenceAspect));
         this.AdditionalExportedTypes.Add(typeof(DevExpress.Persistent.BaseImpl.EF.PermissionPolicy.UserToken));
         this.AdditionalExportedTypes.Add(typeof(DevExpress.Persistent.BaseImpl.EF.ReportDataV2));
         this.RequiredModuleTypes.Add(typeof(DevExpress.ExpressApp.ViewVariantsModule.ViewVariantsModule));
@@ -35,6 +37,7 @@ public sealed class MainDemoModule : ModuleBase {
         this.RequiredModuleTypes.Add(typeof(DevExpress.ExpressApp.ReportsV2.ReportsModuleV2));
         this.RequiredModuleTypes.Add(typeof(DevExpress.ExpressApp.Office.OfficeModule));
         this.RequiredModuleTypes.Add(typeof(DevExpress.ExpressApp.TreeListEditors.TreeListEditorsModuleBase));
+        this.RequiredModuleTypes.Add(typeof(DevExpress.ExpressApp.AI.AIModule));
 
         this.AdditionalExportedTypes.Add(typeof(CustomNonPersistentObject));
         this.AdditionalExportedTypes.Add(typeof(UseSQLAlternativeInfo));
@@ -103,6 +106,7 @@ public sealed class MainDemoModule : ModuleBase {
     static MainDemoModule() {
         ResetViewSettingsController.DefaultAllowRecreateView = false;
     }
+
     private static bool? isSiteMode;
     public bool IsSiteMode {
         get {

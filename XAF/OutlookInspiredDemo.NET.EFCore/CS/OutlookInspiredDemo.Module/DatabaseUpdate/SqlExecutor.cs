@@ -68,7 +68,9 @@ namespace OutlookInspiredDemo.Module.DatabaseUpdate {
                     SqlTransaction transaction = conn.BeginTransaction();
                     try {
                         using(SqlCommand cmd = conn.CreateCommand()) {
+#pragma warning disable CA2100 // SQL built by the demo data generator; values are passed as parameters
                             cmd.CommandText = insertSql;
+#pragma warning restore CA2100
                             cmd.Transaction = transaction;
                             SqlParameter[] parameters = new SqlParameter[columnsCount];
                             for(int c = 0; c < columnsCount; c++) {
@@ -114,7 +116,9 @@ namespace OutlookInspiredDemo.Module.DatabaseUpdate {
                 using(SqlCommand cmd = conn.CreateCommand()) {
                     cmd.Transaction = transaction;
                     for(int i = 0; i < queries.Count; i++) {
+#pragma warning disable CA2100 // SQL built by the demo data generator; values are passed as parameters
                         cmd.CommandText = queries[i].Item1;
+#pragma warning restore CA2100
                         cmd.Parameters.Clear();
                         object[] parameters = queries[i].Item2;
                         if(parameters != null) {

@@ -23,6 +23,9 @@
     </Class>
   </BOModel>
   <Localization>
+    <LocalizationGroup Name="LanguageSwitcher" IsNewNode="True">
+      <LocalizationItem Name="Note" Value="Arabic: translated from English using AI" IsNewNode="True" />
+    </LocalizationGroup>
     <LocalizationGroup Name="Paycheck" IsNewNode="True">
       <LocalizationItem Name="ChartLabel" Value="Monthly Payroll Schedule" IsNewNode="True" />
     </LocalizationGroup>

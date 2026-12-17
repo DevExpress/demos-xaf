@@ -3,10 +3,10 @@
   <NavigationItems NavigationStyle="NavBar" DefaultChildItemsDisplayStyle="List" />
   <Options UIType="TabbedMDI" FormStyle="Ribbon" EnableHtmlFormatting="True" Palette="Office Colorful" />
   <SchemaModules>
-    <SchemaModule Name="SchedulerModuleBase" Version="26.1.0.0" IsNewNode="True" />
-    <SchemaModule Name="SchedulerWindowsFormsModule" Version="26.1.0.0" IsNewNode="True" />
-    <SchemaModule Name="SystemModule" Version="26.1.0.0" IsNewNode="True" />
-    <SchemaModule Name="SystemWindowsFormsModule" Version="26.1.0.0" IsNewNode="True" />
+    <SchemaModule Name="SchedulerModuleBase" Version="26.2.0.0" IsNewNode="True" />
+    <SchemaModule Name="SchedulerWindowsFormsModule" Version="26.2.0.0" IsNewNode="True" />
+    <SchemaModule Name="SystemModule" Version="26.2.0.0" IsNewNode="True" />
+    <SchemaModule Name="SystemWindowsFormsModule" Version="26.2.0.0" IsNewNode="True" />
   </SchemaModules>
 	<Templates>
 		<Template Id="DevExpress.ExpressApp.Win.Templates.Ribbon.LightStyleMainRibbonForm">

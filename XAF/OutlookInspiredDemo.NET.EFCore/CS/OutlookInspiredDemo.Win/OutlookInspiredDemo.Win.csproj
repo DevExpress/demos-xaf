@@ -1,6 +1,6 @@
-<?xml version="1.0" encoding="utf-8"?><Project Sdk="Microsoft.NET.Sdk.Razor">
+﻿<?xml version="1.0" encoding="utf-8"?><Project Sdk="Microsoft.NET.Sdk.Razor">
 	<PropertyGroup>
-		<TargetFramework>net10.0-windows</TargetFramework>
+		<TargetFramework>net11.0-windows7.0</TargetFramework>
 		<GenerateAssemblyInfo>false</GenerateAssemblyInfo>
 		<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
 		<CheckEolTargetFramework>false</CheckEolTargetFramework>
@@ -8,6 +8,7 @@
 		<ImplicitUsings>enable</ImplicitUsings>
 		<OutputType>WinExe</OutputType>
 		<UseWindowsForms>true</UseWindowsForms>
+		<UseWPF>true</UseWPF>
 		<ApplicationIcon>ExpressApp.ico</ApplicationIcon>
 		<EnableDefaultItems>false</EnableDefaultItems>
  		<ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
@@ -107,18 +108,16 @@
 		<PackageReference Include="Microsoft.Identity.Client.NativeInterop" />
 		<PackageReference Include="Microsoft.IdentityModel.Abstractions" />
 		<PackageReference Include="Microsoft.IdentityModel.Protocols.OpenIdConnect" />
-		<PackageReference Include="Microsoft.NETCore.Platforms" />
 		<PackageReference Include="Remote.Linq.EntityFrameworkCore" />
-		<PackageReference Include="Remote.Linq.Text.Json" />
 		<PackageReference Include="DevExtreme.AspNet.Data" />
 	</ItemGroup>
 	<ItemGroup>
-		<PackageReference Include="DevExpress.Document.Processor" VersionOverride="26.1.7" />
-		<PackageReference Include="DevExpress.ExpressApp.MultiTenancy.Win.EFCore" VersionOverride="26.1.7" />
-		<PackageReference Include="DevExpress.ExpressApp.Scheduler.Win" VersionOverride="26.1.7" />
-		<PackageReference Include="DevExpress.ExpressApp.Api.Xpo.All" VersionOverride="26.1.7" />
-		<PackageReference Include="DevExpress.ExpressApp.Security.EFCore.Extensions.Win" VersionOverride="26.1.7" />
-		<PackageReference Include="DevExpress.ExpressApp.Win.All" VersionOverride="26.1.7" />
+		<PackageReference Include="DevExpress.Document.Processor" VersionOverride="26.2.3" />
+		<PackageReference Include="DevExpress.ExpressApp.MultiTenancy.Win.EFCore" VersionOverride="26.2.3" />
+		<PackageReference Include="DevExpress.ExpressApp.Scheduler.Win" VersionOverride="26.2.3" />
+		<PackageReference Include="DevExpress.ExpressApp.Api.Xpo.All" VersionOverride="26.2.3" />
+		<PackageReference Include="DevExpress.ExpressApp.Security.EFCore.Extensions.Win" VersionOverride="26.2.3" />
+		<PackageReference Include="DevExpress.ExpressApp.Win.All" VersionOverride="26.2.3" />
 		
 		
 		

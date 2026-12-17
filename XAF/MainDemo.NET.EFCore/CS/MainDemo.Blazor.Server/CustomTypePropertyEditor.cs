@@ -21,7 +21,9 @@ public class CustomTypePropertyEditor : TypePropertyEditor {
           typeof(MainDemo.Module.BusinessObjects.DemoTask),
           typeof(DevExpress.Persistent.BaseImpl.EF.PermissionPolicy.PermissionPolicyTypePermissionObject),
           typeof(DevExpress.Persistent.BaseImpl.EF.PermissionPolicy.PermissionPolicyUser),
-          typeof(MainDemo.Module.BusinessObjects.ApplicationUser)
+          typeof(MainDemo.Module.BusinessObjects.ApplicationUser),
+          typeof(DevExpress.Persistent.BaseImpl.EF.ModelDifference),
+          typeof(DevExpress.Persistent.BaseImpl.EF.ModelDifferenceAspect)
         };
     public CustomTypePropertyEditor(Type objectType, IModelMemberViewItem model) : base(objectType, model) { }
     protected override bool IsSuitableType(Type type) {

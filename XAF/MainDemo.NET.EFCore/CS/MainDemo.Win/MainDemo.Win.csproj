@@ -1,13 +1,14 @@
-<?xml version="1.0" encoding="utf-8"?><Project Sdk="Microsoft.NET.Sdk.Razor">
+﻿<?xml version="1.0" encoding="utf-8"?><Project Sdk="Microsoft.NET.Sdk.Razor">
   <PropertyGroup>
     <Nullable>disable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <ApplicationIcon>ExpressApp.ico</ApplicationIcon>
     <AssemblyName>MainDemo.Win</AssemblyName>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net10.0-windows</TargetFramework>
+    <TargetFramework>net11.0-windows7.0</TargetFramework>
     <CheckEolTargetFramework>false</CheckEolTargetFramework>
     <UseWindowsForms>true</UseWindowsForms>
+    <UseWPF>true</UseWPF>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <EnableDefaultItems>false</EnableDefaultItems>
@@ -31,43 +32,43 @@
   </PropertyGroup>
   
   <ItemGroup>
-    <PackageReference Include="DevExpress.ExpressApp.Win.Design" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.ExpressApp.CodeAnalysis" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.ExpressApp.CloneObject" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.ExpressApp.ConditionalAppearance" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.ExpressApp.AuditTrail.EFCore" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.ExpressApp.Dashboards.Win" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.ExpressApp.FileAttachment.Win" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Blazor.Viewer.de" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.ExpressApp.Notifications.Win" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.AIIntegration.WinForms.SemanticSearch.de" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.ExpressApp.Office.Win" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.AIIntegration.Blazor.Common.de" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.ExpressApp.ReportsV2.Win" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.ExpressApp.ViewVariantsModule.de" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.ExpressApp.AI.Win.de" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.ExpressApp.TreeListEditors.Win" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.ExpressApp.Scheduler.Win" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.ExpressApp.Security.EFCore.Extensions.Win" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.ExpressApp.Validation.Win.de" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.ExpressApp.Validation.Win" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.ExpressApp.ViewVariantsModule" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.ExpressApp.Security.EFCore.Extensions.Win.de" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.ExpressApp.AI.Win" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.ExpressApp.ConditionalAppearance.de" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.ExpressApp.AuditTrail.EFCore.de" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.AIIntegration.Blazor.Common" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.ExpressApp.ReportsV2.Win.de" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.ExpressApp.FileAttachment.Win.de" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.ExpressApp.Office.Win.de" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.ExpressApp.TreeListEditors.Win.de" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.ExpressApp.Win.Design.de" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.ExpressApp.Dashboards.Win.de" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.AIIntegration.WinForms.SemanticSearch" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.ExpressApp.Scheduler.Win.de" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.ExpressApp.Notifications.Win.de" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.ExpressApp.CloneObject.de" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Blazor.Viewer" VersionOverride="26.1.7" />
+    <PackageReference Include="DevExpress.ExpressApp.Win.Design" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.ExpressApp.CodeAnalysis" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.ExpressApp.CloneObject" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.ExpressApp.ConditionalAppearance" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.ExpressApp.AuditTrail.EFCore" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.ExpressApp.Dashboards.Win" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.ExpressApp.FileAttachment.Win" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Blazor.Viewer.de" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.ExpressApp.Notifications.Win" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.AIIntegration.WinForms.SemanticSearch.de" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.ExpressApp.Office.Win" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.AIIntegration.Blazor.Common.de" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.ExpressApp.ReportsV2.Win" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.ExpressApp.ViewVariantsModule.de" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.ExpressApp.AI.Win.de" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.ExpressApp.TreeListEditors.Win" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.ExpressApp.Scheduler.Win" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.ExpressApp.Security.EFCore.Extensions.Win" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.ExpressApp.Validation.Win.de" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.ExpressApp.Validation.Win" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.ExpressApp.ViewVariantsModule" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.ExpressApp.Scheduler.Win.de" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.ExpressApp.AI.Win" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.ExpressApp.Notifications.Win.de" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.ExpressApp.Office.Win.de" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.AIIntegration.Blazor.Common" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.ExpressApp.TreeListEditors.Win.de" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.ExpressApp.Win.Design.de" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.ExpressApp.ConditionalAppearance.de" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.ExpressApp.Security.EFCore.Extensions.Win.de" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.ExpressApp.Dashboards.Win.de" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.ExpressApp.ReportsV2.Win.de" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.AIIntegration.WinForms.SemanticSearch" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.ExpressApp.AuditTrail.EFCore.de" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.ExpressApp.CloneObject.de" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.ExpressApp.FileAttachment.Win.de" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Blazor.Viewer" VersionOverride="26.2.3" />
     
     
     
@@ -128,7 +129,7 @@
     <PackageReference Include="Remote.Linq" />
     <PackageReference Include="MessagePack" />
     <PackageReference Include="Microsoft.Identity.Client.Broker" />
-    <PackageReference Include="Microsoft.NETCore.Platforms" />
+    <PackageReference Include="Microsoft.Identity.Client.NativeInterop" />
     <PackageReference Include="Microsoft.IdentityModel.Protocols.OpenIdConnect" />
     <PackageReference Include="Microsoft.AspNetCore.Components.WebView.WindowsForms" />
     <PackageReference Include="Microsoft.Agents.AI" />
@@ -136,7 +137,7 @@
     <PackageReference Include="Microsoft.Extensions.AI" />
     <PackageReference Include="Microsoft.Extensions.AI.Abstractions" />
     <PackageReference Include="Microsoft.Extensions.AI.OpenAI" />
-    <PackageReference Include="Azure.AI.OpenAI" />
+    <PackageReference Include="OpenAI" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="App.config" />
@@ -149,6 +150,7 @@
     </Content>
     <Compile Include="ApplicationBuilder.cs" />
     <Compile Include="Controllers\AdjustRibbonController.cs" />
+    <Compile Include="Controllers\AI\CustomAIAssistantController.cs" />
     <Compile Include="Controllers\DemoAboutInfoController.cs" />
     <Compile Include="Controllers\DetailViewLayoutCustomizationController.cs" />
     <Compile Include="Controllers\EFDetailViewController.cs" />

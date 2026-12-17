@@ -2,7 +2,7 @@
   <Title Text="Paycheck Dashboard" />
   <DataSources>
     <ObjectDataSource Name="Paycheck" ComponentName="objectDataSource1">
-      <DataSource Type="MainDemo.Module.BusinessObjects.Paycheck, MainDemo.Module, Version=26.1.0.0, Culture=neutral, PublicKeyToken=null" />
+      <DataSource Type="MainDemo.Module.BusinessObjects.Paycheck, MainDemo.Module, Version=26.2.0.0, Culture=neutral, PublicKeyToken=null" />
     </ObjectDataSource>
   </DataSources>
   <Items>

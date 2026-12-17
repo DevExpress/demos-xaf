@@ -20,6 +20,7 @@ public class ApplicationUser : PermissionPolicyUser, ISecurityUserWithLoginInfo,
     IEnumerable<ISecurityUserLoginInfo> IOAuthSecurityUser.UserLogins => UserLogins;
 
     [VisibleInListView(false)]
+    [DevExpress.ExpressApp.DC.Aggregated, ExpandObjectMembers(ExpandObjectMembers.Never)]
     [ImageEditor(ListViewImageEditorCustomHeight = 75, DetailViewImageEditorFixedHeight = 150)]
     public virtual MediaDataObject Photo { get; set; }
 

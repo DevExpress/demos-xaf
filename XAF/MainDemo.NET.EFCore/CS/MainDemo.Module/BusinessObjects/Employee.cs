@@ -43,8 +43,9 @@ public class Employee : BaseObject {
         get => EvaluateAlias<String>();
     }
 
+    [Aggregated, ExpandObjectMembers(ExpandObjectMembers.Never)]
     [ImageEditor]
-    public virtual Byte[] Photo { get; set; }
+    public virtual MediaDataObject Photo { get; set; }
 
     [Aggregated]
     public virtual IList<PhoneNumber> PhoneNumbers { get; set; } = new ObservableCollection<PhoneNumber>();

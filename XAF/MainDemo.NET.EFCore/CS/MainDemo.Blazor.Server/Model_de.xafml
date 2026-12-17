@@ -15,6 +15,16 @@
   <Localization>
     <LocalizationGroup Name="Messages">
       <LocalizationItem Name="MaxTabLimit" Value="Sie haben die maximale Anzahl geöffneter Tabs ({0}) erreicht. Schließen Sie ungenutzte Tabs, um einen neuen Tab zu öffnen. Wenn ein anderes Formular auf Grundlage Ihrer Eingaben einen neuen Tab anfordert, können nicht gespeicherte Änderungen in diesem Formular verloren gehen." />
+      <LocalizationGroup Name="ReconnectModal">
+        <LocalizationItem Name="Rejoining" Value="Verbindung zum Server wird wiederhergestellt..." />
+        <LocalizationItem Name="RejoinFailed" Value="Wiederherstellung fehlgeschlagen... Neuer Versuch in {0} Sekunden." />
+        <LocalizationItem Name="FailedToRejoin" Value="Die Verbindung konnte nicht wiederhergestellt werden." />
+        <LocalizationItem Name="RetryOrReloadPage" Value="Versuchen Sie es erneut, oder laden Sie die Seite neu." />
+        <LocalizationItem Name="Retry" Value="Wiederholen" />
+        <LocalizationItem Name="SessionPaused" Value="Die Sitzung wurde vom Server angehalten." />
+        <LocalizationItem Name="FailedToResume" Value="Die Sitzung konnte nicht fortgesetzt werden." />
+        <LocalizationItem Name="Resume" Value="Fortsetzen" />
+      </LocalizationGroup>
     </LocalizationGroup>
     <LocalizationGroup Name="Paycheck">
       <LocalizationItem Name="ChartLabel" Value="Monatlicher Gehaltszeitplan" />

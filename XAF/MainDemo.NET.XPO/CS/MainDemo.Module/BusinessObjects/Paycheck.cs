@@ -18,7 +18,7 @@ public class Paycheck : BaseObject {
     private int hours;
     private decimal overtimePayRate;
     private int overtimeHours;
-    private double taxRate;
+    private decimal taxRate;
     private string notes;
 
     public Paycheck(Session session)
@@ -98,8 +98,8 @@ public class Paycheck : BaseObject {
         }
     }
     [ImmediatePostData]
-    [RuleRange(DefaultContexts.Save, 0, 100)]
-    public double TaxRate {
+    [RuleRange(DefaultContexts.Save, 0, 1)]
+    public decimal TaxRate {
         get { return taxRate; }
         set {
             if(SetPropertyValue(nameof(TaxRate), ref taxRate, value))
@@ -120,7 +120,7 @@ public class Paycheck : BaseObject {
         OnChanged(nameof(GrossPay));
         OnChanged(nameof(NetPay));
     }
-    [PersistentAlias("ToDecimal(((PayRate*Hours)+(OvertimePayRate*OvertimeHours))*TaxRate)")]
+    [PersistentAlias("Round(((PayRate*Hours)+(OvertimePayRate*OvertimeHours))*TaxRate, 2)")]
     public decimal TotalTax {
         get {
             return (decimal)EvaluateAlias(nameof(TotalTax));

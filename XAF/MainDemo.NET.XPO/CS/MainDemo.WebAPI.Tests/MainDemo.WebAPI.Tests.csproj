@@ -1,6 +1,6 @@
-<?xml version="1.0" encoding="utf-8"?><Project Sdk="Microsoft.NET.Sdk">
+﻿<?xml version="1.0" encoding="utf-8"?><Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <CheckEolTargetFramework>false</CheckEolTargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>disable</Nullable>
@@ -15,6 +15,7 @@
     <Compile Include="BatchTests.cs" />
     <Compile Include="BusinessObjectActionTests.cs" />
     <Compile Include="CoreTests\CustomizeSecurityCriteriaOperatorTests.cs" />
+    <Compile Include="CoreTests\DemoServicesRegistrationTests.cs" />
     <Compile Include="CRUDNonPersistentTests.cs" />
     <Compile Include="CRUDTests.cs" />
     <Compile Include="CRUD_DeepUpdate_Tests.cs" />
@@ -57,8 +58,8 @@
     <PackageReference Include="System.Configuration.ConfigurationManager" />
 	<PackageReference Include="Microsoft.Data.SqlClient" />
 	<PackageReference Include="Microsoft.Identity.Client" />
-	<PackageReference Include="Microsoft.NETCore.Platforms" />
 	<PackageReference Include="System.Drawing.Common" />
+	<PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\MainDemo.Blazor.Server\MainDemo.Blazor.Server.csproj" />
@@ -66,10 +67,10 @@
   </ItemGroup>
   
   <ItemGroup>
-    <PackageReference Include="DevExpress.ExpressApp.CodeAnalysis" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.ExpressApp.Api.Xpo.All" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.AspNetCore.Reporting" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.ExpressApp.Core.All" VersionOverride="26.1.7" />
+    <PackageReference Include="DevExpress.ExpressApp.CodeAnalysis" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.ExpressApp.Api.Xpo.All" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.AspNetCore.Reporting" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.ExpressApp.Core.All" VersionOverride="26.2.3" />
     
     
     

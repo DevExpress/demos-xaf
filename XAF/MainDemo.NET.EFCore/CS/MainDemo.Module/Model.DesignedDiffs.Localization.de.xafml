@@ -113,9 +113,10 @@
       <OwnMembers>
         <Member Name="AuditedDefaultString" Caption="Geprüftes Objekt" />
         <Member Name="AuditOperationType" Caption="Betriebsart" />
+		<Member Name="OperationType" Caption="Betriebsart" />
         <Member Name="ModifiedOn" Caption="Geändert am" />
         <Member Name="NewValue" Caption="Neuer Wert" />
-        <Member Name="ObjectType" Caption="Objekttyp" />
+        <Member Name="ObjectTypeName" Caption="Objekttyp" />
         <Member Name="OldValue" Caption="Alter Wert" />
         <Member Name="PropertyName" Caption="Name des Anwesens" />
         <Member Name="UserName" Caption="Nutzername" />
@@ -385,10 +386,10 @@
     </DetailView>
     <ListView Id="Paycheck_ListView" Caption="Lohnbuchhaltung" >
       <BandsLayout Enable="True">
-        <Band Id="Period" Caption="Zeitraum"  Index="2" IsNewNode="True"/>
-        <Band Id="Payment" Caption="Zahlung"  Index="3" IsNewNode="True"  />
-        <Band Id="Overtime" Caption="Überstunden" Index="4" IsNewNode="True"  />
-        <Band Id="Total" Caption="Gesamt"  Index="10" IsNewNode="True" />
+        <Band Id="Period" Caption="Zeitraum"  Index="1" IsNewNode="True"/>
+        <Band Id="Payment" Caption="Zahlung"  Index="2" IsNewNode="True"  />
+        <Band Id="Overtime" Caption="Überstunden" Index="3" IsNewNode="True"  />
+        <Band Id="Total" Caption="Gesamt"  Index="4" IsNewNode="True" />
       </BandsLayout>
     </ListView>
     <ListView Id="Paycheck_LookupListView" Caption="Lohnbuchhaltung" />

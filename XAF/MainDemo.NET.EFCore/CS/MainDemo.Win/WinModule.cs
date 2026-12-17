@@ -1,8 +1,5 @@
 ﻿using System.ComponentModel;
 using DevExpress.ExpressApp;
-using DevExpress.ExpressApp.Model;
-using DevExpress.ExpressApp.Updating;
-using DevExpress.ExpressApp.Win;
 using DevExpress.ExpressApp.Win.Templates;
 
 namespace MainDemo.Win;
@@ -13,8 +10,8 @@ public sealed class MainDemoWinModule : ModuleBase {
         Description = "MainDemo Win module";
         ResourcesExportedToModel.Add(typeof(LightStyleMainRibbonFormTemplateLocalizer));
         ResourcesExportedToModel.Add(typeof(DetailRibbonFormV2TemplateLocalizer));
-        ResourcesExportedToModel.Add(typeof(DevExpress.ExpressApp.Win.Templates.LookupControlTemplateLocalizer));
-        ResourcesExportedToModel.Add(typeof(DevExpress.ExpressApp.Win.Templates.PopupFormTemplateLocalizer));
+        ResourcesExportedToModel.Add(typeof(LookupControlTemplateLocalizer));
+        ResourcesExportedToModel.Add(typeof(PopupFormTemplateLocalizer));
     }
 
     public override void Setup(XafApplication application) {

@@ -32,7 +32,7 @@ This demo has been designed to help you quickly get acquainted with XAF and star
 
 ## Prerequisites 
 
-Refer to the following DevExpress XAF help topic for information on system requirements (v26.1): [System Requirements](https://docs.devexpress.com/eXpressAppFramework/403171/installation-upgrade-version-history/system-requirements). 
+Refer to the following DevExpress XAF help topic for information on system requirements (v26.2): [System Requirements](https://docs.devexpress.com/eXpressAppFramework/403171/installation-upgrade-version-history/system-requirements). 
 
 ## Run Demos Locally 
 

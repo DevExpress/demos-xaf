@@ -10,15 +10,19 @@
     private DotNetObjectReference<DevExtremeMap> dotNetHelper;
 
     protected override async Task OnAfterRenderAsync(bool firstRender) {
-        if(firstRender) {
-            dotNetHelper = DotNetObjectReference.Create(this);
-            mapModule = await JSRuntime.InvokeAsync<IJSObjectReference>("import", "./Editors/Maps/DevExtremeMap.razor.js");
-        }
+        try {
+            if(firstRender) {
+                dotNetHelper = DotNetObjectReference.Create(this);
+                mapModule = await JSRuntime.InvokeAsync<IJSObjectReference>("import", "./Editors/Maps/DevExtremeMap.razor.js");
+            }
 
-        if(map == null) {
-            var layers = Layers.Select(layer => layer.GetType().GetProperties().ToDictionary(prop => FirstCharacterToLower(prop.Name), prop => prop.GetValue(layer)));
-            var customAttributes = CustomAttributes.Select(FirstCharacterToLower).ToArray();
-            map = await mapModule.InvokeAsync<IJSObjectReference>("addMapToElement", mapElement, Height, layers, Bounds, customAttributes, Annotations, dotNetHelper);
+            if(map == null) {
+                var layers = Layers.Select(layer => layer.GetType().GetProperties().ToDictionary(prop => FirstCharacterToLower(prop.Name), prop => prop.GetValue(layer)));
+                var customAttributes = CustomAttributes.Select(FirstCharacterToLower).ToArray();
+                map = await mapModule.InvokeAsync<IJSObjectReference>("addMapToElement", mapElement, Height, layers, Bounds, customAttributes, Annotations, dotNetHelper);
+            }
+        }
+        catch(JSDisconnectedException) {
         }
     }
 
@@ -32,7 +36,11 @@
     [Parameter] public List<Annotation> Annotations { get; set; }
 
     public void Refresh() {
-        mapModule.InvokeVoidAsync("dispose", mapElement);
+        try {
+            mapModule.InvokeVoidAsync("dispose", mapElement);
+        }
+        catch(JSDisconnectedException) {
+        }
         map = null;
     }
 

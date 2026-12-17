@@ -10,7 +10,7 @@ using Xunit;
 namespace MainDemo.WebAPI.Tests.HelpTopicTestExamples {
     [Collection("SharedTestHost")]
     public sealed class CRUD_DeepUpdate_Tests(SharedTestHostHolder fixture) : IAsyncLifetime, IDisposable {
-        private HttpClient httpClient = fixture.Host.GetTestClient();
+        private HttpClient httpClient = fixture.CreateClient();
 
         [Fact]
         public async Task DeepCreateObjectAsync() {
@@ -63,7 +63,6 @@ namespace MainDemo.WebAPI.Tests.HelpTopicTestExamples {
                     $"\"MiddleName\":null," +
                     $"\"Birthday\":null," +
                     $"\"Email\":\"CRUDTests@example.com\"," +
-                    $"\"Photo\":null," +
                     $"\"WebPageAddress\":null," +
                     $"\"NickName\":null," +
                     $"\"SpouseName\":null," +
@@ -164,7 +163,6 @@ namespace MainDemo.WebAPI.Tests.HelpTopicTestExamples {
                     $"\"MiddleName\":null," +
                     $"\"Birthday\":null," +
                     $"\"Email\":\"CRUDTests@example.com\"," +
-                    $"\"Photo\":null," +
                     $"\"WebPageAddress\":null," +
                     $"\"NickName\":null," +
                     $"\"SpouseName\":null," +
@@ -237,7 +235,6 @@ namespace MainDemo.WebAPI.Tests.HelpTopicTestExamples {
                     $"\"MiddleName\":null," +
                     $"\"Birthday\":null," +
                     $"\"Email\":\"CRUDTests@example.com\"," +
-                    $"\"Photo\":null," +
                     $"\"WebPageAddress\":null," +
                     $"\"NickName\":null," +
                     $"\"SpouseName\":null," +
@@ -310,7 +307,6 @@ namespace MainDemo.WebAPI.Tests.HelpTopicTestExamples {
                     $"\"MiddleName\":null," +
                     $"\"Birthday\":null," +
                     $"\"Email\":\"CRUDTests@example.com\"," +
-                    $"\"Photo\":null," +
                     $"\"WebPageAddress\":null," +
                     $"\"NickName\":null," +
                     $"\"SpouseName\":null," +
@@ -555,7 +551,7 @@ namespace MainDemo.WebAPI.Tests.HelpTopicTestExamples {
             httpClient.Dispose();
         }
         private void ClearTestData() {
-            using var scope = fixture.Host.Services.GetRequiredService<IServiceScopeFactory>().CreateScope();
+            using var scope = fixture.Services.GetRequiredService<IServiceScopeFactory>().CreateScope();
             var osFactory = scope.ServiceProvider.GetRequiredService<INonSecuredObjectSpaceFactory>();
             using var os = osFactory.CreateNonSecuredObjectSpace<Employee>();
             var employeesToDelete = os.GetObjectsQuery<Employee>().Where(e => e.Email == "CRUDTests@example.com").ToArray();

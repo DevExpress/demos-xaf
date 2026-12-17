@@ -20,7 +20,7 @@ public class Paycheck : BaseObject, INotifyPropertyChanged {
     private int hours;
     private decimal overtimePayRate;
     private int overtimeHours;
-    private double taxRate;
+    private decimal taxRate;
     private string notes;
 
     [RuleRequiredField]
@@ -96,8 +96,8 @@ public class Paycheck : BaseObject, INotifyPropertyChanged {
     }
 
     [ImmediatePostData]
-    [RuleRange(DefaultContexts.Save, 0, 100)]
-    public virtual double TaxRate {
+    [RuleRange(DefaultContexts.Save, 0, 1)]
+    public virtual decimal TaxRate {
         get { return taxRate; }
         set {
             if(SetPropertyValue(ref taxRate, value))
@@ -117,7 +117,7 @@ public class Paycheck : BaseObject, INotifyPropertyChanged {
         OnPropertyChanged(nameof(NetPay));
     }
 
-    [PersistentAlias("((PayRate * Hours) + (OvertimePayRate * OvertimeHours)) * TaxRate")]
+    [PersistentAlias("Round(((PayRate * Hours) + (OvertimePayRate * OvertimeHours)) * TaxRate, 2)")]
     public decimal TotalTax {
         get => EvaluateAlias<decimal>();
     }

@@ -205,7 +205,7 @@ public class MediaFile_DeepUpdate_Tests : BaseWebApiTest {
         return base.DisposeAsync();
     }
     private void ClearTestData() {
-        using var scope = fixture.Host.Services.GetRequiredService<IServiceScopeFactory>().CreateScope();
+        using var scope = fixture.Services.GetRequiredService<IServiceScopeFactory>().CreateScope();
         var osFactory = scope.ServiceProvider.GetRequiredService<INonSecuredObjectSpaceFactory>();
         using var os = osFactory.CreateNonSecuredObjectSpace<Employee>();
 

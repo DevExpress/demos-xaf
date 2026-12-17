@@ -9,17 +9,18 @@ namespace MainDemo.Module.BusinessObjects;
 [MapInheritance(MapInheritanceType.OwnTable)]
 [DefaultProperty(nameof(DisplayName))]
 public abstract class Party : BaseObject {
+    private MediaDataObject photo;
     private Address address1;
     private Address address2;
     protected Party(Session session) : base(session) { }
     public override string ToString() {
         return DisplayName;
     }
-    [Size(SizeAttribute.Unlimited), Delayed(true)]
+    [Aggregated, ExpandObjectMembers(ExpandObjectMembers.Never)]
     [ImageEditor]
-    public byte[] Photo {
-        get { return GetDelayedPropertyValue<byte[]>(nameof(Photo)); }
-        set { SetDelayedPropertyValue<byte[]>(nameof(Photo), value); }
+    public MediaDataObject Photo {
+        get { return photo; }
+        set { SetPropertyValue(nameof(Photo), ref photo, value); }
     }
     [Aggregated, ExpandObjectMembers(ExpandObjectMembers.Never)]
     public Address Address1 {

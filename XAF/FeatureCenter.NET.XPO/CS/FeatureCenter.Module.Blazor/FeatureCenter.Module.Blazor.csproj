@@ -1,6 +1,6 @@
-<?xml version="1.0" encoding="utf-8"?><Project Sdk="Microsoft.NET.Sdk.Razor">
+﻿<?xml version="1.0" encoding="utf-8"?><Project Sdk="Microsoft.NET.Sdk.Razor">
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
 <CheckEolTargetFramework>false</CheckEolTargetFramework>
     <EnableDefaultItems>false</EnableDefaultItems>
     <Configurations>Debug;Release</Configurations>
@@ -36,13 +36,14 @@
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.Components.Web" />
+    <PackageReference Include="Microsoft.Extensions.Validation" />
     <PackageReference Include="Microsoft.Identity.Client" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\FeatureCenter.Module\FeatureCenter.Module.csproj" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="DevExpress.ExpressApp.Blazor.All" VersionOverride="26.1.7" />
+    <PackageReference Include="DevExpress.ExpressApp.Blazor.All" VersionOverride="26.2.3" />
     
     
     

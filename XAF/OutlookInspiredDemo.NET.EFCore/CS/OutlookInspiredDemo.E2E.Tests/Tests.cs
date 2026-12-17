@@ -1,4 +1,5 @@
-﻿using System.Diagnostics;
+﻿#nullable enable
+using System.Diagnostics;
 using System.IO;
 using DevExpress.EasyTest.Framework;
 using OpenQA.Selenium;
@@ -29,7 +30,7 @@ public class OutlookInspiredDemoTests : IDisposable {
             FixtureContext.CloseRunningApplications();
             // Temporary fix for VS2022 17.14 because it doesn't execute Application.ApplicationExited event after process.CloseMainWindow()
             // and so we cannot stop the MiddleTier server after the test. The problem is reproduced only with xUnit.v3 and Microsoft.Testing.Platform.
-            Process existProc = Process.GetProcessesByName("OutlookInspiredDemo.MiddleTier").FirstOrDefault();
+            Process? existProc = Process.GetProcessesByName("OutlookInspiredDemo.MiddleTier").FirstOrDefault();
             if(existProc != null) {
                 existProc.Kill();
                 existProc.WaitForExit();
@@ -50,7 +51,7 @@ public class OutlookInspiredDemoTests : IDisposable {
     // only, and this class is not a BaseFixture, which copies the logs itself. Copied after the applications are
     // closed, so the log is complete.
     void CopyApplicationLogs() {
-        string outputDirectory = Environment.GetEnvironmentVariable("OUTPUT_DIRECTORY");
+        string? outputDirectory = Environment.GetEnvironmentVariable("OUTPUT_DIRECTORY");
         if(string.IsNullOrEmpty(outputDirectory)) {
             return;
         }
@@ -189,3 +190,4 @@ public class OutlookInspiredDemoTests : IDisposable {
         }
     }
 }
+#nullable restore

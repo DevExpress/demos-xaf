@@ -19,7 +19,7 @@ public class MainDemoTests : IDisposable {
             new BlazorApplicationOptions(BlazorAppName, @$"{Environment.CurrentDirectory}\..\..\..\..\MainDemo.Blazor.Server", browser: "Chrome"),
             new WinApplicationOptions(WinAppName, @$"{Environment.CurrentDirectory}\..\..\..\..\MainDemo.Win\bin\EasyTest\MainDemo.Win.exe")
         );
-        FixtureContext.RegisterDatabases(new DatabaseOptions(MainDemoDBName, "MainDemo.EFCore_v26.1", server: "(localdb)\\mssqllocaldb"));
+        FixtureContext.RegisterDatabases(new DatabaseOptions(MainDemoDBName, "MainDemo.EFCore_v26.2", server: "(localdb)\\mssqllocaldb"));
     }
     public void Dispose() {
         try {

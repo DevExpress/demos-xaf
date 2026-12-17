@@ -1,0 +1,56 @@
+﻿@inject FeatureCenter.Blazor.Services.InitialApplicationStateProvider InitialApplicationStateProvider
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <!-- meta name="theme-color" content="#000000" -->
+    <HeadOutlet />
+    <PageTitle>FeatureCenter</PageTitle>
+    <BasePath />
+    <ImportMap />
+    <BootstrapThemeLink />
+    <link href="@Assets["_content/DevExpress.ExpressApp.Blazor/styles.css"]" rel="stylesheet" />
+    <link href="@Assets["css/site.css"]" rel="stylesheet" />
+    <link href="@Assets["FeatureCenter.Blazor.styles.css"]" rel="stylesheet" />
+    @DxResourceManager.RegisterScripts()
+</head>
+<body>
+    @{
+        string userAgent = @HttpContext?.Request.Headers["User-Agent"].ToString() ?? "";
+        bool isIE = userAgent.Contains("MSIE") || userAgent.Contains("Trident");
+    }
+    @if(isIE) {
+        <div class="d-flex flex-column justify-content-center align-items-center h-100">
+            <div class="d-flex">
+                <img class="mt-2 mr-4" src="_content/DevExpress.ExpressApp.Blazor/images/Sad.svg" width="60" height="60" />
+                <div>
+                    <div class="h1">Internet Explorer is not supported.</div>
+                    <p style="font-size: 1rem; opacity: 0.75;" class="m-0">FeatureCenter cannot be loaded in Internet Explorer.<br>Please use a different browser.</p>
+                </div>
+            </div>
+        </div>
+    }
+    else {
+        <SplashScreen Caption="Feature Center" ImagePath="images/SplashScreen.svg" />
+        <app class="d-none">
+            <Routes @rendermode="InteractiveServerWithoutPrerendering" InitialApplicationState="@InitialApplicationStateProvider.Create()" />
+        </app>
+        <AlertsHandler @rendermode="InteractiveServerWithoutPrerendering" />
+        <div id="blazor-error-ui">
+            <BlazorError />
+        </div>
+        <XafReconnectModal />
+        <script src="@Assets["_framework/blazor.web.js"]"></script>
+    }
+</body>
+</html>
+@code {
+    [CascadingParameter]
+    private Microsoft.AspNetCore.Http.HttpContext HttpContext { get; set; } = null!;
+
+    public static IComponentRenderMode InteractiveServerWithoutPrerendering { get; } =
+        new InteractiveServerRenderMode(prerender: false);
+}

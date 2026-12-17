@@ -94,7 +94,7 @@ public class Updater(IObjectSpace objectSpace, Version currentDBVersion) : Modul
         });
 
     private PermissionPolicyRole EnsureRole(string roleName, Action<PermissionPolicyRole> initialize = null, bool isAdmin = false)
-        => EnsureObject<PermissionPolicyRole>(r => r.Name == "Administrators", role => {
+        => EnsureObject<PermissionPolicyRole>(r => r.Name == roleName, role => {
             role.Name = roleName;
             role.IsAdministrative = isAdmin;
             initialize?.Invoke(role);
@@ -108,8 +108,10 @@ public class Updater(IObjectSpace objectSpace, Version currentDBVersion) : Modul
             defaultRole.AddMemberPermissionFromLambda<ApplicationUser>(Write, "ChangePasswordOnFirstLogon", cm => cm.ID == (Guid)CurrentUserId(), Allow);
             defaultRole.AddMemberPermissionFromLambda<ApplicationUser>(Write, "StoredPassword", cm => cm.ID == (Guid)CurrentUserId(), Allow);
             defaultRole.AddTypePermissionsRecursively<PermissionPolicyRole>(Read, Deny);
-            defaultRole.AddTypePermissionsRecursively<ModelDifference>(ReadWriteAccess, Allow);
-            defaultRole.AddTypePermissionsRecursively<ModelDifferenceAspect>(ReadWriteAccess, Allow);
+            defaultRole.AddObjectPermissionFromLambda<ModelDifference>(ReadWriteAccess, d => d.IsCurrentUserDiff, Allow);
+            defaultRole.AddObjectPermissionFromLambda<ModelDifferenceAspect>(ReadWriteAccess, a => a.IsCurrentUserDiff, Allow);
+            defaultRole.AddObjectPermissionFromLambda<ModelDifference>(Read, d => d.IsSharedDiff, Allow);
+            defaultRole.AddObjectPermissionFromLambda<ModelDifferenceAspect>(Read, a => a.IsSharedDiff, Allow);
             defaultRole.AddTypePermissionsRecursively<ModelDifference>(Create, Allow);
             defaultRole.AddTypePermissionsRecursively<ModelDifferenceAspect>(Create, Allow);
             defaultRole.AddTypePermissionsRecursively<ViewFilter>(CRUDAccess, Allow);

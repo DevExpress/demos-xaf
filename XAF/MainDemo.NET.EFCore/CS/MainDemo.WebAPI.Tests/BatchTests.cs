@@ -16,7 +16,7 @@ namespace MainDemo.WebAPI.Tests;
 [Collection("SharedTestHost")]
 public class BatchTests(SharedTestHostHolder fixture) : IAsyncLifetime, IDisposable {
     private readonly JsonSerializerOptions jsonSerializerOptions = new() { DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingDefault };
-    private HttpClient httpClient = fixture.Host.GetTestClient();
+    private HttpClient httpClient = fixture.CreateClient();
 
     [Fact]
     public async Task BatchModificationTest() {
@@ -128,7 +128,6 @@ public class BatchTests(SharedTestHostHolder fixture) : IAsyncLifetime, IDisposa
                         $"\"MiddleName\":null," +
                         $"\"Birthday\":null," +
                         $"\"Email\":\"BatchTests@example.com\"," +
-                        $"\"Photo\":null," +
                         $"\"WebPageAddress\":null," +
                         $"\"NickName\":null," +
                         $"\"SpouseName\":null," +
@@ -268,7 +267,6 @@ public class BatchTests(SharedTestHostHolder fixture) : IAsyncLifetime, IDisposa
                         $"\"MiddleName\":null," +
                         $"\"Birthday\":null," +
                         $"\"Email\":\"BatchTests@example.com\"," +
-                        $"\"Photo\":null," +
                         $"\"WebPageAddress\":null," +
                         $"\"NickName\":null," +
                         $"\"SpouseName\":null," +
@@ -350,7 +348,7 @@ public class BatchTests(SharedTestHostHolder fixture) : IAsyncLifetime, IDisposa
         httpClient.Dispose();
     }
     private void ClearTestData() {
-        using var scope = fixture.Host.Services.GetRequiredService<IServiceScopeFactory>().CreateScope();
+        using var scope = fixture.Services.GetRequiredService<IServiceScopeFactory>().CreateScope();
         var osFactory = scope.ServiceProvider.GetRequiredService<INonSecuredObjectSpaceFactory>();
         using var os = osFactory.CreateNonSecuredObjectSpace<Employee>();
         var employeesToDelete = os.GetObjectsQuery<Employee>().Where(e => e.Email == "BatchTests@example.com").ToArray();

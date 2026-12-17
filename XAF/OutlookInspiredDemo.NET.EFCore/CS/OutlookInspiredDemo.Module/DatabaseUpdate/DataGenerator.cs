@@ -64,12 +64,12 @@ namespace OutlookInspiredDemo.Module.DatabaseUpdate {
             var stream = assembly.GetManifestResourceStream($"{rootNamespace}.{filePath}");
             return Updater.Bytes(stream);
         }
-#pragma warning disable DX0025
         private byte[] GetPdfFileData(int pdfFileIndex) {
             string pdfFileName = $"{(pdfFileIndex + 1).ToString("000")}.pdf";
+#pragma warning disable DX0025 // A manifest resource name, not a file path
             return GetResourceFileData($"Resources.Catalogs.{pdfFileName}");
-        }
 #pragma warning restore DX0025
+        }
         private Picture GetPicture(long? idInt64) {
             Picture result = null;
             if(idInt64.HasValue) {

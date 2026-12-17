@@ -3,9 +3,10 @@
   <ActionDesign>
     <Actions>
       <Action Id="ClearTasksAction" SelectionDependencyType="RequireSingleObject" ConfirmationMessage="Are you sure you want to clear the Tasks list?" ToolTip="Clear the current Employee's Tasks list" Shortcut="Control+Shift+C" />
-      <Action Id="DemoTask.MarkCompleted" ValidationContexts="MarkCompleted" Caption="Mark Completed" />
+      <Action Id="DemoTask.MarkCompleted" ValidationContexts="MarkCompleted" Caption="Mark Completed" AISemanticDescription="Mark the task as completed" />
+      <Action Id="DemoTask.Postpone" AISemanticDescription="Postpone the task to the next day" />
       <Action Id="SaveAndClose" ValidationContexts="SaveAndClose" />
-      <Action Id="SetTaskAction">
+      <Action Id="SetTaskAction" AISemanticDescription="Set the priority or status of selected tasks">
         <ChoiceActionItems>
           <ChoiceActionItem Id="Status">
             <ChoiceActionItems>
@@ -49,7 +50,7 @@
         <Member Name="NetPay" DisplayFormat="${0:0,0.00}" />
         <Member Name="OvertimePayRate" DisplayFormat="${0:0,0.00}" EditMask="\$#,###,###,##0.00" />
         <Member Name="PayRate" DisplayFormat="${0:0,0.00}" EditMask="\$#,###,###,##0.00" />
-        <Member Name="TaxRate" DisplayFormat="{0:P}" />
+        <Member Name="TaxRate" DisplayFormat="{0:P}" EditMask="0.####" />
         <Member Name="TotalTax" DisplayFormat="${0:0,0.00}" />
       </OwnMembers>
     </Class>
@@ -509,24 +510,24 @@
     <ListView Id="Paycheck_ListView" IsGroupPanelVisible="True" Caption="Payroll" ShowAutoFilterRow="True">
       <Columns>
         <ColumnInfo Id="Employee" SortOrder="Ascending" />
-        <ColumnInfo Id="PayPeriod" OwnerBand="Period" SortOrder="Ascending" GroupIndex="0" />
-        <ColumnInfo Id="PayPeriodStart" OwnerBand="Period" />
-        <ColumnInfo Id="PayPeriodEnd" OwnerBand="Period" />
-        <ColumnInfo Id="PayRate" OwnerBand="Payment" />
-        <ColumnInfo Id="Hours" OwnerBand="Payment" />
-        <ColumnInfo Id="PaymentDate" OwnerBand="Period" />
-        <ColumnInfo Id="OvertimePayRate" OwnerBand="Overtime" />
-        <ColumnInfo Id="OvertimeHours" OwnerBand="Overtime" />
-        <ColumnInfo Id="TaxRate" OwnerBand="Payment" />
-        <ColumnInfo Id="TotalTax" OwnerBand="Total" />
-        <ColumnInfo Id="GrossPay" OwnerBand="Total" />
-        <ColumnInfo Id="NetPay" OwnerBand="Total" />
+        <ColumnInfo Id="PayPeriod" Index="0" OwnerBand="Period" SortOrder="Ascending" GroupIndex="0" />
+        <ColumnInfo Id="PayPeriodStart" Index="1" OwnerBand="Period" />
+        <ColumnInfo Id="PayPeriodEnd" Index="2" OwnerBand="Period" />
+        <ColumnInfo Id="PayRate" Index="0" OwnerBand="Payment" />
+        <ColumnInfo Id="Hours" Index="1" OwnerBand="Payment" />
+        <ColumnInfo Id="PaymentDate" Index="3" OwnerBand="Period" />
+        <ColumnInfo Id="OvertimePayRate" Index="0" OwnerBand="Overtime" />
+        <ColumnInfo Id="OvertimeHours" Index="1" OwnerBand="Overtime" />
+        <ColumnInfo Id="TaxRate" Index="2" OwnerBand="Payment" />
+        <ColumnInfo Id="TotalTax" Index="0" OwnerBand="Total" />
+        <ColumnInfo Id="GrossPay" Index="1" OwnerBand="Total" />
+        <ColumnInfo Id="NetPay" Index="2" OwnerBand="Total" />
       </Columns>
       <BandsLayout Enable="True">
-        <Band Id="Period" Index="2" IsNewNode="True" />
-        <Band Id="Payment" Index="3" IsNewNode="True" />
-        <Band Id="Overtime" Index="4" IsNewNode="True" />
-        <Band Id="Total" Index="10" IsNewNode="True" />
+        <Band Id="Period" Index="1" IsNewNode="True" />
+        <Band Id="Payment" Index="2" IsNewNode="True" />
+        <Band Id="Overtime" Index="3" IsNewNode="True" />
+        <Band Id="Total" Index="4" IsNewNode="True" />
       </BandsLayout>
     </ListView>
     <ListView Id="PermissionPolicyRole_ListView" Caption="Roles" />

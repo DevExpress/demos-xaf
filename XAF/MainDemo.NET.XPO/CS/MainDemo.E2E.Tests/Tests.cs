@@ -18,7 +18,7 @@ public class MainDemoTests : IDisposable {
         FixtureContext.RegisterApplications(
             new BlazorApplicationOptions(BlazorAppName, @$"{Environment.CurrentDirectory}\..\..\..\..\MainDemo.Blazor.Server", browser: "Chrome"),
             new WinApplicationOptions(WinAppName, @$"{Environment.CurrentDirectory}\..\..\..\..\MainDemo.Win\bin\EasyTest\MainDemo.Win.exe"));
-        FixtureContext.RegisterDatabases(new DatabaseOptions(MainDemoDBName, "MainDemo.NET.XPO_v26.1", server: "(localdb)\\mssqllocaldb"));
+        FixtureContext.RegisterDatabases(new DatabaseOptions(MainDemoDBName, "MainDemo.NET.XPO_v26.2", server: "(localdb)\\mssqllocaldb"));
     }
     public void Dispose() {
         try {

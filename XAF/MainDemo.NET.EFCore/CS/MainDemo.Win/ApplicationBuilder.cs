@@ -4,7 +4,7 @@ using System.Net;
 using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
-using Azure.AI.OpenAI;
+using OpenAI;
 using Demos.Data;
 using DevExpress.AIIntegration;
 using DevExpress.Data.Utils;
@@ -40,8 +40,22 @@ public class ApplicationBuilder : IDesignTimeApplicationFactory {
         // builder.UseServiceProviderFactory(new AutofacServiceProviderFactory());
         #region AI Chat Client
         AIExtensionsContainerDesktop.Default.UnregisterChatClient();
+
+        Func<IServiceProvider, IChatClient> chatClientFactory = serviceProvider => {
+#pragma warning disable OPENAI001 // Responses API is experimental
+            IChatClient baseClient = new OpenAIClient(GetAzureOpenAIKey(), new OpenAIClientOptions() { Endpoint = GetAzureOpenAIEndpoint() })
+                .GetResponsesClient().AsIChatClient("demo-mini");
+#pragma warning restore OPENAI001
+            return baseClient.AsBuilder()
+#pragma warning disable MEAI001 // SummarizingChatReducer is experimental
+                .UseChatReducer(new SummarizingChatReducer(baseClient, targetCount: 10, threshold: 5))
+#pragma warning restore MEAI001
+                .UseDXTools().UseFunctionInvocation().Build(serviceProvider);
+        };
         AIExtensionsContainerDesktop.Default.RegisterChatClient(
-            _ => new AzureOpenAIClient(AzureOpenAIEndpoint, AzureOpenAIKey).GetChatClient("gpt-4.1").AsIChatClient());
+            chatClientFactory);
+        builder.Services.AddScoped<IChatClient>(chatClientFactory);
+        builder.Services.AddDevExpressAI();
         #endregion
         builder.Services.AddDistributedMemoryCache();
         builder.UseApplication<MainDemoWinApplication>();
@@ -66,7 +80,7 @@ public class ApplicationBuilder : IDesignTimeApplicationFactory {
                 options.AllowValidationDetailsAccess = false;
             })
             .AddViewVariants()
-            .AddAI()
+            .AddAI(options => options.AddAIChat())
             .AddMainDemoModule()
             .Add<MainDemoWinModule>();
         builder.ObjectSpaceProviders
@@ -179,22 +193,17 @@ public class ApplicationBuilder : IDesignTimeApplicationFactory {
         return BuildApplication();
     }
 
-    static Uri AzureOpenAIEndpoint {
-        get {
-            string azureOpenAIEndpoint = ConfigurationManager.AppSettings["AIIntegration_EndpointUrl"];
-            if(string.IsNullOrEmpty(azureOpenAIEndpoint)) {
-                azureOpenAIEndpoint = SafeEnvironment.GetEnvironmentVariable("AZURE_OPENAI_ENDPOINT", EnvironmentVariableTarget.User);
-            }
-            return new Uri(azureOpenAIEndpoint);
-        }
+    static Uri GetAzureOpenAIEndpoint() {
+        string azureOpenAIEndpoint = ConfigurationManager.AppSettings["AIIntegration_EndpointUrl"];
+        if(string.IsNullOrEmpty(azureOpenAIEndpoint))
+            azureOpenAIEndpoint = SafeEnvironment.GetEnvironmentVariable("AZURE_OPENAI_ENDPOINT", EnvironmentVariableTarget.User);
+        return new Uri($"{azureOpenAIEndpoint.TrimEnd('/')}/openai/v1");
     }
-    static System.ClientModel.ApiKeyCredential AzureOpenAIKey {
-        get {
-            string azureOpenAIKey = ConfigurationManager.AppSettings["AIIntegration_Key"];
-            if(string.IsNullOrEmpty(azureOpenAIKey)) {
-                azureOpenAIKey = SafeEnvironment.GetEnvironmentVariable("AZURE_OPENAI_API_KEY", EnvironmentVariableTarget.User);
-            }
-            return new System.ClientModel.ApiKeyCredential(azureOpenAIKey);
+    static System.ClientModel.ApiKeyCredential GetAzureOpenAIKey() {
+        string azureOpenAIKey = ConfigurationManager.AppSettings["AIIntegration_Key"];
+        if(string.IsNullOrEmpty(azureOpenAIKey)) {
+            azureOpenAIKey = SafeEnvironment.GetEnvironmentVariable("AZURE_OPENAI_API_KEY", EnvironmentVariableTarget.User);
         }
+        return new System.ClientModel.ApiKeyCredential(azureOpenAIKey);
     }
 }

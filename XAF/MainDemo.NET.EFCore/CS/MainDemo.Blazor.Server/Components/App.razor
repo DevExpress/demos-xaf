@@ -1,10 +1,7 @@
-﻿@page "/"
-@namespace MainDemo.Blazor.Server
-@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
-@using DevExpress.ExpressApp.Blazor.Components
+@inject DevExpress.ExpressApp.Blazor.Services.IXafLayoutDirectionService LayoutDirection
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="@System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName" dir="@LayoutDirection.Direction">
 
 <head>
     <meta charset="utf-8" />
@@ -17,45 +14,52 @@
     <meta property="og:description" content="This demo allows you to store contacts, tasks, events, reports and other related data. It includes reusable XAF modules such Reports, Office, Scheduler, View Variants, AuditTrail, FileAttachments." />
     <meta property="og:image" content="https://www.devexpress.com/support/demos/i/demo-thumbs/xaf-main-demo.png" />
     <meta property="og:url" content="https://demos.devexpress.com/XAF/BlazorMainDemo" />
-    <title>XAF Blazor Demo</title>
-    <base href="~/" />
+    <HeadOutlet />
+    <PageTitle>XAF Blazor Demo</PageTitle>
+    <BasePath />
+    <ImportMap />
     <!-- Google Tag Manager -->
     <script>
         (function(w, d, s, l, i) {
             w[l] = w[l] || []; w[l].push({
                 'gtm.start':
                     new Date().getTime(), event: 'gtm.js'
-            }); var f = d.getElementsByTagName(s)[0],
-                j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+            });
+            const f = d.getElementsByTagName(s)[0],
+                j = d.createElement(s), dl = l !== 'dataLayer' ? '&l=' + l : '';
+            j.async = true; j.src =
                     'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
         })(window, document, 'script', 'dataLayer', 'GTM-TP4P4KW');
     </script>
     <!-- End Google Tag Manager -->
-    <component type="typeof(BootstrapThemeLink)" render-mode="Static" />
+    <BootstrapThemeLink />
+    <link href="@Assets["_content/DevExpress.ExpressApp.Blazor/styles.css"]" rel="stylesheet" />
+    <link href="@Assets["css/site.css"]" rel="stylesheet" />
+    <link href="@Assets["MainDemo.Blazor.Server.styles.css"]" rel="stylesheet" />
+    @DxResourceManager.RegisterScripts(c => { c.Register(CommonResources.JQueryJS); })
 </head>
 <body>
     <!-- Google Tag Manager (noscript) -->
     <noscript>
-        <iframe src='https://www.googletagmanager.com/ns.html?id=GTM-TP4P4KW'
-                height='0' width='0' style='display:none;visibility:hidden'></iframe>
+        <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TP4P4KW"
+                height="0" width="0" style="display:none;visibility:hidden"></iframe>
     </noscript>
     <!-- End Google Tag Manager (noscript) -->
-    <component type="typeof(SplashScreen)" render-mode="Static" param-Caption='"XAF Blazor Demo"' param-ImagePath='"images/SplashScreen.svg"' />
-
-    <link href="_content/DevExpress.ExpressApp.Blazor/styles.css" asp-append-version="true" rel="stylesheet" />
-    <link href="css/site.css" rel="stylesheet" />
-
+    <SplashScreen Caption="XAF Blazor Demo" ImagePath="images/SplashScreen.svg" />
     <app class="d-none">
-        <component type="typeof(App)" render-mode="Server" />
+        <Routes @rendermode="InteractiveServerWithoutPrerendering" />
     </app>
-
-    <component type="typeof(AlertsHandler)" render-mode="Server" />
-
+    <AlertsHandler @rendermode="InteractiveServerWithoutPrerendering" />
     <div id="blazor-error-ui" data-nosnippet>
-        <component type="typeof(BlazorError)" render-mode="Static" />
+        <BlazorError />
     </div>
-
-    <script src="_framework/blazor.server.js"></script>
-    <script src="js/scripts.js"></script>
+    <XafReconnectModal />
+    <script src="@Assets["_framework/blazor.web.js"]"></script>
+    <script src="@Assets["js/scripts.js"]"></script>
 </body>
 </html>
+
+@code {
+    public static IComponentRenderMode InteractiveServerWithoutPrerendering { get; } =
+        new InteractiveServerRenderMode(prerender: false);
+}

@@ -160,7 +160,7 @@ public class CRUDTests : BaseWebApiTest {
         var actualGrossPay =  paycheck.GrossPay;
         Assert.Equal(expectedGrossPay, actualGrossPay);
 
-        var expectedTotalTax = Convert.ToDecimal(Convert.ToDouble(paycheck.GrossPay) * paycheck.TaxRate);
+        var expectedTotalTax = Math.Round(paycheck.GrossPay * paycheck.TaxRate, 2);
         var actualTotalTax = paycheck.TotalTax;
         Assert.Equal(expectedTotalTax, actualTotalTax);
 
@@ -194,7 +194,7 @@ public class CRUDTests : BaseWebApiTest {
         return base.DisposeAsync();
     }
     private void ClearTestData() {
-        using var scope = fixture.Host.Services.GetRequiredService<IServiceScopeFactory>().CreateScope();
+        using var scope = fixture.Services.GetRequiredService<IServiceScopeFactory>().CreateScope();
         var osFactory = scope.ServiceProvider.GetRequiredService<INonSecuredObjectSpaceFactory>();
         using var os = osFactory.CreateNonSecuredObjectSpace<Employee>();
  

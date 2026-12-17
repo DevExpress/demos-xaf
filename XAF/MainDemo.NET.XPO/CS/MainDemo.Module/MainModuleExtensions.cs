@@ -1,6 +1,7 @@
 ﻿using DevExpress.ExpressApp;
 using DevExpress.ExpressApp.ApplicationBuilder;
 using DevExpress.ExpressApp.Security;
+using DevExpress.Persistent.BaseImpl;
 using DevExpress.Persistent.BaseImpl.PermissionPolicy;
 using MainDemo.Module.BusinessObjects;
 using MainDemo.NonPersistent;
@@ -40,6 +41,9 @@ public static class MainDemoModuleExtensions {
                 // and used until the current user logs out. 
                 // See the following article for more details: https://docs.devexpress.com/eXpressAppFramework/DevExpress.ExpressApp.Security.SecurityStrategy.PermissionsReloadMode.
                 ((SecurityStrategy)securityStrategy).PermissionsReloadMode = PermissionsReloadMode.CacheOnFirstAccess;
+
+                // Enables reading shared model differences from the database with Middle Tier security.
+                ((SecurityStrategy)securityStrategy).AnonymousAllowedTypes.AddSharedModelDifferences<ModelDifference>();
             };
         });
         return services;

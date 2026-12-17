@@ -1,5 +1,6 @@
 ﻿using System.Data;
 using System.Drawing;
+using DevExpress.Data.Utils;
 using DevExpress.ExpressApp;
 using DevExpress.ExpressApp.Dashboards;
 using DevExpress.ExpressApp.Security;
@@ -73,7 +74,9 @@ public class Updater : ModuleUpdater {
                 try {
                     Stream stream = FindEmployeeResume(employee);
                     if(stream != null) {
+#pragma warning disable DX0025 // A file name for FileData; the content is an embedded resource
                         file.LoadFromStream(string.Format("{0}.pdf", employee.FullName), stream);
+#pragma warning restore DX0025
                     }
                 }
                 catch(Exception e) {
@@ -172,7 +175,7 @@ public class Updater : ModuleUpdater {
         IList<Employee> employees = ObjectSpace.GetObjects<Employee>();
         IList<DemoTask> taskList = GenerateTask(employees);
         if(taskList.Count > 0) {
-            Random rndGenerator = new Random();
+            NonCryptographicRandom rndGenerator = NonCryptographicRandom.System;
             foreach(Employee employee in employees) {
                 if(taskList.Count == 1) {
                     employee.Tasks.Add(taskList[0]);
@@ -224,10 +227,12 @@ public class Updater : ModuleUpdater {
             userRole.AddTypePermission<PermissionPolicyNavigationPermissionObject>("Write;Delete;Create", SecurityPermissionState.Deny);
             userRole.AddTypePermission<PermissionPolicyActionPermissionObject>("Write;Delete;Create", SecurityPermissionState.Deny);
 
-            userRole.AddTypePermissionsRecursively<ModelDifference>(SecurityOperations.ReadWriteAccess, SecurityPermissionState.Allow);
-            userRole.AddTypePermissionsRecursively<ModelDifferenceAspect>(SecurityOperations.ReadWriteAccess, SecurityPermissionState.Allow);
-            userRole.AddTypePermissionsRecursively<ModelDifference>(SecurityOperations.Create, SecurityPermissionState.Allow);
-            userRole.AddTypePermissionsRecursively<ModelDifferenceAspect>(SecurityOperations.Create, SecurityPermissionState.Allow);
+            userRole.AddTypePermissionsRecursively<ModelDifference>(SecurityOperations.FullObjectAccess, SecurityPermissionState.Deny);
+            userRole.AddTypePermissionsRecursively<ModelDifferenceAspect>(SecurityOperations.FullObjectAccess, SecurityPermissionState.Deny);
+            userRole.AddObjectPermissionFromLambda<ModelDifference>(SecurityOperations.ReadWriteAccess, d => d.IsCurrentUserDiff, SecurityPermissionState.Allow);
+            userRole.AddObjectPermissionFromLambda<ModelDifferenceAspect>(SecurityOperations.ReadWriteAccess, a => a.IsCurrentUserDiff, SecurityPermissionState.Allow);
+            userRole.AddObjectPermissionFromLambda<ModelDifference>(SecurityOperations.Read, d => d.IsSharedDiff, SecurityPermissionState.Allow);
+            userRole.AddObjectPermissionFromLambda<ModelDifferenceAspect>(SecurityOperations.Read, a => a.IsSharedDiff, SecurityPermissionState.Allow);
         }
 
         UserManager userManager = ObjectSpace.ServiceProvider.GetRequiredService<UserManager>();
@@ -239,7 +244,7 @@ public class Updater : ModuleUpdater {
                 // Set default photo for users
                 var employee = FindEmployee("Andrea", "Deville");
                 user.Photo = ObjectSpace.CreateObject<MediaDataObject>();
-                user.Photo.MediaData = employee?.Photo;
+                user.Photo.MediaData = employee?.Photo?.MediaData;
 
                 // Add the Administrators role to the user
                 user.Roles.Add(adminRole);
@@ -253,7 +258,7 @@ public class Updater : ModuleUpdater {
                 // Set default photo for users
                 var employee = FindEmployee("John", "Nilsen");
                 user.Photo = ObjectSpace.CreateObject<MediaDataObject>();
-                user.Photo.MediaData = employee?.Photo;
+                user.Photo.MediaData = employee?.Photo?.MediaData;
 
                 // Add the Users role to the user
                 user.Roles.Add(userRole);
@@ -284,7 +289,7 @@ public class Updater : ModuleUpdater {
                 }
                 result.Add(department);
                 string departmentHeadId = Convert.ToString(departmentData["DepartmentHead"]);
-                DataRow employee = employeesTable.Select($"Id = '{departmentHeadId}'").FirstOrDefault();
+                DataRow employee = employeesTable.AsEnumerable().FirstOrDefault(row => string.Equals(Convert.ToString(row["Id"]), departmentHeadId, StringComparison.OrdinalIgnoreCase));
                 if(employee != null) {
                     department.DepartmentHead = GetEmployee(employee);
                 }
@@ -309,7 +314,8 @@ public class Updater : ModuleUpdater {
             employee.FirstName = Convert.ToString(employeeRow["FirstName"]);
             employee.LastName = Convert.ToString(employeeRow["LastName"]);
             employee.Birthday = Convert.ToDateTime(employeeRow["BirthDate"]);
-            employee.Photo = Convert.FromBase64String(Convert.ToString(employeeRow["ImageData"]));
+            employee.Photo = ObjectSpace.CreateObject<MediaDataObject>();
+            employee.Photo.MediaData = Convert.FromBase64String(Convert.ToString(employeeRow["ImageData"]));
             string titleOfCourtesyText = Convert.ToString(employeeRow["Title"]).ToLower();
             if(!string.IsNullOrEmpty(titleOfCourtesyText)) {
                 titleOfCourtesyText = titleOfCourtesyText.Replace(".", "");
@@ -355,7 +361,7 @@ public class Updater : ModuleUpdater {
         return employee;
     }
     private List<DemoTask> GenerateTask(IList<Employee> employees) {
-        Random rndGenerator = new Random();
+        NonCryptographicRandom rndGenerator = NonCryptographicRandom.System;
         List<DemoTask> taskList = new List<DemoTask>();
         DataTable tasksTable = GetTasksDataTable();
         foreach(DataRow taskRow in tasksTable.Rows) {
@@ -453,7 +459,9 @@ public class Updater : ModuleUpdater {
             string shortName = "EmployeesWithPhoto.xml";
             Stream stream = GetResourceByName(shortName);
             DataSet ds = new DataSet();
+#pragma warning disable CA2351, CA5366 // The XML is an embedded resource of the demo assembly
             ds.ReadXml(stream);
+#pragma warning restore CA2351, CA5366
             employeesDataTable = ds.Tables["Employee"];
         }
         return employeesDataTable;
@@ -462,14 +470,18 @@ public class Updater : ModuleUpdater {
         string shortName = "Tasks.xml";
         Stream stream = GetResourceByName(shortName);
         DataSet ds = new DataSet();
+#pragma warning disable CA2351, CA5366 // The XML is an embedded resource of the demo assembly
         ds.ReadXml(stream);
+#pragma warning restore CA2351, CA5366
         return ds.Tables["Task"];
     }
     private DataTable GetDepartmentsDataTable() {
         string shortName = "Departments.xml";
         Stream stream = GetResourceByName(shortName);
         DataSet ds = new DataSet();
+#pragma warning disable CA2351, CA5366 // The XML is an embedded resource of the demo assembly
         ds.ReadXml(stream);
+#pragma warning restore CA2351, CA5366
         return ds.Tables["Department"];
     }
     private void CreateDashboardData() {
@@ -496,12 +508,12 @@ public class Updater : ModuleUpdater {
 class PayrollSampleDataGenerator {
     public static void GenerateEmployeePaychecks(DevExpress.ExpressApp.IObjectSpace objectSpace, Employee employee) {
         int year = DateTime.Now.Year - 1;
-        var taxRates = new double[] { 0.20, 0.22, 0.30 };
+        var taxRates = new decimal[] { 0.20m, 0.22m, 0.30m };
         var hoursBaseline = new int[] { 35, 30 };
 #if !EASYTEST
-        var rand = new Random();
+        var rand = NonCryptographicRandom.System;
 #else
-        var rand = new Random(123);
+        var rand = new NonCryptographicRandom(123);
 #endif
         var payRate = rand.Next(10, 12) + rand.Next(0, 3) + rand.Next(5, 9);
         var overtimePayRate = rand.Next(15, 25) + rand.Next(5, 5);
@@ -515,7 +527,7 @@ class PayrollSampleDataGenerator {
         }
     }
 
-    private static void GeneratePaycheck(IObjectSpace objectSpace, Employee employee, Random rand, int payRate, int overtimePayRate, double taxRated, int hours, int period, DateTime start, DateTime end) {
+    private static void GeneratePaycheck(IObjectSpace objectSpace, Employee employee, NonCryptographicRandom rand, int payRate, int overtimePayRate, decimal taxRated, int hours, int period, DateTime start, DateTime end) {
         var paycheck = objectSpace.CreateObject<Paycheck>();
         if(rand.Next(0, 5) == 0) {
             hours -= rand.Next(0, 2) + rand.Next(0, 2) + rand.Next(0, 2);

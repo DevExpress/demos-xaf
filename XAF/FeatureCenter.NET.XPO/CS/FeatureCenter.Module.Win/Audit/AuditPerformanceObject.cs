@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using DevExpress.Data.Utils;
 using DevExpress.Xpo;
 using DevExpress.Persistent.Base;
 using System.Drawing;
@@ -10,7 +11,7 @@ using DevExpress.ExpressApp.Demos;
 
 namespace FeatureCenter.Module.Win.Audit {
     public abstract class AuditPerformanceObject : BaseAuditedObject, IObjectPropertiesInitializer {
-        private static Random randomGenerator = new Random();
+        private static NonCryptographicRandom randomGenerator = NonCryptographicRandom.System;
         private int index;
         private int integerProperty;
         private decimal decimalProperty;

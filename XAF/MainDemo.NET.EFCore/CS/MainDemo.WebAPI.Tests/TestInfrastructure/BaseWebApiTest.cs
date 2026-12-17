@@ -1,6 +1,4 @@
-﻿using Microsoft.AspNetCore.TestHost;
-using Microsoft.Extensions.Hosting;
-using Microsoft.OData.UriParser;
+﻿using Microsoft.OData.UriParser;
 using Xunit;
 
 namespace MainDemo.WebAPI.TestInfrastructure {
@@ -30,15 +28,12 @@ namespace MainDemo.WebAPI.TestInfrastructure {
             private set => httpClient = value;
         }
 
-        protected Task<HttpClient> CreateHttpClientAsync(IHost host) =>
-            Task.FromResult(host.GetTestClient());
-
         protected Task<WebApiClient> CreateWebApiClientAsync(HttpClient httpClient) =>
             Task.FromResult(new WebApiClient(httpClient, true, null));
 
 
         public virtual async ValueTask InitializeAsync() {
-            HttpClient = await CreateHttpClientAsync(fixture.Host);
+            HttpClient = fixture.CreateClient();
             WebApiClient = await CreateWebApiClientAsync(HttpClient);
         }
 

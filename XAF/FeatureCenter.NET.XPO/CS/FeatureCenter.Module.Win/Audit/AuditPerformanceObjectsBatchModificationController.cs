@@ -10,7 +10,6 @@ namespace FeatureCenter.Module.Win.Audit {
     public class AuditPerformanceObjectsBatchModificationController : LongOperationController {
         CreateDemoObjectsPoolController creationController;
         protected override void DoWorkCore(LongOperation longOperation) {
-            Random random = new Random();
 			IObjectSpace updatingObjectSpace = Application.CreateObjectSpace(typeof(FullyAuditedBatchCreationObject));
             IList<FullyAuditedBatchCreationObject> collection = updatingObjectSpace.GetObjects<FullyAuditedBatchCreationObject>();
             int index = 0;

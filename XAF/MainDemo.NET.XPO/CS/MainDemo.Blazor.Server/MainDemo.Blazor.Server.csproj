@@ -1,7 +1,7 @@
-<?xml version="1.0" encoding="utf-8"?><Project Sdk="Microsoft.NET.Sdk.Web">
+﻿<?xml version="1.0" encoding="utf-8"?><Project Sdk="Microsoft.NET.Sdk.Web">
   <PropertyGroup>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <CheckEolTargetFramework>false</CheckEolTargetFramework>
     <EnableDefaultItems>false</EnableDefaultItems>
     <Configurations>Debug;Release;EasyTest</Configurations>
@@ -38,7 +38,6 @@
     <Compile Include="MainDemoBlazorApplication.cs" />
     <Compile Include="BlazorModule.cs" />
     <Compile Include="Program.cs" />
-    <Compile Include="Startup.cs" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="API\!!!Feedback\Readme.txt" />
@@ -48,15 +47,20 @@
     <Content Include="API\Reports\Readme.txt" />
     <Content Include="API\Security\Readme.txt" />
     <Content Include="Charts\*.razor" />
+    <Content Include="Components\App.razor" />
+    <Content Include="Components\Pages\NotFound.razor" />
+    <Content Include="Components\Routes.razor" />
     <Content Include="Model_de.xafml">
       <DependentUpon>Model.xafml</DependentUpon>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Content Include="Pages\_Host.cshtml" />
+    <Content Include="Model_ar.xafml">
+      <DependentUpon>Model.xafml</DependentUpon>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
     <Content Include="Properties\launchSettings.json" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="wwwroot\**\*.*" CopyToPublishDirectory="PreserveNewest" />
     <Content Include="_Imports.razor" />
-    <Content Include="App.razor" />
     <Content Include="appsettings.Development.json" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="appsettings.json" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="Model.xafml" CopyToOutputDirectory="PreserveNewest" />
@@ -70,57 +74,55 @@
     <PackageReference Include="System.Drawing.Common" />
     <PackageReference Include="System.Reactive" />
     <PackageReference Include="System.Configuration.ConfigurationManager" />
-    <PackageReference Include="System.Security.Cryptography.Pkcs" Condition="!$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net11.0'))" />
     <PackageReference Include="System.Security.Permissions" />
     <PackageReference Include="Microsoft.Identity.Client" />
     <PackageReference Include="Microsoft.Identity.Web.UI" />
-    <PackageReference Include="Microsoft.NETCore.Platforms" Condition="!$([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net11.0'))" />
     <PackageReference Include="Microsoft.Extensions.AI" />
     <PackageReference Include="Microsoft.Agents.AI" />
     <PackageReference Include="Microsoft.Agents.AI.Workflows" />
     <PackageReference Include="Microsoft.Extensions.AI.OpenAI" />
-    <PackageReference Include="Azure.AI.OpenAI" />
+    <PackageReference Include="OpenAI" />
   </ItemGroup>
   
   <ItemGroup>
-    <PackageReference Include="DevExpress.AIIntegration.AspNetCore.Reporting" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.AIIntegration.Blazor.Chat.WebView" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.ExpressApp.FileAttachment.Blazor.de" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.ExpressApp.Notifications.Blazor.de" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.AIIntegration.Blazor.Reporting.Viewer" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.ExpressApp.CodeAnalysis" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.ExpressApp.Dashboards.Blazor" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.ExpressApp.Dashboards.Blazor.de" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.ExpressApp.AuditTrail.Xpo.de" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.ExpressApp.Security.Xpo.de" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.ExpressApp.AI.Blazor.de" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.ExpressApp.AuditTrail.Xpo" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.ExpressApp.TreeListEditors" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.ExpressApp.Validation.Blazor.de" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.ExpressApp.Office.Blazor.de" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.ExpressApp.AI.Blazor" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.ExpressApp.CloneObject" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.ExpressApp.ConditionalAppearance" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.ExpressApp.FileAttachment.Blazor" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.ExpressApp.ConditionalAppearance.de" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.ExpressApp.Notifications.Blazor" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.ExpressApp.CloneObject.de" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.ExpressApp.Office.Blazor" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.ExpressApp.ReportsV2.Blazor" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.ExpressApp.TreeListEditors.de" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.ExpressApp.Scheduler.Blazor" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Drawing.Skia.de" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.ExpressApp.Security.Xpo" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.ExpressApp.ViewVariantsModule.de" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.ExpressApp.Validation.Blazor" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.AIIntegration.Blazor.Reporting.Viewer.de" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.ExpressApp.ViewVariantsModule" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.AIIntegration.Blazor.Chat.WebView.de" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.ExpressApp.WebApi.Xpo" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.ExpressApp.ReportsV2.Blazor.de" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.ExpressApp.WebApi.Xpo.de" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.ExpressApp.Scheduler.Blazor.de" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.Drawing.Skia" VersionOverride="26.1.7" />
+    <PackageReference Include="DevExpress.AIIntegration.AspNetCore.Reporting" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.AIIntegration.Blazor.Chat.WebView" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.ExpressApp.FileAttachment.Blazor.de" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.ExpressApp.Notifications.Blazor.de" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.AIIntegration.Blazor.Reporting.Viewer" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.ExpressApp.CodeAnalysis" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.ExpressApp.Dashboards.Blazor" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.ExpressApp.Dashboards.Blazor.de" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.ExpressApp.AuditTrail.Xpo.de" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.ExpressApp.Security.Xpo.de" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.ExpressApp.AI.Blazor.de" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.ExpressApp.AuditTrail.Xpo" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.ExpressApp.TreeListEditors" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.ExpressApp.Validation.Blazor.de" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.ExpressApp.Office.Blazor.de" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.ExpressApp.AI.Blazor" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.ExpressApp.CloneObject" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.ExpressApp.ConditionalAppearance" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.ExpressApp.FileAttachment.Blazor" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.ExpressApp.ConditionalAppearance.de" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.ExpressApp.Notifications.Blazor" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.ExpressApp.CloneObject.de" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.ExpressApp.Office.Blazor" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.ExpressApp.ReportsV2.Blazor" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.ExpressApp.TreeListEditors.de" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.ExpressApp.Scheduler.Blazor" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Drawing.Skia.de" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.ExpressApp.Security.Xpo" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.ExpressApp.ViewVariantsModule.de" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.ExpressApp.Validation.Blazor" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.AIIntegration.Blazor.Reporting.Viewer.de" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.ExpressApp.ViewVariantsModule" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.AIIntegration.Blazor.Chat.WebView.de" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.ExpressApp.WebApi.Xpo" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.ExpressApp.ReportsV2.Blazor.de" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.ExpressApp.WebApi.Xpo.de" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.ExpressApp.Scheduler.Blazor.de" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.Drawing.Skia" VersionOverride="26.2.3" />
     
     
     
@@ -141,6 +143,7 @@
     
   </ItemGroup>
   <ItemGroup>
+    
     
     
     

@@ -11,7 +11,7 @@ using Task = System.Threading.Tasks.Task;
 namespace MainDemo.WebAPI.Tests.HelpTopicTestExamples {
     [Collection("SharedTestHost")]
     public sealed class CRUD_DeepUpdate_Tests(SharedTestHostHolder fixture) : IAsyncLifetime, IDisposable {
-        private HttpClient httpClient = fixture.Host.GetTestClient();
+        private HttpClient httpClient = fixture.CreateClient();
 
         [Fact]
         public async Task DeepCreateObjectAsync() {
@@ -59,7 +59,6 @@ namespace MainDemo.WebAPI.Tests.HelpTopicTestExamples {
             string expectedResponse =
                 $"{{\"@context\":\"http://localhost/api/odata/$metadata#Employee(Tasks())/$entity\"," +
                     $"\"Oid\":\"{objectKeys[0]}\"," +
-                    $"\"Photo\":null," +
                     $"\"FullName\":\"Mary Gordon\"," +
                     $"\"Birthday\":\"0001-01-01T00:00:00Z\"," +
                     $"\"FirstName\":\"Mary\"," +
@@ -163,7 +162,6 @@ namespace MainDemo.WebAPI.Tests.HelpTopicTestExamples {
             string expectedResponse =
                 $"{{\"@context\":\"http://localhost/api/odata/$metadata#Employee(Department(Positions()))/$entity\"," +
                     $"\"Oid\":\"{objectKeys[0]}\"," +
-                    $"\"Photo\":null," +
                     $"\"FullName\":\"John Jones\"," +
                     $"\"Birthday\":\"0001-01-01T00:00:00Z\"," +
                     $"\"FirstName\":\"John\"," +
@@ -238,7 +236,6 @@ namespace MainDemo.WebAPI.Tests.HelpTopicTestExamples {
             string expectedResponse =
                 $"{{\"@context\":\"http://localhost/api/odata/$metadata#Employee(Department())/$entity\"," +
                     $"\"Oid\":\"{objectKeys[0]}\"," +
-                    $"\"Photo\":null," +
                     $"\"FullName\":\"John Jones\"," +
                     $"\"Birthday\":\"0001-01-01T00:00:00Z\"," +
                     $"\"FirstName\":\"John\"," +
@@ -313,7 +310,6 @@ namespace MainDemo.WebAPI.Tests.HelpTopicTestExamples {
             string expectedResponse =
                 $"{{\"@context\":\"http://localhost/api/odata/$metadata#Employee(Department(Positions()))/$entity\"," +
                     $"\"Oid\":\"{objectKeys_new[0]}\"," +
-                    $"\"Photo\":null," +
                     $"\"FullName\":\"John Jones\"," +
                     $"\"Birthday\":\"0001-01-01T00:00:00Z\"," +
                     $"\"FirstName\":\"John\"," +
@@ -566,7 +562,7 @@ namespace MainDemo.WebAPI.Tests.HelpTopicTestExamples {
             httpClient.Dispose();
         }
         private void ClearTestData() {
-            using var scope = fixture.Host.Services.GetRequiredService<IServiceScopeFactory>().CreateScope();
+            using var scope = fixture.Services.GetRequiredService<IServiceScopeFactory>().CreateScope();
             var osFactory = scope.ServiceProvider.GetRequiredService<INonSecuredObjectSpaceFactory>();
             using var os = osFactory.CreateNonSecuredObjectSpace<Employee>();
             var employeesToDelete = os.GetObjectsQuery<Employee>().Where(e => e.Email == "CRUDTests@example.com").ToArray();

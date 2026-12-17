@@ -306,10 +306,10 @@
     </DetailView>
     <ListView Id="Paycheck_ListView" Caption="Lohnbuchhaltung" >
       <BandsLayout Enable="True">
-        <Band Id="Period" Caption="Zeitraum"  Index="2" IsNewNode="True"/>
-        <Band Id="Payment" Caption="Zahlung"  Index="3" IsNewNode="True"  />
-        <Band Id="Overtime" Caption="Überstunden" Index="4" IsNewNode="True"  />
-        <Band Id="Total" Caption="Gesamt"  Index="10" IsNewNode="True" />
+        <Band Id="Period" Caption="Zeitraum"  Index="1" IsNewNode="True"/>
+        <Band Id="Payment" Caption="Zahlung"  Index="2" IsNewNode="True"  />
+        <Band Id="Overtime" Caption="Überstunden" Index="3" IsNewNode="True"  />
+        <Band Id="Total" Caption="Gesamt"  Index="4" IsNewNode="True" />
       </BandsLayout>
     </ListView>
     <ListView Id="Paycheck_LookupListView" Caption="Lohnbuchhaltung" />

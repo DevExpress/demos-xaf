@@ -1,10 +1,12 @@
 ﻿using System;
 using System.Configuration;
 using System.Windows.Forms;
+using DevExpress.IconLibrary;
 using DevExpress.ExpressApp;
 using DevExpress.ExpressApp.Security;
 using DevExpress.ExpressApp.Win.SystemModule;
 using DevExpress.Persistent.Base;
+using DevExpress.Utils.Design;
 using DevExpress.XtraBars.Ribbon;
 using DevExpress.XtraEditors;
 using FeatureCenter.Module.Win;

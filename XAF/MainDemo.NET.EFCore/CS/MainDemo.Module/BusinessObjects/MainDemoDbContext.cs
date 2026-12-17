@@ -27,6 +27,7 @@ public class MainDemoDbContext : DbContext {
 
         modelBuilder.Entity<Paycheck>().Property(p => p.PayRate).HasPrecision(19, 4);
         modelBuilder.Entity<Paycheck>().Property(p => p.OvertimePayRate).HasPrecision(19, 4);
+        modelBuilder.Entity<Paycheck>().Property(p => p.TaxRate).HasPrecision(19, 4);
 
         modelBuilder.Entity<MediaDataObject>().HasOne(md => md.MediaResource).WithOne().HasForeignKey<MediaResourceObject>(p => p.ID);
 

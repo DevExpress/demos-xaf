@@ -53,7 +53,9 @@ namespace FeatureCenter.Module.ListEditors {
                         index = captions.Length - 1;
                     valuesStr += string.Format("{0}: {1}%", captions[index++], value);
                 }
+#pragma warning disable DX0025 // Tooltip HTML, not a file path
                 return string.Format("<b>{0}</b><br>{1}", Title, valuesStr);
+#pragma warning restore DX0025
             }
         }
         public double Latitude { get; set; }

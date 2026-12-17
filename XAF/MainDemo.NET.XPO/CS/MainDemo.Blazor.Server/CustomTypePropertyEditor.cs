@@ -20,6 +20,8 @@ public class CustomTypePropertyEditor : TypePropertyEditor {
           ///*   File Data */ typeof(DevExpress.Persistent.BaseImpl.FileData),
           ///*   Location */ typeof(MainDemo.Module.BusinessObjects.Location),
             /* U Member Operation Permissions */ typeof(DevExpress.Persistent.BaseImpl.PermissionPolicy.PermissionPolicyMemberPermissionsObject),
+            /* U Model Difference */ typeof(DevExpress.Persistent.BaseImpl.ModelDifference),
+            /* U Model Difference Aspect */ typeof(DevExpress.Persistent.BaseImpl.ModelDifferenceAspect),
           ///*   Navigation Item Permissions */ typeof(DevExpress.Persistent.BaseImpl.PermissionPolicy.PermissionPolicyNavigationPermissionObject),
           ///*   Note */ typeof(DevExpress.Persistent.BaseImpl.Note),
             /* U Object Operation Permissions */ typeof(DevExpress.Persistent.BaseImpl.PermissionPolicy.PermissionPolicyObjectPermissionsObject),

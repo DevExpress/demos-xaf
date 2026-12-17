@@ -1,6 +1,6 @@
-<?xml version="1.0" encoding="utf-8"?><Project Sdk="Microsoft.NET.Sdk">
+﻿<?xml version="1.0" encoding="utf-8"?><Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <CheckEolTargetFramework>false</CheckEolTargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>disable</Nullable>
@@ -48,19 +48,19 @@
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.Identity.Client" />
-	<PackageReference Include="Microsoft.NETCore.Platforms" />
 	<PackageReference Include="System.Runtime.Caching" />
 	<PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
-	<PackageReference Include="System.Drawing.Common" />
 	<PackageReference Include="System.Net.Http.WinHttpHandler" />
 	<PackageReference Include="Microsoft.Extensions.AI" />
+	<PackageReference Include="Microsoft.Extensions.AI.Abstractions" />
+	<PackageReference Include="Microsoft.Extensions.AI.OpenAI" />
   </ItemGroup>
   
   <ItemGroup>
-    <PackageReference Include="DevExpress.ExpressApp.CodeAnalysis" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.ExpressApp.Api.EFCore.All" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.AspNetCore.Reporting" VersionOverride="26.1.7" />
-    <PackageReference Include="DevExpress.ExpressApp.Core.All" VersionOverride="26.1.7" />
+    <PackageReference Include="DevExpress.ExpressApp.CodeAnalysis" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.ExpressApp.Api.EFCore.All" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.AspNetCore.Reporting" VersionOverride="26.2.3" />
+    <PackageReference Include="DevExpress.ExpressApp.Core.All" VersionOverride="26.2.3" />
     
     
     
